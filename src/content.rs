@@ -97,11 +97,9 @@ fn count_under(root: &Path, folder: &str, extension: &str) -> Option<(usize, u64
                     touched = true;
                 }
                 stack.push((entry.path(), depth + 1, next));
-            } else if inside || name == folder {
-                if inside && name.to_lowercase().ends_with(extension) {
-                    count += 1;
-                    bytes += entry.metadata().map(|data| data.len()).unwrap_or(0);
-                }
+            } else if inside && name.to_lowercase().ends_with(extension) {
+                count += 1;
+                bytes += entry.metadata().map(|data| data.len()).unwrap_or(0);
             }
         }
     }

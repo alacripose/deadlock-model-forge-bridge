@@ -166,6 +166,11 @@ impl RuleSet {
         let Some(entry) = self.rows.get_mut(row) else {
             return Err("rule-row-absent".to_string());
         };
+        // **The three states are a list, not a habit.** A key or a pointer that names anything else is
+        // refused by name, so a typo cannot become a decision the solve never reads.
+        if !STATES.contains(&state) {
+            return Err(format!("rule-state-unknown: {state}"));
+        }
         if state == "MAPPED" && entry.target.is_empty() {
             return Err("rule-set-row-has-no-offer".to_string());
         }
@@ -198,6 +203,9 @@ impl RuleSet {
                 row["decided"] = serde_json::Value::String(decided);
             }
         }
+        // The file keeps its own provenance: load takes source from the rule set and defaults it to
+        // PATH; a save that dropped it would rewrite the file with a source it no longer names.
+        value["source"] = serde_json::Value::String(self.source.clone());
         value["decided_count"] = serde_json::json!(self.decided());
         value["undecided_count"] = serde_json::json!(self.undecided());
         let text = serde_json::to_string_pretty(&value)

@@ -60,14 +60,6 @@ pub fn steps() -> Vec<Step> {
     steps
 }
 
-pub fn feature_count() -> usize {
-    value()
-        .get("features")
-        .and_then(|value| value.as_array())
-        .map(|rows| rows.len())
-        .unwrap_or(0)
-}
-
 /// Step names and refusal codes live for the whole process, so a small leak keeps
 /// `&'static str` without a second table of constants beside the report.
 fn leak(text: &str) -> &'static str {
