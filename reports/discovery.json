@@ -1,0 +1,1611 @@
+{
+  "source": "C:/Users/ala/Documents/deadlock-model-forge\\artifacts/receipts/old-mods.json",
+  "generated": "2026-11-14T01:37:22+00:00",
+  "roots": [
+    {
+      "path": "D:\\Users\\alacrity\\Documents",
+      "present": true,
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads",
+      "present": true,
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Games",
+      "present": true,
+      "code": "OK"
+    },
+    {
+      "path": "E:\\SteamLibrary",
+      "present": true,
+      "code": "OK"
+    },
+    {
+      "path": "D:\\SteamLibrary",
+      "present": true,
+      "code": "OK"
+    },
+    {
+      "path": "F:\\mods",
+      "present": true,
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files",
+      "present": true,
+      "code": "OK"
+    },
+    {
+      "path": "F:\\shploingus-mod-sources",
+      "present": true,
+      "code": "OK"
+    }
+  ],
+  "projects": [
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\blocks",
+      "kind": "addon",
+      "addon": "blocks",
+      "hero": "bedrock, block, cobblestone, dirt, grass, stone, water",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\oldaddons\\addons.2\\pak67_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak67_dir",
+      "hero": "haze",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\oldaddons\\addons_112_off\\641184_pak10_dir.vpk",
+      "kind": "vpk",
+      "addon": "641184_pak10_dir",
+      "hero": "soul_container",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\oldaddons\\addons.2\\641184_pak10_dir.vpk",
+      "kind": "vpk",
+      "addon": "641184_pak10_dir",
+      "hero": "soul_container",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\the_binding_of_deadlock",
+      "kind": "addon",
+      "addon": "the_binding_of_deadlock",
+      "hero": "isaac, synth",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\lashlyn_e31f0\\pak66_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak66_dir",
+      "hero": "lash",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\oldaddons\\addons_112_off\\pak66_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak66_dir",
+      "hero": "lash",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\the_binding_of_deadlock\\maps\\isaac_testing.vpk",
+      "kind": "vpk",
+      "addon": "isaac_testing",
+      "hero": "16_post_processing_370, amber_trooper_detector_436, n0_lr0_agg_merge_reflectivity_30_0, sapphire_trooper_detector_438, unnamed_429, unnamed_613, unnamed_615, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\harrier_du_bois_lash.vpk",
+      "kind": "vpk",
+      "addon": "harrier_du_bois_lash",
+      "hero": "lash",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\stam_man",
+      "kind": "addon",
+      "addon": "stam_man",
+      "hero": "lash, lash_bg, pk_runner",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\stamina_manager",
+      "kind": "addon",
+      "addon": "stamina_manager",
+      "hero": "lash, lash_bg, pk_runner",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\parkour_master",
+      "kind": "addon",
+      "addon": "parkour_master",
+      "hero": "lash",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\miku",
+      "kind": "addon",
+      "addon": "miku",
+      "hero": "warden",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\runner_doorman",
+      "kind": "addon",
+      "addon": "runner_doorman",
+      "hero": "doorman",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\open_deadlock_core11\\Reduced CSDK 10\\Reduced Deadlock\\content\\citadel_addons\\mdshadow",
+      "kind": "addon",
+      "addon": "mdshadow",
+      "hero": "geist",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\open_deadlock_core10\\Reduced CSDK 10\\Reduced Deadlock\\content\\citadel_addons\\mdshadow",
+      "kind": "addon",
+      "addon": "mdshadow",
+      "hero": "geist",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\oldaddons\\addons.off\\pak98_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak98_dir",
+      "hero": "geist",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\mdshadow",
+      "kind": "addon",
+      "addon": "mdshadow",
+      "hero": "geist",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\walkers",
+      "kind": "addon",
+      "addon": "walkers",
+      "hero": "boss_tier_02_sun_walker, boss_tier_02_sun_walker_01",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\victor-yetbrokenlyliveon-v2_1\\broken_victor.vpk",
+      "kind": "vpk",
+      "addon": "broken_victor",
+      "hero": "frank, n0_lr0_c0_s_cb_nomerge0, n0_lr0_c2_s_cb_mesh",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\bloody_mina",
+      "kind": "addon",
+      "addon": "bloody_mina",
+      "hero": "vampirebat",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\the_janitor",
+      "kind": "addon",
+      "addon": "the_janitor",
+      "hero": "bebop, kelvin, wrecker",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\cat_haze",
+      "kind": "addon",
+      "addon": "cat_haze",
+      "hero": "haze",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\golshiv",
+      "kind": "addon",
+      "addon": "golshiv",
+      "hero": "shiv",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\pony_ava",
+      "kind": "addon",
+      "addon": "pony_ava",
+      "hero": "nano_catform_model, pony_ava",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\blocks\\maps\\island_team_battle.vpk",
+      "kind": "vpk",
+      "addon": "island_team_battle",
+      "hero": "16_post_processing_13, n0_lr0_c2_s_cb_mesh, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\ava_headed_calico",
+      "kind": "addon",
+      "addon": "ava_headed_calico",
+      "hero": "nano",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\bat_particles",
+      "kind": "addon",
+      "addon": "bat_particles",
+      "hero": "vampirebat_bat",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\Reduced_CSDK_12\\content\\citadel_addons\\the_janitor_copy",
+      "kind": "addon",
+      "addon": "the_janitor_copy",
+      "hero": "bebop, kelvin, wrecker",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\Reduced_CSDK_12\\content\\citadel_addons\\the_janitor",
+      "kind": "addon",
+      "addon": "the_janitor",
+      "hero": "bebop, kelvin, wrecker",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\spice",
+      "kind": "addon",
+      "addon": "spice",
+      "hero": "chrono",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\blocks.vpk",
+      "kind": "vpk",
+      "addon": "blocks",
+      "hero": "bedrock, dirt",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\xpshop_item.vpk",
+      "kind": "vpk",
+      "addon": "xpshop_item",
+      "hero": "n0_lr0_c2_s_cb_mesh, unnamed_40",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\major_souvenir_cases_major_25.vpk",
+      "kind": "vpk",
+      "addon": "major_souvenir_cases_major_25",
+      "hero": "n0_lr0_agg_merge_bare_metal_trim_blend_1b_railing_0, n0_lr0_agg_merge_clay_ground_footprints_blend_1_0, n0_lr0_agg_merge_concrete_12_blend_3_0, n0_lr0_agg_merge_concrete_15_trim_blend_1_0, n0_lr0_agg_merge_concrete_9_blend_1_0, n0_lr0_agg_merge_painted_metal_trim_blend_1_0, n0_lr0_agg_merge_painted_metal_trim_blend_1_1, n0_lr0_agg_merge_plywood_trim_blend_1_0, n0_lr0_agg_merge_plywood_trim_blend_1_1, n0_lr0_agg_merge_trash_0, n0_lr0_agg_merge_vertical_barricade_0, n0_lr0_c0_s_cb_nomerge0, n0_lr0_c0_s_mesh_overlay0, n0_lr0_c1_s_mesh_overlay1, n0_lr0_c2_s_cb_b_mesh, n0_lr0_c2_s_cb_mesh_nsh, n0_lr0_c2_s_mesh_overlay2_nz, n0_lr0_c3_s_mesh_overlay3, n0_lr0_c4_s_mesh_overlay4, unnamed_435",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\graphics_settings.vpk",
+      "kind": "vpk",
+      "addon": "graphics_settings",
+      "hero": "n0_lr0_agg_merge_chainlink_fence_001_0, n0_lr0_agg_merge_dust_300d_color_0, n0_lr0_agg_merge_dust_300d_wheel_color_0, n0_lr0_agg_merge_dust_ac_unit_color_0, n0_lr0_agg_merge_dust_awning_02_0, n0_lr0_agg_merge_dust_awning_fabric_frame_01_0, n0_lr0_agg_merge_dust_breeze_blocks_01_0, n0_lr0_agg_merge_dust_cart_color_0, n0_lr0_agg_merge_dust_chainlink_fence_001_0, n0_lr0_agg_merge_dust_door_46x106_02_0, n0_lr0_agg_merge_dust_doorframes_01_0, n0_lr0_agg_merge_dust_doorframes_02_0, n0_lr0_agg_merge_dust_electric_panel_color_0, n0_lr0_agg_merge_dust_hanging_light_02_on_0, n0_lr0_agg_merge_dust_laundry_pole_01_0, n0_lr0_agg_merge_dust_rollupdoor_frame_01_0, n0_lr0_agg_merge_dust_rollupdoor_frame_01_1, n0_lr0_agg_merge_dust_satellite_dish_color_0, n0_lr0_agg_merge_dust_terracotta_02_color_0, n0_lr0_agg_merge_dust_terracotta_color_0, n0_lr0_agg_merge_dust_wall_vents_01_0, n0_lr0_agg_merge_dust_window_bars_metal_01_0, n0_lr0_agg_merge_dust_window_frame_wood_01_0, n0_lr0_agg_merge_dust_window_frame_wood_01_1, n0_lr0_agg_merge_dust_windows_01_0, n0_lr0_agg_merge_dust_wire_attachments_01_0, n0_lr0_agg_merge_dust_wires_01_0, n0_lr0_agg_merge_dust_wires_01_1, n0_lr0_agg_merge_hr_dust_blend_floortile_01_0, n0_lr0_agg_merge_hr_dust_plaster_06_0, n0_lr0_agg_merge_hr_dust_plaster_06c_0, n0_lr0_agg_merge_hr_dust_roof_trim001_color_0, n0_lr0_agg_merge_hr_dust_roof_trim001_color_1, n0_lr0_agg_merge_hr_dust_tire001_color_0, n0_lr0_agg_merge_palm_bark_01_0, n0_lr0_agg_merge_palm_frond_01_0, n0_lr0_agg_merge_sagebrush_01_0, n0_lr0_agg_merge_wooden_fruit_crate_01_color_0, n0_lr0_c0_s_cb_b_nomerge0_nuke_clouds_001, n0_lr0_c0_s_cb_b_nomerge10_nuke_clouds_002, n0_lr0_c0_s_cb_b_nomerge1_nuke_clouds_002, n0_lr0_c0_s_cb_b_nomerge2_nuke_clouds_001, n0_lr0_c0_s_cb_b_nomerge3_nuke_clouds_002, n0_lr0_c0_s_cb_b_nomerge4_dust_electric_panel_cov, n0_lr0_c0_s_cb_b_nomerge5_nuke_clouds_001, n0_lr0_c0_s_cb_b_nomerge6_nuke_clouds_002, n0_lr0_c0_s_cb_b_nomerge7_nuke_clouds_001, n0_lr0_c0_s_cb_b_nomerge8_nuke_clouds_002, n0_lr0_c0_s_cb_b_nomerge9_nuke_clouds_001, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c0_s_mesh_overlay0, n0_lr0_c1_s_mesh_overlay1, n0_lr0_c2_s_cb_b_mesh, n0_lr0_c2_s_cb_b_mesh_cm00_lp277203037, n0_lr0_c2_s_cb_b_mesh_cm00_lp277203037_nz, n0_lr0_c2_s_cb_b_mesh_nz, n0_lr0_c2_s_cb_mesh, unnamed_18211, unnamed_18304, unnamed_18324",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\dota-0423lite_ship\\game\\dota_addons\\animgraph\\maps\\untitled_1.vpk",
+      "kind": "vpk",
+      "addon": "untitled_1",
+      "hero": "node000_lr0_c0_s_cb_mesh_base, node000_lr0_c1_s_cb_mesh_base",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\ava_bee_costume",
+      "kind": "addon",
+      "addon": "ava_bee_costume",
+      "hero": "cadence_crescendo_bubble, cadence_crescendo_debuff_b, nano_catform_model_1",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\ava_bee_costume\\maps\\untitled_2.vpk",
+      "kind": "vpk",
+      "addon": "untitled_2",
+      "hero": "16_post_processing_4, n0_lr0_c2_s_cb_mesh, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\fp_haze",
+      "kind": "addon",
+      "addon": "fp_haze",
+      "hero": "haze",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\chief",
+      "kind": "addon",
+      "addon": "chief",
+      "hero": "viscous",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\oldaddons\\addons.2\\pak66_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak66_dir",
+      "hero": "lash",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\Reduced_CSDK_12\\content\\citadel_addons\\tf_imported",
+      "kind": "addon",
+      "addon": "tf_imported",
+      "hero": "ambulance, breadmonster_sapper_placed, breadmonster_sapper_placement, dispenser, dispenser_blueprint, dispenser_gib1, dispenser_gib2, dispenser_gib3, dispenser_gib4, dispenser_gib5, dispenser_light, dispenser_lvl2, dispenser_lvl2_light, dispenser_lvl3, dispenser_lvl3_light, headless_hatman, sapper_gib001, sapper_gib002, sd_sapper_gib001, sd_sapper_gib002, sentry1_gib1, sentry1_gib2, sentry1_gib3, sentry1_gib4",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\goldurn",
+      "kind": "addon",
+      "addon": "goldurn",
+      "hero": "idol_urn",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\cretins",
+      "kind": "addon",
+      "addon": "cretins",
+      "hero": "n0_lr0_agg_merge_abstract_painted_trim_01a_layer_1_draw0, n0_lr0_agg_merge_abstract_painted_trim_01a_layer_1_draw1, n0_lr0_agg_merge_abstract_painted_trim_01a_layer_1_draw2, n0_lr0_agg_merge_abstract_painted_trim_prop_02_0_draw0, n0_lr0_agg_merge_abstract_painted_trim_prop_0_draw0, n0_lr0_agg_merge_arch_restaurant_neon_01_0_draw0, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw0, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw1, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw10, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw11, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw12, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw13, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw14, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw15, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw16, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw17, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw18, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw19, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw2, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw20, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw3, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw4, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw5, n0_lr0_agg_merge_backdrop_building_facade_01_0_draw6",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\clicker\\maps\\clicker.vpk",
+      "kind": "vpk",
+      "addon": "clicker",
+      "hero": "16_post_processing_18, n0_lr0_agg_merge_blend_garden_01_0, n0_lr0_agg_merge_wooden_crate_c_0, unnamed_30, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\clicker.vpk",
+      "kind": "vpk",
+      "addon": "clicker",
+      "hero": "fence",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\ratking",
+      "kind": "addon",
+      "addon": "ratking",
+      "hero": "nano_catform_model, nano_catform_model1",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\brawler",
+      "kind": "addon",
+      "addon": "brawler",
+      "hero": "inferno_v4",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\blocks\\maps\\blocks.vpk",
+      "kind": "vpk",
+      "addon": "blocks",
+      "hero": "16_post_processing_653, n0_lr0_c2_s_cb_mesh, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\kali",
+      "kind": "addon",
+      "addon": "kali",
+      "hero": "viper",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\clips",
+      "kind": "addon",
+      "addon": "clips",
+      "hero": "dynamo, shiv",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\cat_gunner",
+      "kind": "addon",
+      "addon": "cat_gunner",
+      "hero": "nano_catform_model, nano_catform_model1",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\bartender",
+      "kind": "addon",
+      "addon": "bartender",
+      "hero": "inferno_v4",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\shadowlines\\maps\\shadowlines.vpk",
+      "kind": "vpk",
+      "addon": "shadowlines",
+      "hero": "16_post_processing_370, amber_trooper_detector_436, n0_lr0_agg_merge_reflectivity_30_0, n0_lr0_agg_merge_reflectivity_30_1, n0_lr0_c0_s_cb_mesh_base, n0_lr0_c0_s_cb_nomerge0, sapphire_trooper_detector_438, unnamed_429, unnamed_575, unnamed_591, unnamed_613, unnamed_615, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\shadowlines.vpk",
+      "kind": "vpk",
+      "addon": "shadowlines",
+      "hero": "shadowlines_mesh",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\shadowlines",
+      "kind": "addon",
+      "addon": "shadowlines",
+      "hero": "shadowlines_mesh",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\clicker",
+      "kind": "addon",
+      "addon": "clicker",
+      "hero": "fence",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\mp_nuked\\maps\\mp_nuked.vpk",
+      "kind": "vpk",
+      "addon": "mp_nuked",
+      "hero": "16_post_processing_13, n0_lr0_agg_merge_glass_0, n0_lr0_c0_s_cb_b_mesh_base_fw, n0_lr0_c0_s_cb_b_nomerge0, n0_lr0_c0_s_cb_b_nomerge1, n0_lr0_c0_s_cb_b_nomerge2, n0_lr0_c0_s_cb_b_nomerge3, n0_lr0_c0_s_cb_b_nomerge4, n0_lr0_c1_s_cb_b_mesh_base_fw, n0_lr0_c2_s_cb_b_mesh_base_fw, n0_lr0_c3_s_cb_b_mesh_base_fw, n0_lr0_c4_s_cb_b_mesh_base_fw, n0_lr0_c5_s_cb_b_mesh_base_fw, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\mp_nuked.vpk",
+      "kind": "vpk",
+      "addon": "mp_nuked",
+      "hero": "mp_nuked",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\mp_nuked",
+      "kind": "addon",
+      "addon": "mp_nuked",
+      "hero": "mp_nuked",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\warehouse_vanity.vpk",
+      "kind": "vpk",
+      "addon": "warehouse_vanity",
+      "hero": "n0_lr0_agg_merge_black_simple_0, n0_lr0_agg_merge_csgo_drop_crate_generic_side_0, n0_lr0_agg_merge_csgo_drop_crate_generic_side_1, n0_lr0_agg_merge_inferno_wood_crate_plywood_01_0, n0_lr0_agg_merge_interior_industrial_sink_001_0, n0_lr0_agg_merge_interior_shelving_001_0, n0_lr0_agg_merge_interior_shelving_001_1, n0_lr0_agg_merge_nuke_whiteboard_color_0, n0_lr0_agg_merge_overpass_ammo_crate_02_tintable_0, n0_lr0_agg_merge_plastic_trim_01_0, n0_lr0_agg_merge_warehouse_concrete_floor_001_blend_0, n0_lr0_agg_merge_wood_crate_covered_1_0, n0_lr0_agg_merge_wood_trim_plywood_01_0, n0_lr0_agg_merge_wood_trim_plywood_01_1, n0_lr0_agg_model_forklift_small_1_0, n0_lr0_agg_model_forklift_small_clean_1_0, n0_lr0_agg_prop_csgo_drop_crate_generic_side_0, n0_lr0_agg_prop_forklift_small_1_0, n0_lr0_agg_prop_forklift_small_clean_1_0, n0_lr0_agg_prop_inferno_wood_crate_plywood_01_0, n0_lr0_agg_prop_interior_cup_mug_001_0, n0_lr0_agg_prop_interior_shelving_001_0, n0_lr0_agg_prop_metal_trim_weathered_01_0, n0_lr0_agg_prop_nuke_bell_light_on_color_0, n0_lr0_agg_prop_nuke_office_binder_color_0, n0_lr0_agg_prop_nuke_office_desk_deco_color_0, n0_lr0_agg_prop_overpass_ammo_crate_02_tintable_0, n0_lr0_agg_prop_overpass_cardboard_box_01_0, n0_lr0_agg_prop_plastic_trim_01_0, n0_lr0_agg_prop_vintage_radio_1_0, n0_lr0_agg_prop_web_joist_001_0, n0_lr0_agg_prop_wood_crate_covered_1_0, n0_lr0_agg_prop_wood_trim_plywood_01_0, n0_lr0_c0_s_cb_nomerge0, n0_lr0_c0_s_cb_nomerge1, n0_lr0_c0_s_cb_nomerge10, n0_lr0_c0_s_cb_nomerge11, n0_lr0_c0_s_cb_nomerge12, n0_lr0_c0_s_cb_nomerge14, n0_lr0_c0_s_cb_nomerge15, n0_lr0_c0_s_cb_nomerge2, n0_lr0_c0_s_cb_nomerge3, n0_lr0_c0_s_cb_nomerge4, n0_lr0_c0_s_cb_nomerge5, n0_lr0_c0_s_cb_nomerge6, n0_lr0_c0_s_cb_nomerge7, n0_lr0_c0_s_cb_nomerge9, n0_lr0_c0_s_mesh_overlay0, n0_lr0_c0_s_nomerge13, n0_lr0_c0_s_nomerge8, n0_lr0_c1_s_mesh_overlay1, n0_lr0_c2_s_cb_b_mesh, n0_lr0_c2_s_cb_b_mesh_cm00_lp806354272, n0_lr0_c2_s_cb_mesh, n0_lr0_c2_s_mesh_overlay2, n0_lr0_c3_s_mesh_overlay3, unnamed_105",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\buy_menu.vpk",
+      "kind": "vpk",
+      "addon": "buy_menu",
+      "hero": "n0_lr0_c0_s_cb_nomerge1, n0_lr0_c0_s_nomerge0, n0_lr0_c2_s_cb_mesh",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\mp_nuked\\maps\\mp_nuked.vpk",
+      "kind": "vpk",
+      "addon": "mp_nuked",
+      "hero": "n0_lr0_agg_merge_glass_0, n0_lr0_c0_s_cb_b_mesh_base_fw, n0_lr0_c0_s_cb_b_nomerge0, n0_lr0_c0_s_cb_b_nomerge1, n0_lr0_c0_s_cb_b_nomerge2, n0_lr0_c0_s_cb_b_nomerge3, n0_lr0_c1_s_cb_b_mesh_base_fw, n0_lr0_c2_s_cb_b_mesh_base_fw, n0_lr0_c3_s_cb_b_mesh_base_fw, n0_lr0_c4_s_cb_b_mesh_base_fw, n0_lr0_c5_s_cb_b_mesh_base_fw, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\tailed\\pak99_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak99_dir",
+      "hero": "viper",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\teto",
+      "kind": "addon",
+      "addon": "teto",
+      "hero": "soul_container",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\tailed",
+      "kind": "addon",
+      "addon": "tailed",
+      "hero": "viper",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\construct",
+      "kind": "addon",
+      "addon": "construct",
+      "hero": "construct",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\coatless",
+      "kind": "addon",
+      "addon": "coatless",
+      "hero": "pocket",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\examples",
+      "kind": "addon",
+      "addon": "examples",
+      "hero": "warden",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\seven_super_trooper",
+      "kind": "addon",
+      "addon": "seven_super_trooper",
+      "hero": "gigawatt_prisoner",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\genny",
+      "kind": "addon",
+      "addon": "genny",
+      "hero": "generator",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\clean_paradox",
+      "kind": "addon",
+      "addon": "clean_paradox",
+      "hero": "chrono",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\spawnmap",
+      "kind": "addon",
+      "addon": "spawnmap",
+      "hero": "dome",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\bloodgulch\\maps\\bloodgulch.vpk",
+      "kind": "vpk",
+      "addon": "bloodgulch",
+      "hero": "16_post_processing_655, unnamed_429, unnamed_662, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\bloodgulch.vpk",
+      "kind": "vpk",
+      "addon": "bloodgulch",
+      "hero": "bloodgulch",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\mima_mina",
+      "kind": "addon",
+      "addon": "mima_mina",
+      "hero": "vampirebat",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\bloodgulch",
+      "kind": "addon",
+      "addon": "bloodgulch",
+      "hero": "bloodgulch",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\spawnmap\\maps\\spawnmap.vpk",
+      "kind": "vpk",
+      "addon": "spawnmap",
+      "hero": "16_post_processing_370, amber_trooper_detector_436, n0_lr0_agg_merge_reflectivity_30_0, n0_lr0_c0_s_cb_mesh_base, n0_lr0_c0_s_cb_nomerge0, sapphire_trooper_detector_438, unnamed_429, unnamed_575, unnamed_591, unnamed_613, unnamed_615, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\spawnmap.vpk",
+      "kind": "vpk",
+      "addon": "spawnmap",
+      "hero": "dome",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\np_shop",
+      "kind": "addon",
+      "addon": "np_shop",
+      "hero": "shop_model",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\knifer",
+      "kind": "addon",
+      "addon": "knifer",
+      "hero": "shiv",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\drpepper",
+      "kind": "addon",
+      "addon": "drpepper",
+      "hero": "astro_explosive",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\editor\\zoo\\script_zoo.vpk",
+      "kind": "vpk",
+      "addon": "script_zoo",
+      "hero": "chess_b_98, chess_board_8, chess_k_b_115, chess_k_w_113, chess_n_117, chess_p_b_107, chess_p_w_110, chess_q_95, chess_r_b_101, chess_r_w_104, cover_10_340, cover_11_342, cover_12_344, cover_1_313, cover_2_315, cover_3_317, cover_4_328, cover_5_330, cover_6_332, cover_7_334, cover_8_336, cover_9_338, mdlchange_button_bike_432, mdlchange_button_chair_434, mdlchange_button_glow_436, mdlchange_button_ladder_430, mdlchange_button_scaledn_425, mdlchange_button_scaleup_423, n0_lr0_agg_merge_conveyor_control_panel_01b_0, n0_lr0_agg_merge_reflectivity_10b_0, n0_lr0_agg_merge_reflectivity_30b_0, n0_lr0_agg_merge_reflectivity_30b_1, targetbox_ez_363, targetbox_hard_375, targetbox_med_369, trigger_end_early_349, trigger_grenade_296, trigger_start_306, unnamed_352, unnamed_393, unnamed_446, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\lashback",
+      "kind": "addon",
+      "addon": "lashback",
+      "hero": "lash",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\lowpolyivy",
+      "kind": "addon",
+      "addon": "lowpolyivy",
+      "hero": "ivy, tengu, tengu_stone_form_model_fx, tengu_stone_form_model_fx_copy1, ugly",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\haze_tac9",
+      "kind": "addon",
+      "addon": "haze_tac9",
+      "hero": "haze",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\nix",
+      "kind": "addon",
+      "addon": "nix",
+      "hero": "doorman",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\np_coins",
+      "kind": "addon",
+      "addon": "np_coins",
+      "hero": "coin_container, gold_coin, labubu_1, labubu_2, labubu_box, soul_container",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\content\\citadel_addons\\coins",
+      "kind": "addon",
+      "addon": "coins",
+      "hero": "gold_coin",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\pak68_dir_fd931\\pak68_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak68_dir",
+      "hero": "viper",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\inspect_laptop.vpk",
+      "kind": "vpk",
+      "addon": "inspect_laptop",
+      "hero": "n0_lr0_agg_merge_arms_dealer_desk_01a_0, n0_lr0_agg_merge_arms_dealer_props_01a_0, n0_lr0_agg_merge_csgo_drop_crate_generic_side_0, n0_lr0_agg_merge_inferno_wood_crate_plywood_01_0, n0_lr0_agg_merge_interior_shelving_001_0, n0_lr0_agg_merge_nuke_office_binder_color_0, n0_lr0_agg_merge_nuke_office_chair_color_0, n0_lr0_agg_merge_office_stationary_01_clean_0, n0_lr0_agg_merge_overpass_ammo_crate_02_tintable_0, n0_lr0_agg_merge_overpass_cardboard_box_01_0, n0_lr0_agg_merge_plastic_trim_01_0, n0_lr0_agg_merge_warehouse_concrete_floor_001_blend_0, n0_lr0_agg_merge_wood_crate_covered_1_0, n0_lr0_agg_prop_ak47_bullet_0, n0_lr0_agg_prop_arms_dealer_props_01a_0, n0_lr0_agg_prop_glock_bullet_0, n0_lr0_agg_prop_money_bundle_1_0, n0_lr0_agg_prop_overpass_ammo_crate_02_tintable_0, n0_lr0_agg_prop_table_lamp_metal_1_0, n0_lr0_agg_prop_xm1014_bullet_0, n0_lr0_c0_s_cb_nomerge0, n0_lr0_c0_s_cb_nomerge1, n0_lr0_c2_s_cb_b_mesh, n0_lr0_c2_s_cb_mesh, unnamed_779",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\inspect_laptop.vpk",
+      "kind": "vpk",
+      "addon": "inspect_laptop",
+      "hero": "n0_lr0_agg_merge_arms_dealer_desk_01a_0, n0_lr0_agg_merge_arms_dealer_props_01a_0, n0_lr0_agg_merge_csgo_drop_crate_generic_side_0, n0_lr0_agg_merge_inferno_wood_crate_plywood_01_0, n0_lr0_agg_merge_interior_shelving_001_0, n0_lr0_agg_merge_nuke_office_binder_color_0, n0_lr0_agg_merge_nuke_office_chair_color_0, n0_lr0_agg_merge_office_stationary_01_clean_0, n0_lr0_agg_merge_overpass_ammo_crate_02_tintable_0, n0_lr0_agg_merge_overpass_cardboard_box_01_0, n0_lr0_agg_merge_plastic_trim_01_0, n0_lr0_agg_merge_warehouse_concrete_floor_001_blend_0, n0_lr0_agg_merge_wood_crate_covered_1_0, n0_lr0_agg_prop_ak47_bullet_0, n0_lr0_agg_prop_arms_dealer_props_01a_0, n0_lr0_agg_prop_glock_bullet_0, n0_lr0_agg_prop_money_bundle_1_0, n0_lr0_agg_prop_overpass_ammo_crate_02_tintable_0, n0_lr0_agg_prop_table_lamp_metal_1_0, n0_lr0_agg_prop_xm1014_bullet_0, n0_lr0_c0_s_cb_nomerge0, n0_lr0_c0_s_cb_nomerge1, n0_lr0_c2_s_cb_b_mesh, n0_lr0_c2_s_cb_mesh, unnamed_779",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\doormandragonmod_f35fe\\pak63_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak63_dir",
+      "hero": "doorman",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\deadlockpreview\\Project8Staging\\Reduced_CSDK_10\\content\\citadel_addons\\hl2_imported",
+      "kind": "addon",
+      "addon": "hl2_imported",
+      "hero": "advisor, airboat, airboatgun, alyx, alyx_animations, alyx_emptool_prop, alyx_gestures, alyx_postures, alyxmask, ambient_citadel_paths, antlion, antlion_guard, barnacle, barney, barney_animations, barney_gestures, barney_postures, barneyhelmet, barneyhelmet_faceplate, blackout, breen, breen_anims, breen_gestures, breen_monitor",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\squirrel_girl_paige\\pak25_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak25_dir",
+      "hero": "bookworm",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\test_000.vpk",
+      "kind": "vpk",
+      "addon": "test_000",
+      "hero": "n0_lr0_agg_merge_blend_metal_painted_01_0, n0_lr0_agg_merge_reflectivity_40b_0, n0_lr0_agg_merge_white_illum_0, n0_lr0_c0_s_cb_mesh_base, unnamed_203, unnamed_220, unnamed_222, unnamed_70, unnamed_87, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\test_000.vpk",
+      "kind": "vpk",
+      "addon": "test_000",
+      "hero": "n0_lr0_agg_merge_blend_metal_painted_01_0, n0_lr0_agg_merge_reflectivity_40b_0, n0_lr0_agg_merge_white_illum_0, n0_lr0_c0_s_cb_mesh_base, unnamed_203, unnamed_220, unnamed_222, unnamed_70, unnamed_87, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\shiv\\transfemmeshiv.vpk",
+      "kind": "vpk",
+      "addon": "transfemmeshiv",
+      "hero": "shiv",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\doormanrecomped.vpk",
+      "kind": "vpk",
+      "addon": "doormanrecomped",
+      "hero": "doorman",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\Reduced_CSDK_12\\game\\citadel_addons\\test\\maps\\lighting_info.vpk",
+      "kind": "vpk",
+      "addon": "lighting_info",
+      "hero": "n0_lr0_agg_merge_blend_metal_painted_01_0, n0_lr0_agg_merge_reflectivity_40b_0, n0_lr0_agg_merge_white_illum_0, n0_lr0_c0_s_cb_mesh_base, unnamed_203, unnamed_220, unnamed_222, unnamed_70, unnamed_87, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\test\\maps\\lighting_info.vpk",
+      "kind": "vpk",
+      "addon": "lighting_info",
+      "hero": "n0_lr0_agg_merge_blend_metal_painted_01_0, n0_lr0_agg_merge_reflectivity_40b_0, n0_lr0_agg_merge_white_illum_0, n0_lr0_c0_s_cb_mesh_base, unnamed_203, unnamed_220, unnamed_222, unnamed_70, unnamed_87, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\Reduced_CSDK_12\\game\\citadel_addons\\test\\maps\\lighting_info.vpk",
+      "kind": "vpk",
+      "addon": "lighting_info",
+      "hero": "n0_lr0_agg_merge_blend_metal_painted_01_0, n0_lr0_agg_merge_reflectivity_40b_0, n0_lr0_agg_merge_white_illum_0, n0_lr0_c0_s_cb_mesh_base, unnamed_203, unnamed_220, unnamed_222, unnamed_70, unnamed_87, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_ancient\\de_ancient_night_skybox.vpk",
+      "kind": "vpk",
+      "addon": "de_ancient_night_skybox",
+      "hero": "n0_lr0_agg_merge_ancient_skybox_tree_cards_01_color_0, n0_lr0_agg_merge_ancient_skybox_tree_cards_01_color_1, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c2_s_mesh_nz",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\ar_shoots\\new\\ar_shoots_night_skybox.vpk",
+      "kind": "vpk",
+      "addon": "ar_shoots_night_skybox",
+      "hero": "n0_lr0_agg_merge_ancient_skybox_tree_cards_01_color_0, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c2_s_mesh_nz",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_ancient\\de_ancient_skybox.vpk",
+      "kind": "vpk",
+      "addon": "de_ancient_skybox",
+      "hero": "n0_lr0_agg_merge_ancient_skybox_tree_cards_01_color_0, n0_lr0_agg_merge_ancient_skybox_tree_cards_01_color_1, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c0_s_nomerge0",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_ancient\\de_ancient_3dskybox_v3.vpk",
+      "kind": "vpk",
+      "addon": "de_ancient_3dskybox_v3",
+      "hero": "n0_lr0_agg_merge0_2_ancient_skybox_tree_cards_01_color, n0_lr0_agg_merge1_6_ancient_skybox_tree_cards_01_color, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_ancient\\de_ancient_3dskybox_v2.vpk",
+      "kind": "vpk",
+      "addon": "de_ancient_3dskybox_v2",
+      "hero": "n0_lr0_agg_merge0_2_ancient_skybox_tree_cards_01_color, n0_lr0_agg_merge1_6_ancient_skybox_tree_cards_01_color, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c2_s_mesh_nz_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_ancient\\de_ancient_3dskybox_v1.vpk",
+      "kind": "vpk",
+      "addon": "de_ancient_3dskybox_v1",
+      "hero": "n0_lr0_agg_merge_ancient_skybox_tree_cards_01_color_0, n0_lr0_agg_merge_ancient_skybox_tree_cards_01_color_1, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c0_s_nomerge0",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\ar_shoots\\new\\ar_shoots_skybox_v2.vpk",
+      "kind": "vpk",
+      "addon": "ar_shoots_skybox_v2",
+      "hero": "n0_lr0_agg_merge0_6_ancient_skybox_tree_cards_01_color, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c2_s_mesh_nz_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\ar_shoots\\new\\ar_shoots_skybox_v1.vpk",
+      "kind": "vpk",
+      "addon": "ar_shoots_skybox_v1",
+      "hero": "n0_lr0_agg_merge0_10_ancient_skybox_tree_cards_01_color, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c0_s_cb_nomerge0",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\ar_shoots\\new\\ar_shoots_skybox.vpk",
+      "kind": "vpk",
+      "addon": "ar_shoots_skybox",
+      "hero": "n0_lr0_agg_merge_ancient_skybox_tree_cards_01_color_0, n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c0_s_nomerge0",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\icon_generation_basic_test_using_prefab.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic_test_using_prefab",
+      "hero": "1096_post_basic_1096_1099, 1096_post_characters_1096_1097, n0_lr0_c2_s_mesh_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\icon_generation_basic_nuke_bombsitea.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic_nuke_bombsitea",
+      "hero": "1095_post_basic_1095_1099, 1095_post_characters_1095_1097, n0_lr0_c2_s_mesh_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\icon_generation_basic_dust2_uppertunnel.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic_dust2_uppertunnel",
+      "hero": "1095_post_basic_1095_1099, 1095_post_characters_1095_1097, n0_lr0_c2_s_mesh_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\icon_generation_basic_dust2_bombsitea.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic_dust2_bombsitea",
+      "hero": "1095_post_basic_1095_1099, 1095_post_characters_1095_1097, n0_lr0_c2_s_mesh_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\match_mvp.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_cm00_lp1836523736, node000_world_lr0_agg0_2_primary_white, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\icon_generation_basic_test_using_prefab.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic_test_using_prefab",
+      "hero": "1096_post_basic_1096_1099, 1096_post_characters_1096_1097, n0_lr0_c2_s_mesh_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\icon_generation_basic_nuke_bombsitea.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic_nuke_bombsitea",
+      "hero": "1095_post_basic_1095_1099, 1095_post_characters_1095_1097, n0_lr0_c2_s_mesh_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\icon_generation_basic_dust2_uppertunnel.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic_dust2_uppertunnel",
+      "hero": "1095_post_basic_1095_1099, 1095_post_characters_1095_1097, n0_lr0_c2_s_mesh_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\icon_generation_basic_dust2_bombsitea.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic_dust2_bombsitea",
+      "hero": "1095_post_basic_1095_1099, 1095_post_characters_1095_1097, n0_lr0_c2_s_mesh_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\icon_generation_basic.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_basic",
+      "hero": "n0_lr0_c2_s_cb_mesh_nsh, post_basic_1070, post_characters_1094",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\dev\\pet_editor.vpk",
+      "kind": "vpk",
+      "addon": "pet_editor",
+      "hero": "n0_lr0_c2_s_cb_mesh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_vertigo\\de_vertigo_skybox.vpk",
+      "kind": "vpk",
+      "addon": "de_vertigo_skybox",
+      "hero": "n0_lr0_agg_merge0_32_vertigo_mountains_001, n0_lr0_agg_merge1_1_cityprops, n0_lr0_agg_merge2_1_citystreets, n0_lr0_agg_merge3_4_de_vertigo_skybox01, n0_lr0_agg_merge4_4_de_vertigo_skybox01_rooftop, n0_lr0_agg_merge5_3_vertigo_buildingskyline_bk, n0_lr0_agg_merge6_3_vertigo_buildingskyline_ft, n0_lr0_agg_merge7_3_vertigo_buildingskyline_lf, n0_lr0_agg_merge8_3_vertigo_buildingskyline_rt, n0_lr0_c0_s_cb_nomerge10, n0_lr0_c0_s_cb_nomerge20, n0_lr0_c0_s_cb_nomerge4, n0_lr0_c0_s_cb_nomerge5, n0_lr0_c0_s_cb_nomerge9, n0_lr0_c0_s_nomerge0, n0_lr0_c0_s_nomerge1, n0_lr0_c0_s_nomerge11, n0_lr0_c0_s_nomerge12, n0_lr0_c0_s_nomerge13, n0_lr0_c0_s_nomerge14, n0_lr0_c0_s_nomerge15, n0_lr0_c0_s_nomerge16, n0_lr0_c0_s_nomerge17, n0_lr0_c0_s_nomerge18, n0_lr0_c0_s_nomerge19, n0_lr0_c0_s_nomerge2, n0_lr0_c0_s_nomerge3, n0_lr0_c0_s_nomerge6, n0_lr0_c0_s_nomerge7, n0_lr0_c0_s_nomerge8, n0_lr0_c2_s_cb_mesh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_train\\de_train_skybox.vpk",
+      "kind": "vpk",
+      "addon": "de_train_skybox",
+      "hero": "n0_lr0_agg_merge0_1_inferno_treeline_01, n0_lr0_agg_merge10_4_hrts2_blend_rockballast01_grounddirt01, n0_lr0_agg_merge11_2_hrts2_blend_roofmetal01_roofmetal01rusted, n0_lr0_agg_merge12_9_hrts2_blend_stucco01-grime, n0_lr0_agg_merge13_2_hrts2_stucco_01_top, n0_lr0_agg_merge14_2_hrts2_wood_timber_framing_01, n0_lr0_agg_merge15_2_reflectivity_30b, n0_lr0_agg_merge16_1_train_door_old_factory_large_01, n0_lr0_agg_merge17_1_train_door_old_factory_large_01_noao, n0_lr0_agg_merge18_3_train_door_old_plain_01_paint_green, n0_lr0_agg_merge19_1_blend_train_hvac_01_rustedmetal-paintedmetal, n0_lr0_agg_merge1_1_window_atlas_1b, n0_lr0_agg_merge20_1_blend_train_steel_beam_rusted-painted, n0_lr0_agg_merge21_2_train_steel_beams_painted_01, n0_lr0_agg_merge22_2_train_steel_grate_01, n0_lr0_agg_merge23_2_train_steel_grate_01, n0_lr0_agg_merge24_2_train_tracks_01, n0_lr0_agg_merge25_2_train_tracks_crossing_signal_01_lit, n0_lr0_agg_merge26_1_train_tracks_rails_01, n0_lr0_agg_merge27_2_train_window_old_industrial_01_glass_clean, n0_lr0_agg_merge28_1_train_window_old_station_paint, n0_lr0_agg_merge29_1_floodlight_light, n0_lr0_agg_merge2_2_hrts2_blend_brick01_plaster01, n0_lr0_agg_merge30_1_floodlight_pole_1, n0_lr0_agg_merge31_1_trim_medium_metal_painted_001, n0_lr0_agg_merge32_1_shipping_container_01_tint_01, n0_lr0_agg_merge33_1_train_coolingtower_red_01, n0_lr0_agg_merge34_1_train_coolingtower_white_01, n0_lr0_agg_merge35_1_train_crane_metal_painted_001a, n0_lr0_agg_merge36_1_train_crane_metal_painted_001c, n0_lr0_agg_merge37_10_train_silo_bg_silo_02, n0_lr0_agg_merge38_3_train_silo_bg_silo_03, n0_lr0_agg_merge39_2_window_atlas_1b, n0_lr0_agg_merge3_4_hrts2_blend_concretefloor01_concretefloor02, n0_lr0_agg_merge40_2_hrts2_blend_metalpanelling03-painted, n0_lr0_agg_merge41_2_train_hvac_01, n0_lr0_agg_merge42_1_train_railcar_base_details_01, n0_lr0_agg_merge43_1_train_railcar_base_rusted_01, n0_lr0_agg_merge44_1_blend_train_steel_beam_attachments_rusted-painted, n0_lr0_agg_merge45_1_blend_train_steel_beam_rusted-painted, n0_lr0_agg_merge46_1_train_tracks_01, n0_lr0_agg_merge47_1_train_tracks_rails_01, n0_lr0_agg_merge48_2_train_window_old_industrial_01_glass_clean, n0_lr0_agg_merge49_2_trim_medium_metal_painted_001, n0_lr0_agg_merge4_5_hrts2_blend_concretefloor04_concretefloor04cracked, n0_lr0_agg_merge50_1_train_silo_bg_silo_03, n0_lr0_agg_merge5_2_hrts2_blend_concretefloor04_gounddirt01, n0_lr0_agg_merge6_3_hrts2_blend_concretewall02_concretewall02paintedwhite, n0_lr0_agg_merge7_2_hrts2_blend_grounddirt01-grounddirt01b, n0_lr0_agg_merge8_2_hrts2_blend_metalpanelling02-painted, n0_lr0_agg_merge9_3_hrts2_blend_metalpanelling03-painted, n0_lr0_agg_prop051_8_train_railcar_base_rusted_01, n0_lr0_agg_prop1061_9_train_steel_beams_painted_01, n0_lr0_agg_prop152_10_train_railcar_base_details_01, n0_lr0_agg_prop253_6_shipping_container_01_tint_01, n0_lr0_agg_prop354_15_tree_beech_card_01, n0_lr0_agg_prop455_2_train_hvac_01, n0_lr0_agg_prop556_10_train_window_old_factory_01_painted, n0_lr0_agg_prop657_3_floodlight_light, n0_lr0_agg_prop758_24_train_tracks_rails_01, n0_lr0_agg_prop859_30_train_tracks_01, n0_lr0_agg_prop960_3_floodlight_pole_1, n0_lr0_c0_s_cb_b_nomerge1, n0_lr0_c0_s_cb_nomerge0, n0_lr0_c0_s_cb_nomerge2, n0_lr0_c2_s_cb_b_mesh, n0_lr0_c2_s_cb_mesh, n0_lr0_c2_s_cb_mesh_cm00_lp1643676840, n0_lr0_c2_s_cb_mesh_cm00_lp1643676840_nz_nsh, n0_lr0_c2_s_cb_mesh_cm00_lp1643676841_nz, n0_lr0_c2_s_cb_mesh_nsh, n0_lr0_c2_s_cb_mesh_nz, n0_lr0_c2_s_cb_mesh_nz_nsh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\ar_shoots\\new\\ar_shoots_s2_skybox.vpk",
+      "kind": "vpk",
+      "addon": "ar_shoots_s2_skybox",
+      "hero": "n0_lr0_c0_s_cb_bl_mesh_blocklight0_shadow, n0_lr0_c0_s_cb_nomerge0",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\glorpscousnew\\glorpnew.vpk",
+      "kind": "vpk",
+      "addon": "glorpnew",
+      "hero": "viscous",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\glorpscous\\glorpscous.vpk",
+      "kind": "vpk",
+      "addon": "glorpscous",
+      "hero": "viscous",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\xpshop_case.vpk",
+      "kind": "vpk",
+      "addon": "xpshop_case",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge7, node000_prop0_lr0_agg14_2_interior_shelving_001, node000_prop1_lr0_agg15_1_nuke_office_desk_deco_color, node000_prop2_lr0_agg16_12_overpass_cardboard_box_01, node000_prop3_lr0_agg17_45_csgo_drop_crate_generic_side, node000_prop4_lr0_agg18_8_inferno_wood_crate_plywood_01, node000_world_lr0_agg0_4_baggage_concrete_wall_01b, node000_world_lr0_agg10_2_warehouse_concrete_floor_001_blend, node000_world_lr0_agg11_8_wood_crate_covered_1, node000_world_lr0_agg12_2_interior_shelving_001, node000_world_lr0_agg13_1_rollup_door_001, node000_world_lr0_agg1_3_painted_metal_trim_blend_1, node000_world_lr0_agg2_4_hr_concrete_trim_002, node000_world_lr0_agg3_26_overpass_ammo_crate_02_tintable, node000_world_lr0_agg4_3_rollup_door_001, node000_world_lr0_agg5_42_csgo_drop_crate_generic_side, node000_world_lr0_agg6_2_metal_door_001, node000_world_lr0_agg7_2_rollup_door_001, node000_world_lr0_agg8_13_web_joist_001, node000_world_lr0_agg9_3_drywall_nonpatched_01, unnamed_167",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\season_medal.vpk",
+      "kind": "vpk",
+      "addon": "season_medal",
+      "hero": "n0_lr0_c0_s_cb_nomerge0, n0_lr0_c2_s_cb_mesh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\nametag.vpk",
+      "kind": "vpk",
+      "addon": "nametag",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_tile_floor_diam",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\match_mvp_np.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_np",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_ace_playing_car, node000_world_lr0_agg0_2_reflectivity_30, unnamed_89",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\match_mvp_burndamage.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_burndamage",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_cm00_lp1609595102, unnamed_82_5",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\match_mvp_bombplant.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_bombplant",
+      "hero": "node000_world_lr0_agg0_2_reflectivity_30, unnamed_82_5",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\match_mvp_bombdefuse.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_bombdefuse",
+      "hero": "node000_world_lr0_agg0_2_reflectivity_30, unnamed_82_5",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\match_mvp_basic.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_basic",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_cm00_lp150427535, unnamed_89",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\major_medal.vpk",
+      "kind": "vpk",
+      "addon": "major_medal",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c2_s_cb_mesh_mat0_tile_floor_diam",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\icon_generation_nuke.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_nuke",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_nsh, unnamed_1070, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\icon_generation_empty.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_empty",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_nsh, unnamed_1070",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\ui\\acknowledge_item.vpk",
+      "kind": "vpk",
+      "addon": "acknowledge_item",
+      "hero": "node000_lr0_c0_s_cb_nomerge0",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\templates\\env_sun_entity_template.vpk",
+      "kind": "vpk",
+      "addon": "env_sun_entity_template",
+      "hero": "node000_lr0_b0_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b0_s_cb_vism46_mt_reflectivity_30, node000_lr0_b10_s_cb_vism45_mt_reflectivity_30, node000_lr0_b11_s_cb_vism29_mt_reflectivity_30, node000_lr0_b12_s_cb_vism39_mt_reflectivity_30, node000_lr0_b13_s_cb_vism45_mt_reflectivity_30, node000_lr0_b1_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b1_s_cb_vism42_mt_reflectivity_30, node000_lr0_b2_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b2_s_cb_vism45_mt_reflectivity_30, node000_lr0_b3_s_cb_vism32_mt_reflectivity_30, node000_lr0_b4_s_cb_vism31_mt_reflectivity_30, node000_lr0_b5_s_cb_vism47_mt_reflectivity_30, node000_lr0_b6_s_cb_vism45_mt_reflectivity_30, node000_lr0_b7_s_cb_vism34_mt_reflectivity_30, node000_lr0_b8_s_cb_vism48_mt_reflectivity_30, node000_lr0_b9_s_cb_vism26_mt_reflectivity_30, unnamed_303, unnamed_310",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\templates\\env_particle_glow_template.vpk",
+      "kind": "vpk",
+      "addon": "env_particle_glow_template",
+      "hero": "node000_lr0_b0_s_cb_mesh_base, node000_lr0_b0_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b0_s_cb_vism33_mt_reflectivity_30, node000_lr0_b10_s_cb_vism46_mt_reflectivity_30, node000_lr0_b11_s_cb_vism44_mt_reflectivity_30, node000_lr0_b12_s_cb_vism46_mt_reflectivity_30, node000_lr0_b13_s_cb_vism48_mt_reflectivity_30, node000_lr0_b14_s_cb_vism35_mt_reflectivity_30, node000_lr0_b15_s_cb_vism6_mt_default_concrete_wall00, node000_lr0_b1_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b1_s_cb_vism36_mt_reflectivity_30, node000_lr0_b2_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b2_s_cb_vism48_mt_reflectivity_30, node000_lr0_b3_s_cb_vism13_mt_stained_glass_a, node000_lr0_b4_s_cb_vism19_mt_reflectivity_30, node000_lr0_b5_s_cb_vism42_mt_reflectivity_30, node000_lr0_b6_s_cb_vism46_mt_reflectivity_30, node000_lr0_b7_s_cb_vism21_mt_reflectivity_30, node000_lr0_b8_s_cb_vism43_mt_reflectivity_30, node000_lr0_b9_s_cb_vism47_mt_reflectivity_30, unnamed_291",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\lobby_mapveto.vpk",
+      "kind": "vpk",
+      "addon": "lobby_mapveto",
+      "hero": "node000_lr0_c0_s_cb_mesh_overlay0, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c10_s_cb_mesh_overlay10, node000_lr0_c11_s_cb_mesh_overlay11, node000_lr0_c12_s_cb_mesh_mat0_hr_sound_insula, node000_lr0_c12_s_cb_mesh_overlay12, node000_lr0_c13_s_cb_mesh_overlay13, node000_lr0_c14_s_cb_mesh_overlay14, node000_lr0_c15_s_cb_mesh_overlay15, node000_lr0_c16_s_cb_mesh_overlay16, node000_lr0_c1_s_cb_mesh_overlay1, node000_lr0_c2_s_cb_mesh_overlay2, node000_lr0_c3_s_cb_mesh_overlay3, node000_lr0_c4_s_cb_mesh_overlay4, node000_lr0_c5_s_cb_mesh_overlay5, node000_lr0_c6_s_cb_mesh_overlay6, node000_lr0_c7_s_cb_mesh_overlay7, node000_lr0_c8_s_cb_mesh_overlay8, node000_lr0_c8_s_mesh_base, node000_lr0_c9_s_cb_mesh_overlay9, node000_world_lr0_agg0_2_concrete_int_01, node000_world_lr0_agg10_1_wood_planks_2, node000_world_lr0_agg11_1_briefing_map_02_color, node000_world_lr0_agg12_1_autumn_presentation_podium_color, node000_world_lr0_agg13_1_podium_extras_color, node000_world_lr0_agg14_2_coop_ammo_stash_color, node000_world_lr0_agg15_1_coop_foot_locker_color, node000_world_lr0_agg16_2_coop_military_crate_color, node000_world_lr0_agg17_2_coop_weapon_rack_color, node000_world_lr0_agg18_1_coop_wooden_table_color, node000_world_lr0_agg19_2_grenade_box_color, node000_world_lr0_agg1_2_drainage_concreteceiling_01, node000_world_lr0_agg20_1_phoenix_briefing_board01_color, node000_world_lr0_agg21_7_ceiling_panel_grid_color, node000_world_lr0_agg22_1_projector_screen_color, node000_world_lr0_agg23_1_projector, node000_world_lr0_agg24_1_dust_shipping_crate_02_painted_color, node000_world_lr0_agg25_1_dust_door_46x106_05, node000_world_lr0_agg26_5_hr_dust_roof_trim001_color, node000_world_lr0_agg27_1_dust_window_bars_metal_01, node000_world_lr0_agg28_1_dust_window_frame_plaster_01, node000_world_lr0_agg29_3_weapon_crate_a, node000_world_lr0_agg2_2_hr_concrete_floor_05, node000_world_lr0_agg30_1_metal_ammo_box_1, node000_world_lr0_agg31_3_airduct_hvac_001, node000_world_lr0_agg32_1_weeds_01, node000_world_lr0_agg33_2_metal_door_001, node000_world_lr0_agg34_3_metal_pipe_001, node000_world_lr0_agg35_1_metal_pipe_002, node000_world_lr0_agg36_2_nuke_chair_color, node000_world_lr0_agg37_2_nuke_fire_extinguisher_color, node000_world_lr0_agg38_2_nuke_fluorescent_light_color, node000_world_lr0_agg39_1_nuke_fluorescent_light_on_color, node000_world_lr0_agg3_2_hr_concrete_polished_001, node000_world_lr0_agg40_2_nuke_twin_spot_02_color, node000_world_lr0_agg41_1_nuke_locker_color, node000_world_lr0_agg42_1_nuke_whiteboard_color, node000_world_lr0_agg43_1_nuke_sink_color, node000_world_lr0_agg44_2_signs_001, node000_world_lr0_agg45_1_sprinkler_001, node000_world_lr0_agg46_3_web_joist_001, node000_world_lr0_agg47_1_wires_001, node000_world_lr0_agg48_1_outlets_a, node000_world_lr0_agg49_1_food_pile_color, node000_world_lr0_agg4_2_hr_concrete_polished_001_dark, node000_world_lr0_agg50_1_hr_clothes_pile_color, node000_world_lr0_agg51_1_hardwareitems01, node000_world_lr0_agg52_1_sink, node000_world_lr0_agg53_2_survival_bucket_color, node000_world_lr0_agg54_1_survival_cardboard_color, node000_world_lr0_agg55_1_survival_radiator_color, node000_world_lr0_agg56_1_survival_shelf_color, node000_world_lr0_agg57_2_survival_outlets_switches_color, node000_world_lr0_agg58_3_hr_wall_cables_color, node000_world_lr0_agg59_1_chair_cafeteria, node000_world_lr0_agg5_3_hr_concrete_stair_001, node000_world_lr0_agg60_1_chair_office2, node000_world_lr0_agg61_1_phone_motel_new_color, node000_world_lr0_agg62_1_styrofoam_cups, node000_world_lr0_agg63_1_table_folding, node000_world_lr0_agg64_1_cardboard01_color, node000_world_lr0_agg65_1_light_shop, node000_world_lr0_agg66_1_lightbulb01a, node000_world_lr0_agg67_3_pipeset08d_128_001a, node000_world_lr0_agg68_1_ammocan, node000_world_lr0_agg69_1_hotel_ceiling_firealarm001, node000_world_lr0_agg6_2_hr_concrete_wall_005, node000_world_lr0_agg70_2_prison_objects004, node000_world_lr0_agg71_1_mill_floor01_blend, node000_world_lr0_agg72_1_plywood_ext_02, node000_world_lr0_agg7_2_hr_dust_blend_plaster_white_01c, node000_world_lr0_agg8_2_hr_dust_blend_plaster_white_02, node000_world_lr0_agg9_2_hr_dust_cinderblock_01, unnamed_2_27, unnamed_2_49, unnamed_2_62, unnamed_4, unnamed_6, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64_build_10924\\game\\csgo\\maps\\editor\\toolscene_lighting_de_dust_day.vpk",
+      "kind": "vpk",
+      "addon": "toolscene_lighting_de_dust_day",
+      "hero": "node000_lr0_c0_s_cb_mesh_base, node000_lr0_c0_s_cb_mesh_overlay0, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge100, node000_lr0_c0_s_cb_nomerge101, node000_lr0_c0_s_cb_nomerge102, node000_lr0_c0_s_cb_nomerge103, node000_lr0_c0_s_cb_nomerge104, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge33, node000_lr0_c0_s_cb_nomerge34, node000_lr0_c0_s_cb_nomerge35, node000_lr0_c0_s_cb_nomerge36, node000_lr0_c0_s_cb_nomerge37, node000_lr0_c0_s_cb_nomerge38, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge40, node000_lr0_c0_s_cb_nomerge41, node000_lr0_c0_s_cb_nomerge42, node000_lr0_c0_s_cb_nomerge43, node000_lr0_c0_s_cb_nomerge44, node000_lr0_c0_s_cb_nomerge45, node000_lr0_c0_s_cb_nomerge46, node000_lr0_c0_s_cb_nomerge47, node000_lr0_c0_s_cb_nomerge48, node000_lr0_c0_s_cb_nomerge49, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge50, node000_lr0_c0_s_cb_nomerge51, node000_lr0_c0_s_cb_nomerge52, node000_lr0_c0_s_cb_nomerge53, node000_lr0_c0_s_cb_nomerge54, node000_lr0_c0_s_cb_nomerge55, node000_lr0_c0_s_cb_nomerge56, node000_lr0_c0_s_cb_nomerge57, node000_lr0_c0_s_cb_nomerge58, node000_lr0_c0_s_cb_nomerge59, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge60, node000_lr0_c0_s_cb_nomerge61, node000_lr0_c0_s_cb_nomerge62, node000_lr0_c0_s_cb_nomerge63, node000_lr0_c0_s_cb_nomerge64, node000_lr0_c0_s_cb_nomerge65, node000_lr0_c0_s_cb_nomerge66, node000_lr0_c0_s_cb_nomerge67, node000_lr0_c0_s_cb_nomerge68, node000_lr0_c0_s_cb_nomerge69, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge70, node000_lr0_c0_s_cb_nomerge71, node000_lr0_c0_s_cb_nomerge72, node000_lr0_c0_s_cb_nomerge73, node000_lr0_c0_s_cb_nomerge74, node000_lr0_c0_s_cb_nomerge75, node000_lr0_c0_s_cb_nomerge76, node000_lr0_c0_s_cb_nomerge77, node000_lr0_c0_s_cb_nomerge78, node000_lr0_c0_s_cb_nomerge79, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge80, node000_lr0_c0_s_cb_nomerge81, node000_lr0_c0_s_cb_nomerge82, node000_lr0_c0_s_cb_nomerge83, node000_lr0_c0_s_cb_nomerge84, node000_lr0_c0_s_cb_nomerge85, node000_lr0_c0_s_cb_nomerge86, node000_lr0_c0_s_cb_nomerge87, node000_lr0_c0_s_cb_nomerge88, node000_lr0_c0_s_cb_nomerge89, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_cb_nomerge90, node000_lr0_c0_s_cb_nomerge91, node000_lr0_c0_s_cb_nomerge92, node000_lr0_c0_s_cb_nomerge93, node000_lr0_c0_s_cb_nomerge94, node000_lr0_c0_s_cb_nomerge95, node000_lr0_c0_s_cb_nomerge96, node000_lr0_c0_s_cb_nomerge97, node000_lr0_c0_s_cb_nomerge98, node000_lr0_c0_s_cb_nomerge99, node000_lr0_c2_s_cb_mesh_mat0_hr_dust_blend_f, node000_world_lr0_agg0_4_hr_dust_plaster_06, node000_world_lr0_agg1_2_hr_dust_plaster_06b, node000_world_lr0_agg2_2_hr_dust_plaster_06c, node000_world_lr0_agg3_2_hr_dust_plaster_09, node000_world_lr0_agg4_3_hr_dust_plaster_20b, node000_world_lr0_agg5_2_hr_dust_plaster_20c, unnamed_1080, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\xpshop_case.vpk",
+      "kind": "vpk",
+      "addon": "xpshop_case",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge7, node000_prop0_lr0_agg14_2_interior_shelving_001, node000_prop1_lr0_agg15_1_nuke_office_desk_deco_color, node000_prop2_lr0_agg16_12_overpass_cardboard_box_01, node000_prop3_lr0_agg17_45_csgo_drop_crate_generic_side, node000_prop4_lr0_agg18_8_inferno_wood_crate_plywood_01, node000_world_lr0_agg0_4_baggage_concrete_wall_01b, node000_world_lr0_agg10_2_warehouse_concrete_floor_001_blend, node000_world_lr0_agg11_8_wood_crate_covered_1, node000_world_lr0_agg12_2_interior_shelving_001, node000_world_lr0_agg13_1_rollup_door_001, node000_world_lr0_agg1_3_painted_metal_trim_blend_1, node000_world_lr0_agg2_4_hr_concrete_trim_002, node000_world_lr0_agg3_26_overpass_ammo_crate_02_tintable, node000_world_lr0_agg4_3_rollup_door_001, node000_world_lr0_agg5_42_csgo_drop_crate_generic_side, node000_world_lr0_agg6_2_metal_door_001, node000_world_lr0_agg7_2_rollup_door_001, node000_world_lr0_agg8_13_web_joist_001, node000_world_lr0_agg9_3_drywall_nonpatched_01, unnamed_167",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\season_medal.vpk",
+      "kind": "vpk",
+      "addon": "season_medal",
+      "hero": "n0_lr0_c0_s_cb_nomerge0, n0_lr0_c2_s_cb_mesh",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\nametag.vpk",
+      "kind": "vpk",
+      "addon": "nametag",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_tile_floor_diam",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\match_mvp_np.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_np",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_ace_playing_car, node000_world_lr0_agg0_2_reflectivity_30, unnamed_89",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\match_mvp_burndamage.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_burndamage",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_cm00_lp1609595102, unnamed_82_5",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\match_mvp_bombplant.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_bombplant",
+      "hero": "node000_world_lr0_agg0_2_reflectivity_30, unnamed_82_5",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\match_mvp_bombdefuse.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_bombdefuse",
+      "hero": "node000_world_lr0_agg0_2_reflectivity_30, unnamed_82_5",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\match_mvp_basic.vpk",
+      "kind": "vpk",
+      "addon": "match_mvp_basic",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_cm00_lp150427535, unnamed_89",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\major_souvenir_cases_major_24.vpk",
+      "kind": "vpk",
+      "addon": "major_souvenir_cases_major_24",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c2_s_cb_mesh_blocklight0_noshadow, node000_lr0_c2_s_cb_mesh_mat0_cobblestone_wal_b, node000_lr0_c2_s_cb_mesh_mat0_cobblestone_wal_nsh, node000_world_lr0_agg0_2_stone_cladding_1, node000_world_lr0_agg10_3_maple_tree_bark_1, node000_world_lr0_agg11_3_maple_tree_leaves_1, node000_world_lr0_agg1_1_bare_metal_trim_blend_2, node000_world_lr0_agg2_2_building_stone_trim_1, node000_world_lr0_agg3_1_flower_violet_1, node000_world_lr0_agg4_1_chicken_roasted, node000_world_lr0_agg5_3_food_container_set_1, node000_world_lr0_agg6_1_food_cooler_1, node000_world_lr0_agg7_1_foliage_weed_003, node000_world_lr0_agg8_1_bench_metal_rusted_01a, node000_world_lr0_agg9_1_bench_wood_painted_01a, unnamed_360",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\major_souvenir_cases_major_23.vpk",
+      "kind": "vpk",
+      "addon": "major_souvenir_cases_major_23",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30, node000_world_lr0_agg0_13_inferno_metalgates_01a_base, node000_world_lr0_agg10_3_pk01_planter_05, node000_world_lr0_agg11_10_cress_plant_kit_01, node000_world_lr0_agg1_1_inferno_tile_floor_03_church_blend, node000_world_lr0_agg2_39_stone_wall_church_inferno_01_blend, node000_world_lr0_agg3_2_inferno_trim_wood01_painted_blend_01, node000_world_lr0_agg4_3_bk01_trim_concrete01a, node000_world_lr0_agg5_1_chandelier_01, node000_world_lr0_agg6_2_furniture_couch_01b_tint, node000_world_lr0_agg7_2_bulb_01_glow_white_50, node000_world_lr0_agg8_4_lamp_02, node000_world_lr0_agg9_4_pk01_planter_04",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\major_souvenir_cases.vpk",
+      "kind": "vpk",
+      "addon": "major_souvenir_cases",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c2_s_mesh_mat0_warehouse_concr, node000_world_lr0_agg0_1_gray_50, node000_world_lr0_agg1_7_italy_wood_crate_1, node000_world_lr0_agg2_1_tarp_01",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\major_medal.vpk",
+      "kind": "vpk",
+      "addon": "major_medal",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c2_s_cb_mesh_mat0_tile_floor_diam",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\icon_generation_nuke.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_nuke",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_nsh, unnamed_1070, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\icon_generation_empty.vpk",
+      "kind": "vpk",
+      "addon": "icon_generation_empty",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_reflectivity_30_nsh, unnamed_1070",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\ui\\acknowledge_item.vpk",
+      "kind": "vpk",
+      "addon": "acknowledge_item",
+      "hero": "node000_lr0_c0_s_cb_nomerge0",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\templates\\env_sun_entity_template.vpk",
+      "kind": "vpk",
+      "addon": "env_sun_entity_template",
+      "hero": "node000_lr0_b0_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b0_s_cb_vism46_mt_reflectivity_30, node000_lr0_b10_s_cb_vism45_mt_reflectivity_30, node000_lr0_b11_s_cb_vism29_mt_reflectivity_30, node000_lr0_b12_s_cb_vism39_mt_reflectivity_30, node000_lr0_b13_s_cb_vism45_mt_reflectivity_30, node000_lr0_b1_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b1_s_cb_vism42_mt_reflectivity_30, node000_lr0_b2_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b2_s_cb_vism45_mt_reflectivity_30, node000_lr0_b3_s_cb_vism32_mt_reflectivity_30, node000_lr0_b4_s_cb_vism31_mt_reflectivity_30, node000_lr0_b5_s_cb_vism47_mt_reflectivity_30, node000_lr0_b6_s_cb_vism45_mt_reflectivity_30, node000_lr0_b7_s_cb_vism34_mt_reflectivity_30, node000_lr0_b8_s_cb_vism48_mt_reflectivity_30, node000_lr0_b9_s_cb_vism26_mt_reflectivity_30, unnamed_303, unnamed_310",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\templates\\env_particle_glow_template.vpk",
+      "kind": "vpk",
+      "addon": "env_particle_glow_template",
+      "hero": "node000_lr0_b0_s_cb_mesh_base, node000_lr0_b0_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b0_s_cb_vism33_mt_reflectivity_30, node000_lr0_b10_s_cb_vism46_mt_reflectivity_30, node000_lr0_b11_s_cb_vism44_mt_reflectivity_30, node000_lr0_b12_s_cb_vism46_mt_reflectivity_30, node000_lr0_b13_s_cb_vism48_mt_reflectivity_30, node000_lr0_b14_s_cb_vism35_mt_reflectivity_30, node000_lr0_b15_s_cb_vism6_mt_default_concrete_wall00, node000_lr0_b1_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b1_s_cb_vism36_mt_reflectivity_30, node000_lr0_b2_s_cb_mesh_mat0_reflectivity_30, node000_lr0_b2_s_cb_vism48_mt_reflectivity_30, node000_lr0_b3_s_cb_vism13_mt_stained_glass_a, node000_lr0_b4_s_cb_vism19_mt_reflectivity_30, node000_lr0_b5_s_cb_vism42_mt_reflectivity_30, node000_lr0_b6_s_cb_vism46_mt_reflectivity_30, node000_lr0_b7_s_cb_vism21_mt_reflectivity_30, node000_lr0_b8_s_cb_vism43_mt_reflectivity_30, node000_lr0_b9_s_cb_vism47_mt_reflectivity_30, unnamed_291",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\overpass\\overpass_3d_skybox.vpk",
+      "kind": "vpk",
+      "addon": "overpass_3d_skybox",
+      "hero": "node000_lr0_c0s_cb_blmesh_blocklight0_noshadow, node000_lr0_c0s_cb_bnomerge0, node000_lr0_c0s_cb_bnomerge1, node000_lr0_c0s_cb_bnomerge2, node000_lr0_c0s_cb_bnomerge3, node000_lr0_c0s_cb_bnomerge4, node000_lr0_c0s_cb_bnomerge5, node000_lr0_c0s_cb_bnomerge6, node000_lr0_c0s_cb_bnomerge7, node000_lr0_c1s_cb_blmesh_blocklight1_noshadow, node000_lr0_c2s_cb_blmesh_blocklight2_noshadow, node000_lr0_c2s_cbmesh_mat0_hr_asphalt_001_nsh, node000_lr0_c2s_cbmesh_mat0_hr_asphalt_001_nz_nsh, node000_lr0_c3s_cb_blmesh_blocklight3_noshadow, node000_lr0_c4s_cb_blmesh_blocklight4_noshadow, node000_lr0_c5s_cb_blmesh_blocklight5_noshadow, node000_lr0_c6s_cb_blmesh_blocklight6_noshadow, node000_lr0_c8s_cb_blmesh_blocklight7_noshadow, node000_world_lr0_agg0_1_windowbrightness, node000_world_lr0_agg10_1_concrete_15_trim_blend_1, node000_world_lr0_agg11_1_concrete_4, node000_world_lr0_agg12_2_hotel_ceiling01a, node000_world_lr0_agg13_3_hotel_ceiling01a, node000_world_lr0_agg14_1_tv_tower, node000_world_lr0_agg15_1_tv_tower_railings, node000_world_lr0_agg16_2_bare_metal_trim_blend_1b, node000_world_lr0_agg17_1_bare_metal_trim_blend_1b, node000_world_lr0_agg18_3_bare_metal_trim_blend_1b, node000_world_lr0_agg19_3_painted_metal_trim_blend_1, node000_world_lr0_agg1_1_nuke_concrete_wall_001, node000_world_lr0_agg20_2_painted_metal_trim_blend_2, node000_world_lr0_agg21_3_painted_wood_trim_1, node000_world_lr0_agg22_2_plywood_trim_blend_1, node000_world_lr0_agg23_2_building_plaster_trim01a, node000_world_lr0_agg24_3_building_plaster_trim01a, node000_world_lr0_agg25_1_building_plaster_trim01a, node000_world_lr0_agg26_1_railing01, node000_world_lr0_agg27_1_railing01a, node000_world_lr0_agg28_2_overpass_billboard_color, node000_world_lr0_agg29_1_acvent01, node000_world_lr0_agg2_2_brick_wall_blend_1, node000_world_lr0_agg30_2_german_posters, node000_world_lr0_agg3_2_building_windows_01_on, node000_world_lr0_agg4_2_building_windows_03, node000_world_lr0_agg5_2_roof_metal_painted_1, node000_world_lr0_agg6_1_concrete_12_blend_2, node000_world_lr0_agg7_1_concrete_12_blend_2, node000_world_lr0_agg8_1_concrete_12_blend_3, node000_world_lr0_agg9_1_concrete_15_trim_blend_1",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\misc\\terrorist_wingman_intro.vpk",
+      "kind": "vpk",
+      "addon": "terrorist_wingman_intro",
+      "hero": "world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\misc\\terrorist_team_intro_variant2.vpk",
+      "kind": "vpk",
+      "addon": "terrorist_team_intro_variant2",
+      "hero": "world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\misc\\terrorist_team_intro.vpk",
+      "kind": "vpk",
+      "addon": "terrorist_team_intro",
+      "hero": "world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\misc\\team_select.vpk",
+      "kind": "vpk",
+      "addon": "team_select",
+      "hero": "world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\misc\\end_of_match.vpk",
+      "kind": "vpk",
+      "addon": "end_of_match",
+      "hero": "world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\misc\\counterterrorist_wingman_intro.vpk",
+      "kind": "vpk",
+      "addon": "counterterrorist_wingman_intro",
+      "hero": "world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\misc\\counterterrorist_team_intro_variant2.vpk",
+      "kind": "vpk",
+      "addon": "counterterrorist_team_intro_variant2",
+      "hero": "world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\misc\\counterterrorist_team_intro.vpk",
+      "kind": "vpk",
+      "addon": "counterterrorist_team_intro",
+      "hero": "world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_vertigo\\skybox2.vpk",
+      "kind": "vpk",
+      "addon": "skybox2",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge100, node000_lr0_c0_s_cb_nomerge101, node000_lr0_c0_s_cb_nomerge102, node000_lr0_c0_s_cb_nomerge103, node000_lr0_c0_s_cb_nomerge104, node000_lr0_c0_s_cb_nomerge105, node000_lr0_c0_s_cb_nomerge106, node000_lr0_c0_s_cb_nomerge107, node000_lr0_c0_s_cb_nomerge108, node000_lr0_c0_s_cb_nomerge109, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge110, node000_lr0_c0_s_cb_nomerge111, node000_lr0_c0_s_cb_nomerge112, node000_lr0_c0_s_cb_nomerge113, node000_lr0_c0_s_cb_nomerge114, node000_lr0_c0_s_cb_nomerge115, node000_lr0_c0_s_cb_nomerge116, node000_lr0_c0_s_cb_nomerge117, node000_lr0_c0_s_cb_nomerge118, node000_lr0_c0_s_cb_nomerge119, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge120, node000_lr0_c0_s_cb_nomerge121, node000_lr0_c0_s_cb_nomerge122, node000_lr0_c0_s_cb_nomerge123, node000_lr0_c0_s_cb_nomerge124, node000_lr0_c0_s_cb_nomerge125, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge133, node000_lr0_c0_s_cb_nomerge134, node000_lr0_c0_s_cb_nomerge139, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge140, node000_lr0_c0_s_cb_nomerge148, node000_lr0_c0_s_cb_nomerge149, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge150, node000_lr0_c0_s_cb_nomerge151, node000_lr0_c0_s_cb_nomerge153, node000_lr0_c0_s_cb_nomerge154, node000_lr0_c0_s_cb_nomerge155, node000_lr0_c0_s_cb_nomerge156, node000_lr0_c0_s_cb_nomerge157, node000_lr0_c0_s_cb_nomerge158, node000_lr0_c0_s_cb_nomerge159, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge160, node000_lr0_c0_s_cb_nomerge161, node000_lr0_c0_s_cb_nomerge162, node000_lr0_c0_s_cb_nomerge163, node000_lr0_c0_s_cb_nomerge164, node000_lr0_c0_s_cb_nomerge165, node000_lr0_c0_s_cb_nomerge166, node000_lr0_c0_s_cb_nomerge167, node000_lr0_c0_s_cb_nomerge168, node000_lr0_c0_s_cb_nomerge169, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge170, node000_lr0_c0_s_cb_nomerge171, node000_lr0_c0_s_cb_nomerge172, node000_lr0_c0_s_cb_nomerge173, node000_lr0_c0_s_cb_nomerge174, node000_lr0_c0_s_cb_nomerge175, node000_lr0_c0_s_cb_nomerge176, node000_lr0_c0_s_cb_nomerge177, node000_lr0_c0_s_cb_nomerge178, node000_lr0_c0_s_cb_nomerge179, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge180, node000_lr0_c0_s_cb_nomerge181, node000_lr0_c0_s_cb_nomerge182, node000_lr0_c0_s_cb_nomerge183, node000_lr0_c0_s_cb_nomerge184, node000_lr0_c0_s_cb_nomerge185, node000_lr0_c0_s_cb_nomerge186, node000_lr0_c0_s_cb_nomerge187, node000_lr0_c0_s_cb_nomerge188, node000_lr0_c0_s_cb_nomerge189, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge190, node000_lr0_c0_s_cb_nomerge191, node000_lr0_c0_s_cb_nomerge192, node000_lr0_c0_s_cb_nomerge193, node000_lr0_c0_s_cb_nomerge194, node000_lr0_c0_s_cb_nomerge195, node000_lr0_c0_s_cb_nomerge196, node000_lr0_c0_s_cb_nomerge197, node000_lr0_c0_s_cb_nomerge198, node000_lr0_c0_s_cb_nomerge199, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge200, node000_lr0_c0_s_cb_nomerge201, node000_lr0_c0_s_cb_nomerge202, node000_lr0_c0_s_cb_nomerge203, node000_lr0_c0_s_cb_nomerge204, node000_lr0_c0_s_cb_nomerge205, node000_lr0_c0_s_cb_nomerge206, node000_lr0_c0_s_cb_nomerge207, node000_lr0_c0_s_cb_nomerge208, node000_lr0_c0_s_cb_nomerge209, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge210, node000_lr0_c0_s_cb_nomerge211, node000_lr0_c0_s_cb_nomerge212, node000_lr0_c0_s_cb_nomerge213, node000_lr0_c0_s_cb_nomerge214, node000_lr0_c0_s_cb_nomerge215, node000_lr0_c0_s_cb_nomerge216, node000_lr0_c0_s_cb_nomerge217, node000_lr0_c0_s_cb_nomerge218, node000_lr0_c0_s_cb_nomerge219, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge220, node000_lr0_c0_s_cb_nomerge221, node000_lr0_c0_s_cb_nomerge222, node000_lr0_c0_s_cb_nomerge223, node000_lr0_c0_s_cb_nomerge224, node000_lr0_c0_s_cb_nomerge225, node000_lr0_c0_s_cb_nomerge226, node000_lr0_c0_s_cb_nomerge227, node000_lr0_c0_s_cb_nomerge228, node000_lr0_c0_s_cb_nomerge229, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge230, node000_lr0_c0_s_cb_nomerge231, node000_lr0_c0_s_cb_nomerge232, node000_lr0_c0_s_cb_nomerge233, node000_lr0_c0_s_cb_nomerge234, node000_lr0_c0_s_cb_nomerge235, node000_lr0_c0_s_cb_nomerge236, node000_lr0_c0_s_cb_nomerge237, node000_lr0_c0_s_cb_nomerge238, node000_lr0_c0_s_cb_nomerge239, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge240, node000_lr0_c0_s_cb_nomerge241, node000_lr0_c0_s_cb_nomerge242, node000_lr0_c0_s_cb_nomerge243, node000_lr0_c0_s_cb_nomerge244, node000_lr0_c0_s_cb_nomerge245, node000_lr0_c0_s_cb_nomerge246, node000_lr0_c0_s_cb_nomerge247, node000_lr0_c0_s_cb_nomerge248, node000_lr0_c0_s_cb_nomerge249, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge250, node000_lr0_c0_s_cb_nomerge251, node000_lr0_c0_s_cb_nomerge252, node000_lr0_c0_s_cb_nomerge253, node000_lr0_c0_s_cb_nomerge254, node000_lr0_c0_s_cb_nomerge255, node000_lr0_c0_s_cb_nomerge256, node000_lr0_c0_s_cb_nomerge257, node000_lr0_c0_s_cb_nomerge258, node000_lr0_c0_s_cb_nomerge259, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge260, node000_lr0_c0_s_cb_nomerge261, node000_lr0_c0_s_cb_nomerge262, node000_lr0_c0_s_cb_nomerge263, node000_lr0_c0_s_cb_nomerge264, node000_lr0_c0_s_cb_nomerge265, node000_lr0_c0_s_cb_nomerge266, node000_lr0_c0_s_cb_nomerge267, node000_lr0_c0_s_cb_nomerge268, node000_lr0_c0_s_cb_nomerge269, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge270, node000_lr0_c0_s_cb_nomerge271, node000_lr0_c0_s_cb_nomerge272, node000_lr0_c0_s_cb_nomerge273, node000_lr0_c0_s_cb_nomerge274, node000_lr0_c0_s_cb_nomerge275, node000_lr0_c0_s_cb_nomerge276, node000_lr0_c0_s_cb_nomerge277, node000_lr0_c0_s_cb_nomerge278, node000_lr0_c0_s_cb_nomerge279, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge280, node000_lr0_c0_s_cb_nomerge281, node000_lr0_c0_s_cb_nomerge282, node000_lr0_c0_s_cb_nomerge283, node000_lr0_c0_s_cb_nomerge284, node000_lr0_c0_s_cb_nomerge285, node000_lr0_c0_s_cb_nomerge286, node000_lr0_c0_s_cb_nomerge287, node000_lr0_c0_s_cb_nomerge288, node000_lr0_c0_s_cb_nomerge289, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge290, node000_lr0_c0_s_cb_nomerge291, node000_lr0_c0_s_cb_nomerge292, node000_lr0_c0_s_cb_nomerge293, node000_lr0_c0_s_cb_nomerge294, node000_lr0_c0_s_cb_nomerge295, node000_lr0_c0_s_cb_nomerge296, node000_lr0_c0_s_cb_nomerge297, node000_lr0_c0_s_cb_nomerge298, node000_lr0_c0_s_cb_nomerge299, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge300, node000_lr0_c0_s_cb_nomerge301, node000_lr0_c0_s_cb_nomerge302, node000_lr0_c0_s_cb_nomerge303, node000_lr0_c0_s_cb_nomerge304, node000_lr0_c0_s_cb_nomerge305, node000_lr0_c0_s_cb_nomerge306, node000_lr0_c0_s_cb_nomerge307, node000_lr0_c0_s_cb_nomerge308, node000_lr0_c0_s_cb_nomerge309, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge310, node000_lr0_c0_s_cb_nomerge311, node000_lr0_c0_s_cb_nomerge312, node000_lr0_c0_s_cb_nomerge313, node000_lr0_c0_s_cb_nomerge314, node000_lr0_c0_s_cb_nomerge315, node000_lr0_c0_s_cb_nomerge316, node000_lr0_c0_s_cb_nomerge317, node000_lr0_c0_s_cb_nomerge318, node000_lr0_c0_s_cb_nomerge319, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge320, node000_lr0_c0_s_cb_nomerge321, node000_lr0_c0_s_cb_nomerge322, node000_lr0_c0_s_cb_nomerge323, node000_lr0_c0_s_cb_nomerge324, node000_lr0_c0_s_cb_nomerge325, node000_lr0_c0_s_cb_nomerge326, node000_lr0_c0_s_cb_nomerge327, node000_lr0_c0_s_cb_nomerge328, node000_lr0_c0_s_cb_nomerge329, node000_lr0_c0_s_cb_nomerge330, node000_lr0_c0_s_cb_nomerge331, node000_lr0_c0_s_cb_nomerge332, node000_lr0_c0_s_cb_nomerge333, node000_lr0_c0_s_cb_nomerge334, node000_lr0_c0_s_cb_nomerge335, node000_lr0_c0_s_cb_nomerge336, node000_lr0_c0_s_cb_nomerge337, node000_lr0_c0_s_cb_nomerge338, node000_lr0_c0_s_cb_nomerge339, node000_lr0_c0_s_cb_nomerge340, node000_lr0_c0_s_cb_nomerge341, node000_lr0_c0_s_cb_nomerge342, node000_lr0_c0_s_cb_nomerge343, node000_lr0_c0_s_cb_nomerge344, node000_lr0_c0_s_cb_nomerge345, node000_lr0_c0_s_cb_nomerge346, node000_lr0_c0_s_cb_nomerge347, node000_lr0_c0_s_cb_nomerge348, node000_lr0_c0_s_cb_nomerge349, node000_lr0_c0_s_cb_nomerge350, node000_lr0_c0_s_cb_nomerge351, node000_lr0_c0_s_cb_nomerge352, node000_lr0_c0_s_cb_nomerge353, node000_lr0_c0_s_cb_nomerge354, node000_lr0_c0_s_cb_nomerge355, node000_lr0_c0_s_cb_nomerge356, node000_lr0_c0_s_cb_nomerge357, node000_lr0_c0_s_cb_nomerge358, node000_lr0_c0_s_cb_nomerge359, node000_lr0_c0_s_cb_nomerge360, node000_lr0_c0_s_cb_nomerge361, node000_lr0_c0_s_cb_nomerge362, node000_lr0_c0_s_cb_nomerge363, node000_lr0_c0_s_cb_nomerge364, node000_lr0_c0_s_cb_nomerge365, node000_lr0_c0_s_cb_nomerge366, node000_lr0_c0_s_cb_nomerge367, node000_lr0_c0_s_cb_nomerge368, node000_lr0_c0_s_cb_nomerge369, node000_lr0_c0_s_cb_nomerge370, node000_lr0_c0_s_cb_nomerge371, node000_lr0_c0_s_cb_nomerge372, node000_lr0_c0_s_cb_nomerge373, node000_lr0_c0_s_cb_nomerge374, node000_lr0_c0_s_cb_nomerge375, node000_lr0_c0_s_cb_nomerge376, node000_lr0_c0_s_cb_nomerge377, node000_lr0_c0_s_cb_nomerge378, node000_lr0_c0_s_cb_nomerge379, node000_lr0_c0_s_cb_nomerge380, node000_lr0_c0_s_cb_nomerge381, node000_lr0_c0_s_cb_nomerge382, node000_lr0_c0_s_cb_nomerge383, node000_lr0_c0_s_cb_nomerge384, node000_lr0_c0_s_cb_nomerge385, node000_lr0_c0_s_cb_nomerge386, node000_lr0_c0_s_cb_nomerge387, node000_lr0_c0_s_cb_nomerge388, node000_lr0_c0_s_cb_nomerge389, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge390, node000_lr0_c0_s_cb_nomerge391, node000_lr0_c0_s_cb_nomerge392, node000_lr0_c0_s_cb_nomerge393, node000_lr0_c0_s_cb_nomerge394, node000_lr0_c0_s_cb_nomerge395, node000_lr0_c0_s_cb_nomerge396, node000_lr0_c0_s_cb_nomerge397, node000_lr0_c0_s_cb_nomerge398, node000_lr0_c0_s_cb_nomerge399, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge40, node000_lr0_c0_s_cb_nomerge400, node000_lr0_c0_s_cb_nomerge401, node000_lr0_c0_s_cb_nomerge402, node000_lr0_c0_s_cb_nomerge403, node000_lr0_c0_s_cb_nomerge404, node000_lr0_c0_s_cb_nomerge405, node000_lr0_c0_s_cb_nomerge406, node000_lr0_c0_s_cb_nomerge407, node000_lr0_c0_s_cb_nomerge408, node000_lr0_c0_s_cb_nomerge409, node000_lr0_c0_s_cb_nomerge410, node000_lr0_c0_s_cb_nomerge411, node000_lr0_c0_s_cb_nomerge412, node000_lr0_c0_s_cb_nomerge413, node000_lr0_c0_s_cb_nomerge414, node000_lr0_c0_s_cb_nomerge415, node000_lr0_c0_s_cb_nomerge416, node000_lr0_c0_s_cb_nomerge417, node000_lr0_c0_s_cb_nomerge418, node000_lr0_c0_s_cb_nomerge419, node000_lr0_c0_s_cb_nomerge420, node000_lr0_c0_s_cb_nomerge421, node000_lr0_c0_s_cb_nomerge422, node000_lr0_c0_s_cb_nomerge423, node000_lr0_c0_s_cb_nomerge424, node000_lr0_c0_s_cb_nomerge425, node000_lr0_c0_s_cb_nomerge426, node000_lr0_c0_s_cb_nomerge427, node000_lr0_c0_s_cb_nomerge428, node000_lr0_c0_s_cb_nomerge429, node000_lr0_c0_s_cb_nomerge430, node000_lr0_c0_s_cb_nomerge431, node000_lr0_c0_s_cb_nomerge432, node000_lr0_c0_s_cb_nomerge433, node000_lr0_c0_s_cb_nomerge434, node000_lr0_c0_s_cb_nomerge435, node000_lr0_c0_s_cb_nomerge436, node000_lr0_c0_s_cb_nomerge437, node000_lr0_c0_s_cb_nomerge438, node000_lr0_c0_s_cb_nomerge439, node000_lr0_c0_s_cb_nomerge44, node000_lr0_c0_s_cb_nomerge440, node000_lr0_c0_s_cb_nomerge441, node000_lr0_c0_s_cb_nomerge442, node000_lr0_c0_s_cb_nomerge443, node000_lr0_c0_s_cb_nomerge444, node000_lr0_c0_s_cb_nomerge445, node000_lr0_c0_s_cb_nomerge446, node000_lr0_c0_s_cb_nomerge447, node000_lr0_c0_s_cb_nomerge448, node000_lr0_c0_s_cb_nomerge449, node000_lr0_c0_s_cb_nomerge45, node000_lr0_c0_s_cb_nomerge450, node000_lr0_c0_s_cb_nomerge451, node000_lr0_c0_s_cb_nomerge452, node000_lr0_c0_s_cb_nomerge453, node000_lr0_c0_s_cb_nomerge454, node000_lr0_c0_s_cb_nomerge455, node000_lr0_c0_s_cb_nomerge456, node000_lr0_c0_s_cb_nomerge457, node000_lr0_c0_s_cb_nomerge458, node000_lr0_c0_s_cb_nomerge459, node000_lr0_c0_s_cb_nomerge46, node000_lr0_c0_s_cb_nomerge460, node000_lr0_c0_s_cb_nomerge461, node000_lr0_c0_s_cb_nomerge462, node000_lr0_c0_s_cb_nomerge463, node000_lr0_c0_s_cb_nomerge464, node000_lr0_c0_s_cb_nomerge465, node000_lr0_c0_s_cb_nomerge466, node000_lr0_c0_s_cb_nomerge467, node000_lr0_c0_s_cb_nomerge468, node000_lr0_c0_s_cb_nomerge469, node000_lr0_c0_s_cb_nomerge470, node000_lr0_c0_s_cb_nomerge471, node000_lr0_c0_s_cb_nomerge472, node000_lr0_c0_s_cb_nomerge473, node000_lr0_c0_s_cb_nomerge474, node000_lr0_c0_s_cb_nomerge475, node000_lr0_c0_s_cb_nomerge476, node000_lr0_c0_s_cb_nomerge477, node000_lr0_c0_s_cb_nomerge478, node000_lr0_c0_s_cb_nomerge479, node000_lr0_c0_s_cb_nomerge480, node000_lr0_c0_s_cb_nomerge481, node000_lr0_c0_s_cb_nomerge482, node000_lr0_c0_s_cb_nomerge483, node000_lr0_c0_s_cb_nomerge484, node000_lr0_c0_s_cb_nomerge485, node000_lr0_c0_s_cb_nomerge486, node000_lr0_c0_s_cb_nomerge487, node000_lr0_c0_s_cb_nomerge488, node000_lr0_c0_s_cb_nomerge489, node000_lr0_c0_s_cb_nomerge490, node000_lr0_c0_s_cb_nomerge491, node000_lr0_c0_s_cb_nomerge492, node000_lr0_c0_s_cb_nomerge493, node000_lr0_c0_s_cb_nomerge494, node000_lr0_c0_s_cb_nomerge495, node000_lr0_c0_s_cb_nomerge496, node000_lr0_c0_s_cb_nomerge497, node000_lr0_c0_s_cb_nomerge498, node000_lr0_c0_s_cb_nomerge499, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge50, node000_lr0_c0_s_cb_nomerge500, node000_lr0_c0_s_cb_nomerge501, node000_lr0_c0_s_cb_nomerge502, node000_lr0_c0_s_cb_nomerge503, node000_lr0_c0_s_cb_nomerge504, node000_lr0_c0_s_cb_nomerge505, node000_lr0_c0_s_cb_nomerge506, node000_lr0_c0_s_cb_nomerge507, node000_lr0_c0_s_cb_nomerge508, node000_lr0_c0_s_cb_nomerge509, node000_lr0_c0_s_cb_nomerge51, node000_lr0_c0_s_cb_nomerge510, node000_lr0_c0_s_cb_nomerge511, node000_lr0_c0_s_cb_nomerge512, node000_lr0_c0_s_cb_nomerge513, node000_lr0_c0_s_cb_nomerge514, node000_lr0_c0_s_cb_nomerge515, node000_lr0_c0_s_cb_nomerge516, node000_lr0_c0_s_cb_nomerge517, node000_lr0_c0_s_cb_nomerge518, node000_lr0_c0_s_cb_nomerge519, node000_lr0_c0_s_cb_nomerge52, node000_lr0_c0_s_cb_nomerge520, node000_lr0_c0_s_cb_nomerge521, node000_lr0_c0_s_cb_nomerge522, node000_lr0_c0_s_cb_nomerge523, node000_lr0_c0_s_cb_nomerge524, node000_lr0_c0_s_cb_nomerge525, node000_lr0_c0_s_cb_nomerge526, node000_lr0_c0_s_cb_nomerge527, node000_lr0_c0_s_cb_nomerge528, node000_lr0_c0_s_cb_nomerge529, node000_lr0_c0_s_cb_nomerge530, node000_lr0_c0_s_cb_nomerge531, node000_lr0_c0_s_cb_nomerge532, node000_lr0_c0_s_cb_nomerge533, node000_lr0_c0_s_cb_nomerge534, node000_lr0_c0_s_cb_nomerge535, node000_lr0_c0_s_cb_nomerge536, node000_lr0_c0_s_cb_nomerge537, node000_lr0_c0_s_cb_nomerge538, node000_lr0_c0_s_cb_nomerge539, node000_lr0_c0_s_cb_nomerge54, node000_lr0_c0_s_cb_nomerge540, node000_lr0_c0_s_cb_nomerge541, node000_lr0_c0_s_cb_nomerge542, node000_lr0_c0_s_cb_nomerge543, node000_lr0_c0_s_cb_nomerge544, node000_lr0_c0_s_cb_nomerge545, node000_lr0_c0_s_cb_nomerge546, node000_lr0_c0_s_cb_nomerge547, node000_lr0_c0_s_cb_nomerge548, node000_lr0_c0_s_cb_nomerge549, node000_lr0_c0_s_cb_nomerge55, node000_lr0_c0_s_cb_nomerge550, node000_lr0_c0_s_cb_nomerge551, node000_lr0_c0_s_cb_nomerge552, node000_lr0_c0_s_cb_nomerge553, node000_lr0_c0_s_cb_nomerge554, node000_lr0_c0_s_cb_nomerge555, node000_lr0_c0_s_cb_nomerge556, node000_lr0_c0_s_cb_nomerge557, node000_lr0_c0_s_cb_nomerge558, node000_lr0_c0_s_cb_nomerge559, node000_lr0_c0_s_cb_nomerge56, node000_lr0_c0_s_cb_nomerge560, node000_lr0_c0_s_cb_nomerge561, node000_lr0_c0_s_cb_nomerge562, node000_lr0_c0_s_cb_nomerge563, node000_lr0_c0_s_cb_nomerge564, node000_lr0_c0_s_cb_nomerge565, node000_lr0_c0_s_cb_nomerge566, node000_lr0_c0_s_cb_nomerge567, node000_lr0_c0_s_cb_nomerge568, node000_lr0_c0_s_cb_nomerge569, node000_lr0_c0_s_cb_nomerge57, node000_lr0_c0_s_cb_nomerge570, node000_lr0_c0_s_cb_nomerge571, node000_lr0_c0_s_cb_nomerge572, node000_lr0_c0_s_cb_nomerge573, node000_lr0_c0_s_cb_nomerge574, node000_lr0_c0_s_cb_nomerge575, node000_lr0_c0_s_cb_nomerge576, node000_lr0_c0_s_cb_nomerge577, node000_lr0_c0_s_cb_nomerge578, node000_lr0_c0_s_cb_nomerge579, node000_lr0_c0_s_cb_nomerge58, node000_lr0_c0_s_cb_nomerge580, node000_lr0_c0_s_cb_nomerge581, node000_lr0_c0_s_cb_nomerge582, node000_lr0_c0_s_cb_nomerge583, node000_lr0_c0_s_cb_nomerge584, node000_lr0_c0_s_cb_nomerge585, node000_lr0_c0_s_cb_nomerge586, node000_lr0_c0_s_cb_nomerge587, node000_lr0_c0_s_cb_nomerge588, node000_lr0_c0_s_cb_nomerge589, node000_lr0_c0_s_cb_nomerge59, node000_lr0_c0_s_cb_nomerge590, node000_lr0_c0_s_cb_nomerge591, node000_lr0_c0_s_cb_nomerge592, node000_lr0_c0_s_cb_nomerge593, node000_lr0_c0_s_cb_nomerge594, node000_lr0_c0_s_cb_nomerge595, node000_lr0_c0_s_cb_nomerge596, node000_lr0_c0_s_cb_nomerge597, node000_lr0_c0_s_cb_nomerge598, node000_lr0_c0_s_cb_nomerge599, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge60, node000_lr0_c0_s_cb_nomerge600, node000_lr0_c0_s_cb_nomerge601, node000_lr0_c0_s_cb_nomerge602, node000_lr0_c0_s_cb_nomerge603, node000_lr0_c0_s_cb_nomerge604, node000_lr0_c0_s_cb_nomerge605, node000_lr0_c0_s_cb_nomerge606, node000_lr0_c0_s_cb_nomerge607, node000_lr0_c0_s_cb_nomerge608, node000_lr0_c0_s_cb_nomerge609, node000_lr0_c0_s_cb_nomerge61, node000_lr0_c0_s_cb_nomerge610, node000_lr0_c0_s_cb_nomerge611, node000_lr0_c0_s_cb_nomerge612, node000_lr0_c0_s_cb_nomerge613, node000_lr0_c0_s_cb_nomerge614, node000_lr0_c0_s_cb_nomerge615, node000_lr0_c0_s_cb_nomerge616, node000_lr0_c0_s_cb_nomerge617, node000_lr0_c0_s_cb_nomerge619, node000_lr0_c0_s_cb_nomerge62, node000_lr0_c0_s_cb_nomerge63, node000_lr0_c0_s_cb_nomerge64, node000_lr0_c0_s_cb_nomerge65, node000_lr0_c0_s_cb_nomerge66, node000_lr0_c0_s_cb_nomerge67, node000_lr0_c0_s_cb_nomerge68, node000_lr0_c0_s_cb_nomerge69, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge70, node000_lr0_c0_s_cb_nomerge71, node000_lr0_c0_s_cb_nomerge72, node000_lr0_c0_s_cb_nomerge73, node000_lr0_c0_s_cb_nomerge74, node000_lr0_c0_s_cb_nomerge75, node000_lr0_c0_s_cb_nomerge76, node000_lr0_c0_s_cb_nomerge77, node000_lr0_c0_s_cb_nomerge78, node000_lr0_c0_s_cb_nomerge79, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge80, node000_lr0_c0_s_cb_nomerge81, node000_lr0_c0_s_cb_nomerge82, node000_lr0_c0_s_cb_nomerge83, node000_lr0_c0_s_cb_nomerge84, node000_lr0_c0_s_cb_nomerge85, node000_lr0_c0_s_cb_nomerge86, node000_lr0_c0_s_cb_nomerge87, node000_lr0_c0_s_cb_nomerge88, node000_lr0_c0_s_cb_nomerge89, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_cb_nomerge90, node000_lr0_c0_s_cb_nomerge91, node000_lr0_c0_s_cb_nomerge92, node000_lr0_c0_s_cb_nomerge93, node000_lr0_c0_s_cb_nomerge94, node000_lr0_c0_s_cb_nomerge95, node000_lr0_c0_s_cb_nomerge96, node000_lr0_c0_s_cb_nomerge97, node000_lr0_c0_s_cb_nomerge98, node000_lr0_c0_s_cb_nomerge99, node000_lr0_c0_s_nomerge126, node000_lr0_c0_s_nomerge127, node000_lr0_c0_s_nomerge128, node000_lr0_c0_s_nomerge129, node000_lr0_c0_s_nomerge130, node000_lr0_c0_s_nomerge131, node000_lr0_c0_s_nomerge132, node000_lr0_c0_s_nomerge135, node000_lr0_c0_s_nomerge136, node000_lr0_c0_s_nomerge137, node000_lr0_c0_s_nomerge138, node000_lr0_c0_s_nomerge141, node000_lr0_c0_s_nomerge142, node000_lr0_c0_s_nomerge143, node000_lr0_c0_s_nomerge144, node000_lr0_c0_s_nomerge145, node000_lr0_c0_s_nomerge146, node000_lr0_c0_s_nomerge147, node000_lr0_c0_s_nomerge152, node000_lr0_c0_s_nomerge33, node000_lr0_c0_s_nomerge34, node000_lr0_c0_s_nomerge35, node000_lr0_c0_s_nomerge36, node000_lr0_c0_s_nomerge37, node000_lr0_c0_s_nomerge38, node000_lr0_c0_s_nomerge41, node000_lr0_c0_s_nomerge42, node000_lr0_c0_s_nomerge43, node000_lr0_c0_s_nomerge47, node000_lr0_c0_s_nomerge48, node000_lr0_c0_s_nomerge49, node000_lr0_c0_s_nomerge53, node000_lr0_c0_s_nomerge618, node000_lr0_c37799_s_cb_mesh_mat0_de_vertigo_skyb, node000_world_lr0_agg0_2_cityprops, node000_world_lr0_agg1_4_citystreets, node000_world_lr0_agg2_4_de_vertigo_skybox01, node000_world_lr0_agg3_9_de_vertigo_skybox01_rooftop, node000_world_lr0_agg4_6_vertigo_buildingskyline_bk, node000_world_lr0_agg5_6_vertigo_buildingskyline_ft, node000_world_lr0_agg6_6_vertigo_buildingskyline_lf, node000_world_lr0_agg7_6_vertigo_buildingskyline_rt, node000_world_lr0_agg8_64_vertigo_mountains_001",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_train\\hrts2_3d_skybox.vpk",
+      "kind": "vpk",
+      "addon": "hrts2_3d_skybox",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c11_s_cb_mesh_blocklight0_shadow, node000_lr0_c2_s_cb_mesh_mat0_inferno_treelin, node000_lr0_c2_s_cb_mesh_mat0_inferno_treelin_b_nz, node000_lr0_c2_s_cb_mesh_mat0_inferno_treelin_cm00_lp1624943382_nz_nsh, node000_lr0_c2_s_cb_mesh_mat0_inferno_treelin_nsh, node000_lr0_c2_s_cb_mesh_mat0_inferno_treelin_nz, node000_lr0_c2_s_cb_mesh_mat0_inferno_treelin_nz_nsh, node000_prop0_lr0_agg36_11_train_tracks_01, node000_prop1_lr0_agg37_12_train_tracks_rails_01, node000_world_lr0_agg0_3_inferno_treeline_01, node000_world_lr0_agg10_3_hrts2_blend_rockballast01_grounddirt01, node000_world_lr0_agg11_2_hrts2_blend_roofmetal01_roofmetal01rusted, node000_world_lr0_agg12_9_hrts2_blend_stucco01-grime, node000_world_lr0_agg13_2_hrts2_stucco_01_top, node000_world_lr0_agg14_2_reflectivity_30b, node000_world_lr0_agg15_2_train_door_old_plain_01_paint_green, node000_world_lr0_agg16_1_blend_train_hvac_01_rustedmetal-paintedmetal, node000_world_lr0_agg17_1_train_hvac_01, node000_world_lr0_agg18_1_train_hvac_01_painted, node000_world_lr0_agg19_2_train_steel_grate_01, node000_world_lr0_agg1_2_hr_river_water_001, node000_world_lr0_agg20_1_train_tracks_01, node000_world_lr0_agg21_1_train_tracks_rails_01, node000_world_lr0_agg22_2_train_window_old_industrial_01_glass_clean, node000_world_lr0_agg23_1_floodlight_light, node000_world_lr0_agg24_1_floodlight_pole_1, node000_world_lr0_agg25_6_inferno_background_buildings_01, node000_world_lr0_agg26_6_inferno_background_buildings_01_blend, node000_world_lr0_agg27_1_train_coolingtower_red_01, node000_world_lr0_agg28_1_train_coolingtower_white_01, node000_world_lr0_agg29_7_train_silo_bg_silo_02, node000_world_lr0_agg2_1_window_atlas_1b, node000_world_lr0_agg30_4_train_silo_bg_silo_03, node000_world_lr0_agg31_1_window_atlas_1b, node000_world_lr0_agg32_19_reflectivity_70b, node000_world_lr0_agg33_3_train_tracks_01, node000_world_lr0_agg34_3_train_tracks_rails_01, node000_world_lr0_agg35_1_train_window_old_industrial_01_glass_clean, node000_world_lr0_agg3_2_hrts2_blend_brick01_plaster01, node000_world_lr0_agg4_3_hrts2_blend_concretefloor01_concretefloor02, node000_world_lr0_agg5_5_hrts2_blend_concretefloor04_concretefloor04cracked, node000_world_lr0_agg6_3_hrts2_blend_concretewall02_concretewall02paintedwhite, node000_world_lr0_agg7_4_hrts2_blend_grounddirt01-grounddirt01b, node000_world_lr0_agg8_2_hrts2_blend_metalpanelling02-painted, node000_world_lr0_agg9_3_hrts2_blend_metalpanelling03-painted",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_train\\3dskybox.vpk",
+      "kind": "vpk",
+      "addon": "3dskybox",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_skybox_building, node000_world_lr0_agg0_2_crane_color, node000_world_lr0_agg1_1_glass, node000_world_lr0_agg2_1_skybox_building_a, node000_world_lr0_agg3_1_skybox_building_b, node000_world_lr0_agg4_6_skybox_building_c, node000_world_lr0_agg5_6_buildingsheet_03a",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_nuke\\de_nuke_skybox02.vpk",
+      "kind": "vpk",
+      "addon": "de_nuke_skybox02",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge100, node000_lr0_c0_s_cb_nomerge101, node000_lr0_c0_s_cb_nomerge102, node000_lr0_c0_s_cb_nomerge103, node000_lr0_c0_s_cb_nomerge104, node000_lr0_c0_s_cb_nomerge105, node000_lr0_c0_s_cb_nomerge106, node000_lr0_c0_s_cb_nomerge107, node000_lr0_c0_s_cb_nomerge108, node000_lr0_c0_s_cb_nomerge109, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge110, node000_lr0_c0_s_cb_nomerge111, node000_lr0_c0_s_cb_nomerge112, node000_lr0_c0_s_cb_nomerge113, node000_lr0_c0_s_cb_nomerge114, node000_lr0_c0_s_cb_nomerge115, node000_lr0_c0_s_cb_nomerge116, node000_lr0_c0_s_cb_nomerge117, node000_lr0_c0_s_cb_nomerge118, node000_lr0_c0_s_cb_nomerge119, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge120, node000_lr0_c0_s_cb_nomerge121, node000_lr0_c0_s_cb_nomerge122, node000_lr0_c0_s_cb_nomerge123, node000_lr0_c0_s_cb_nomerge124, node000_lr0_c0_s_cb_nomerge125, node000_lr0_c0_s_cb_nomerge126, node000_lr0_c0_s_cb_nomerge127, node000_lr0_c0_s_cb_nomerge128, node000_lr0_c0_s_cb_nomerge129, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge130, node000_lr0_c0_s_cb_nomerge131, node000_lr0_c0_s_cb_nomerge132, node000_lr0_c0_s_cb_nomerge133, node000_lr0_c0_s_cb_nomerge134, node000_lr0_c0_s_cb_nomerge135, node000_lr0_c0_s_cb_nomerge136, node000_lr0_c0_s_cb_nomerge137, node000_lr0_c0_s_cb_nomerge138, node000_lr0_c0_s_cb_nomerge139, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge140, node000_lr0_c0_s_cb_nomerge141, node000_lr0_c0_s_cb_nomerge142, node000_lr0_c0_s_cb_nomerge143, node000_lr0_c0_s_cb_nomerge144, node000_lr0_c0_s_cb_nomerge145, node000_lr0_c0_s_cb_nomerge146, node000_lr0_c0_s_cb_nomerge147, node000_lr0_c0_s_cb_nomerge148, node000_lr0_c0_s_cb_nomerge149, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge150, node000_lr0_c0_s_cb_nomerge151, node000_lr0_c0_s_cb_nomerge152, node000_lr0_c0_s_cb_nomerge153, node000_lr0_c0_s_cb_nomerge154, node000_lr0_c0_s_cb_nomerge155, node000_lr0_c0_s_cb_nomerge156, node000_lr0_c0_s_cb_nomerge157, node000_lr0_c0_s_cb_nomerge158, node000_lr0_c0_s_cb_nomerge159, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge160, node000_lr0_c0_s_cb_nomerge161, node000_lr0_c0_s_cb_nomerge162, node000_lr0_c0_s_cb_nomerge163, node000_lr0_c0_s_cb_nomerge164, node000_lr0_c0_s_cb_nomerge165, node000_lr0_c0_s_cb_nomerge166, node000_lr0_c0_s_cb_nomerge167, node000_lr0_c0_s_cb_nomerge168, node000_lr0_c0_s_cb_nomerge169, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge170, node000_lr0_c0_s_cb_nomerge171, node000_lr0_c0_s_cb_nomerge172, node000_lr0_c0_s_cb_nomerge173, node000_lr0_c0_s_cb_nomerge174, node000_lr0_c0_s_cb_nomerge175, node000_lr0_c0_s_cb_nomerge176, node000_lr0_c0_s_cb_nomerge177, node000_lr0_c0_s_cb_nomerge178, node000_lr0_c0_s_cb_nomerge179, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge180, node000_lr0_c0_s_cb_nomerge181, node000_lr0_c0_s_cb_nomerge182, node000_lr0_c0_s_cb_nomerge183, node000_lr0_c0_s_cb_nomerge184, node000_lr0_c0_s_cb_nomerge185, node000_lr0_c0_s_cb_nomerge186, node000_lr0_c0_s_cb_nomerge187, node000_lr0_c0_s_cb_nomerge188, node000_lr0_c0_s_cb_nomerge189, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge190, node000_lr0_c0_s_cb_nomerge191, node000_lr0_c0_s_cb_nomerge192, node000_lr0_c0_s_cb_nomerge193, node000_lr0_c0_s_cb_nomerge194, node000_lr0_c0_s_cb_nomerge195, node000_lr0_c0_s_cb_nomerge196, node000_lr0_c0_s_cb_nomerge197, node000_lr0_c0_s_cb_nomerge198, node000_lr0_c0_s_cb_nomerge199, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge200, node000_lr0_c0_s_cb_nomerge201, node000_lr0_c0_s_cb_nomerge202, node000_lr0_c0_s_cb_nomerge203, node000_lr0_c0_s_cb_nomerge204, node000_lr0_c0_s_cb_nomerge205, node000_lr0_c0_s_cb_nomerge206, node000_lr0_c0_s_cb_nomerge207, node000_lr0_c0_s_cb_nomerge208, node000_lr0_c0_s_cb_nomerge209, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge210, node000_lr0_c0_s_cb_nomerge211, node000_lr0_c0_s_cb_nomerge212, node000_lr0_c0_s_cb_nomerge213, node000_lr0_c0_s_cb_nomerge214, node000_lr0_c0_s_cb_nomerge215, node000_lr0_c0_s_cb_nomerge216, node000_lr0_c0_s_cb_nomerge217, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge33, node000_lr0_c0_s_cb_nomerge34, node000_lr0_c0_s_cb_nomerge35, node000_lr0_c0_s_cb_nomerge36, node000_lr0_c0_s_cb_nomerge37, node000_lr0_c0_s_cb_nomerge38, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge40, node000_lr0_c0_s_cb_nomerge41, node000_lr0_c0_s_cb_nomerge42, node000_lr0_c0_s_cb_nomerge43, node000_lr0_c0_s_cb_nomerge44, node000_lr0_c0_s_cb_nomerge45, node000_lr0_c0_s_cb_nomerge46, node000_lr0_c0_s_cb_nomerge47, node000_lr0_c0_s_cb_nomerge48, node000_lr0_c0_s_cb_nomerge49, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge50, node000_lr0_c0_s_cb_nomerge51, node000_lr0_c0_s_cb_nomerge52, node000_lr0_c0_s_cb_nomerge53, node000_lr0_c0_s_cb_nomerge54, node000_lr0_c0_s_cb_nomerge55, node000_lr0_c0_s_cb_nomerge56, node000_lr0_c0_s_cb_nomerge57, node000_lr0_c0_s_cb_nomerge58, node000_lr0_c0_s_cb_nomerge59, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge60, node000_lr0_c0_s_cb_nomerge61, node000_lr0_c0_s_cb_nomerge62, node000_lr0_c0_s_cb_nomerge63, node000_lr0_c0_s_cb_nomerge64, node000_lr0_c0_s_cb_nomerge65, node000_lr0_c0_s_cb_nomerge66, node000_lr0_c0_s_cb_nomerge67, node000_lr0_c0_s_cb_nomerge68, node000_lr0_c0_s_cb_nomerge69, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge70, node000_lr0_c0_s_cb_nomerge71, node000_lr0_c0_s_cb_nomerge72, node000_lr0_c0_s_cb_nomerge73, node000_lr0_c0_s_cb_nomerge74, node000_lr0_c0_s_cb_nomerge75, node000_lr0_c0_s_cb_nomerge76, node000_lr0_c0_s_cb_nomerge77, node000_lr0_c0_s_cb_nomerge78, node000_lr0_c0_s_cb_nomerge79, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge80, node000_lr0_c0_s_cb_nomerge81, node000_lr0_c0_s_cb_nomerge82, node000_lr0_c0_s_cb_nomerge83, node000_lr0_c0_s_cb_nomerge84, node000_lr0_c0_s_cb_nomerge85, node000_lr0_c0_s_cb_nomerge86, node000_lr0_c0_s_cb_nomerge87, node000_lr0_c0_s_cb_nomerge88, node000_lr0_c0_s_cb_nomerge89, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_cb_nomerge90, node000_lr0_c0_s_cb_nomerge91, node000_lr0_c0_s_cb_nomerge92, node000_lr0_c0_s_cb_nomerge93, node000_lr0_c0_s_cb_nomerge94, node000_lr0_c0_s_cb_nomerge95, node000_lr0_c0_s_cb_nomerge96, node000_lr0_c0_s_cb_nomerge97, node000_lr0_c0_s_cb_nomerge98, node000_lr0_c0_s_cb_nomerge99, node000_lr0_c2_s_cb_mesh_mat0_hr_concrete_flo, node000_lr0_c2_s_cb_mesh_mat0_hr_concrete_flo_cm00_lp744203366_nsh, node000_lr0_c2_s_cb_mesh_mat0_hr_concrete_flo_cm00_lp744203366_nzp_nsh, node000_lr0_c2_s_cb_mesh_mat0_hr_concrete_flo_nsh, node000_lr0_c2_s_cb_mesh_mat0_hr_concrete_flo_nzp_nsh, node000_prop0_lr0_agg16_88_tree_beech_card_01_no_motion, node000_prop1_lr0_agg17_6_nuke_power_pole_02_color, node000_prop2_lr0_agg18_3_nuke_light_fixture_pole_color, node000_prop3_lr0_agg19_13_nuke_skybox_powerline_color, node000_prop4_lr0_agg20_2_treeline_01, node000_prop5_lr0_agg21_23_nuke_power_pole_color, node000_world_lr0_agg0_1_hr_asphalt_gravel_blend_001_cheap, node000_world_lr0_agg10_1_watertower_001a, node000_world_lr0_agg11_2_hr_grass_dirt_blend_001b_skybox, node000_world_lr0_agg12_2_hr_concrete_wall_001, node000_world_lr0_agg13_2_hr_concrete_wall_001b, node000_world_lr0_agg14_2_tree_beech_card_01_no_motion, node000_world_lr0_agg15_2_treeline_01, node000_world_lr0_agg1_2_hr_concrete_wall_001, node000_world_lr0_agg2_13_hr_concrete_wall_001b, node000_world_lr0_agg3_1_hr_gravel_grass_001_blend_skybox, node000_world_lr0_agg4_1_treeline_01, node000_world_lr0_agg5_1_metal_crate_002b, node000_world_lr0_agg6_2_metal_door_001, node000_world_lr0_agg7_3_nuke_light_fixture_pole_color, node000_world_lr0_agg8_1_nuke_roof_ac02_color, node000_world_lr0_agg9_20_nuke_skybox_buildings_color",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_mirage\\3dskybox_mirage_legacy.vpk",
+      "kind": "vpk",
+      "addon": "3dskybox_mirage_legacy",
+      "hero": "node000_lr0_c0_s_cb_mesh_overlay0, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge100, node000_lr0_c0_s_cb_nomerge101, node000_lr0_c0_s_cb_nomerge102, node000_lr0_c0_s_cb_nomerge103, node000_lr0_c0_s_cb_nomerge104, node000_lr0_c0_s_cb_nomerge105, node000_lr0_c0_s_cb_nomerge106, node000_lr0_c0_s_cb_nomerge107, node000_lr0_c0_s_cb_nomerge108, node000_lr0_c0_s_cb_nomerge109, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge110, node000_lr0_c0_s_cb_nomerge111, node000_lr0_c0_s_cb_nomerge112, node000_lr0_c0_s_cb_nomerge113, node000_lr0_c0_s_cb_nomerge114, node000_lr0_c0_s_cb_nomerge115, node000_lr0_c0_s_cb_nomerge116, node000_lr0_c0_s_cb_nomerge117, node000_lr0_c0_s_cb_nomerge118, node000_lr0_c0_s_cb_nomerge119, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge120, node000_lr0_c0_s_cb_nomerge121, node000_lr0_c0_s_cb_nomerge122, node000_lr0_c0_s_cb_nomerge123, node000_lr0_c0_s_cb_nomerge124, node000_lr0_c0_s_cb_nomerge125, node000_lr0_c0_s_cb_nomerge126, node000_lr0_c0_s_cb_nomerge127, node000_lr0_c0_s_cb_nomerge128, node000_lr0_c0_s_cb_nomerge129, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge130, node000_lr0_c0_s_cb_nomerge131, node000_lr0_c0_s_cb_nomerge132, node000_lr0_c0_s_cb_nomerge133, node000_lr0_c0_s_cb_nomerge134, node000_lr0_c0_s_cb_nomerge135, node000_lr0_c0_s_cb_nomerge136, node000_lr0_c0_s_cb_nomerge137, node000_lr0_c0_s_cb_nomerge138, node000_lr0_c0_s_cb_nomerge139, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge140, node000_lr0_c0_s_cb_nomerge141, node000_lr0_c0_s_cb_nomerge142, node000_lr0_c0_s_cb_nomerge143, node000_lr0_c0_s_cb_nomerge144, node000_lr0_c0_s_cb_nomerge145, node000_lr0_c0_s_cb_nomerge146, node000_lr0_c0_s_cb_nomerge147, node000_lr0_c0_s_cb_nomerge148, node000_lr0_c0_s_cb_nomerge149, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge150, node000_lr0_c0_s_cb_nomerge151, node000_lr0_c0_s_cb_nomerge152, node000_lr0_c0_s_cb_nomerge153, node000_lr0_c0_s_cb_nomerge154, node000_lr0_c0_s_cb_nomerge155, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge33, node000_lr0_c0_s_cb_nomerge34, node000_lr0_c0_s_cb_nomerge35, node000_lr0_c0_s_cb_nomerge36, node000_lr0_c0_s_cb_nomerge37, node000_lr0_c0_s_cb_nomerge38, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge40, node000_lr0_c0_s_cb_nomerge41, node000_lr0_c0_s_cb_nomerge42, node000_lr0_c0_s_cb_nomerge43, node000_lr0_c0_s_cb_nomerge44, node000_lr0_c0_s_cb_nomerge45, node000_lr0_c0_s_cb_nomerge46, node000_lr0_c0_s_cb_nomerge47, node000_lr0_c0_s_cb_nomerge48, node000_lr0_c0_s_cb_nomerge49, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge50, node000_lr0_c0_s_cb_nomerge51, node000_lr0_c0_s_cb_nomerge52, node000_lr0_c0_s_cb_nomerge53, node000_lr0_c0_s_cb_nomerge54, node000_lr0_c0_s_cb_nomerge55, node000_lr0_c0_s_cb_nomerge56, node000_lr0_c0_s_cb_nomerge57, node000_lr0_c0_s_cb_nomerge58, node000_lr0_c0_s_cb_nomerge59, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge60, node000_lr0_c0_s_cb_nomerge61, node000_lr0_c0_s_cb_nomerge62, node000_lr0_c0_s_cb_nomerge63, node000_lr0_c0_s_cb_nomerge64, node000_lr0_c0_s_cb_nomerge65, node000_lr0_c0_s_cb_nomerge66, node000_lr0_c0_s_cb_nomerge67, node000_lr0_c0_s_cb_nomerge68, node000_lr0_c0_s_cb_nomerge69, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge70, node000_lr0_c0_s_cb_nomerge71, node000_lr0_c0_s_cb_nomerge72, node000_lr0_c0_s_cb_nomerge73, node000_lr0_c0_s_cb_nomerge74, node000_lr0_c0_s_cb_nomerge75, node000_lr0_c0_s_cb_nomerge76, node000_lr0_c0_s_cb_nomerge77, node000_lr0_c0_s_cb_nomerge78, node000_lr0_c0_s_cb_nomerge79, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge80, node000_lr0_c0_s_cb_nomerge81, node000_lr0_c0_s_cb_nomerge82, node000_lr0_c0_s_cb_nomerge83, node000_lr0_c0_s_cb_nomerge84, node000_lr0_c0_s_cb_nomerge85, node000_lr0_c0_s_cb_nomerge86, node000_lr0_c0_s_cb_nomerge87, node000_lr0_c0_s_cb_nomerge88, node000_lr0_c0_s_cb_nomerge89, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_cb_nomerge90, node000_lr0_c0_s_cb_nomerge91, node000_lr0_c0_s_cb_nomerge92, node000_lr0_c0_s_cb_nomerge93, node000_lr0_c0_s_cb_nomerge94, node000_lr0_c0_s_cb_nomerge95, node000_lr0_c0_s_cb_nomerge96, node000_lr0_c0_s_cb_nomerge97, node000_lr0_c0_s_cb_nomerge98, node000_lr0_c0_s_cb_nomerge99, node000_lr0_c1_s_cb_mesh_overlay1, node000_lr0_c2_s_cb_mesh_mat0_brick_ext_04, node000_lr0_c2_s_cb_mesh_mat0_brick_ext_04_cm00_lp48840317, node000_lr0_c2_s_cb_mesh_mat0_brick_ext_04_nsh, node000_world_lr0_agg0_2_blend_blacktopsand_01, node000_world_lr0_agg10_1_roof_dish001, node000_world_lr0_agg11_1_rooftopcluster06a, node000_world_lr0_agg12_1_electrical_boxes, node000_world_lr0_agg13_1_airconditioner001, node000_world_lr0_agg14_1_fence001, node000_world_lr0_agg15_1_4carz1024, node000_world_lr0_agg16_4_skybox_dust_hotel01, node000_world_lr0_agg17_9_skybox_dust_hotel02, node000_world_lr0_agg18_4_urban_palm_trunkdust, node000_world_lr0_agg19_4_urban_trees_branches03_medium, node000_world_lr0_agg1_2_de_mirage_top_ver1_blend, node000_world_lr0_agg2_1_pwtrim2, node000_world_lr0_agg3_2_window_4x8_square_flat, node000_world_lr0_agg4_1_skybox_dust_hotel01, node000_world_lr0_agg5_6_skybox_dust_hotel02, node000_world_lr0_agg6_3_towertop_d, node000_world_lr0_agg7_2_electric_cables01, node000_world_lr0_agg8_1_guardrail, node000_world_lr0_agg9_1_trashclusters01",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_mirage\\3dskybox_mirage.vpk",
+      "kind": "vpk",
+      "addon": "3dskybox_mirage",
+      "hero": "node000_lr0_b1608_s_cb_mesh_nocollapse0, node000_lr0_b1612_s_cb_mesh_nocollapse0, node000_lr0_b1632_s_cb_mesh_nocollapse0, node000_lr0_b1637_s_cb_mesh_nocollapse0, node000_lr0_b1661_s_cb_mesh_nocollapse0, node000_lr0_b1669_s_cb_mesh_nocollapse0, node000_lr0_b1672_s_cb_mesh_nocollapse0, node000_lr0_b1712_s_cb_mesh_nocollapse0, node000_lr0_b1714_s_cb_mesh_nocollapse0, node000_lr0_b1729_s_cb_mesh_nocollapse0, node000_lr0_b1759_s_cb_mesh_nocollapse0, node000_lr0_b1796_s_cb_mesh_nocollapse0, node000_lr0_b1815_s_cb_mesh_nocollapse0, node000_lr0_b1822_s_cb_mesh_nocollapse0, node000_lr0_b1873_s_cb_mesh_nocollapse0, node000_lr0_b1900_s_cb_mesh_nocollapse0, node000_lr0_b1906_s_cb_mesh_nocollapse0, node000_lr0_b1933_s_cb_mesh_nocollapse0, node000_lr0_b1986_s_cb_mesh_nocollapse0, node000_lr0_b2013_s_cb_mesh_nocollapse0, node000_lr0_b2018_s_cb_mesh_nocollapse0, node000_lr0_b2046_s_cb_mesh_nocollapse0, node000_lr0_b2097_s_cb_mesh_nocollapse0, node000_lr0_b2104_s_cb_mesh_nocollapse0, node000_lr0_b2123_s_cb_mesh_nocollapse0, node000_lr0_b2160_s_cb_mesh_nocollapse0, node000_lr0_b2190_s_cb_mesh_nocollapse0, node000_lr0_b2205_s_cb_mesh_nocollapse0, node000_lr0_b2207_s_cb_mesh_nocollapse0, node000_lr0_b2247_s_cb_mesh_nocollapse0, node000_lr0_b2250_s_cb_mesh_nocollapse0, node000_lr0_b2257_s_cb_mesh_nocollapse0, node000_lr0_b2282_s_cb_mesh_nocollapse0, node000_lr0_b2287_s_cb_mesh_nocollapse0, node000_lr0_b2307_s_cb_mesh_nocollapse0, node000_lr0_b2311_s_cb_mesh_nocollapse0, node000_lr0_b2504_s_cb_mesh_nocollapse0, node000_lr0_b2507_s_cb_mesh_nocollapse0, node000_lr0_b2530_s_cb_mesh_nocollapse0, node000_lr0_b2533_s_cb_mesh_nocollapse0, node000_lr0_b2538_s_cb_mesh_nocollapse0, node000_lr0_b2559_s_cb_mesh_nocollapse0, node000_lr0_b2564_s_cb_mesh_nocollapse0, node000_lr0_b2583_s_cb_mesh_nocollapse0, node000_lr0_b2585_s_cb_mesh_nocollapse0, node000_lr0_b2594_s_cb_mesh_nocollapse0, node000_lr0_b2596_s_cb_mesh_nocollapse0, node000_lr0_b2615_s_cb_mesh_nocollapse0, node000_lr0_b2617_s_cb_mesh_nocollapse0, node000_lr0_b2619_s_cb_mesh_nocollapse0, node000_lr0_b2638_s_cb_mesh_nocollapse0, node000_lr0_b2639_s_cb_mesh_nocollapse0, node000_lr0_b2642_s_cb_mesh_nocollapse0, node000_lr0_b2644_s_cb_mesh_nocollapse0, node000_lr0_b2646_s_cb_mesh_nocollapse0, node000_lr0_b2647_s_cb_mesh_nocollapse0, node000_lr0_b2648_s_cb_mesh_nocollapse0, node000_lr0_b2652_s_cb_mesh_nocollapse0, node000_lr0_b2671_s_cb_mesh_nocollapse0, node000_lr0_b2676_s_cb_mesh_nocollapse0, node000_lr0_b2677_s_cb_mesh_nocollapse0, node000_lr0_b2682_s_cb_mesh_nocollapse0, node000_lr0_b2694_s_cb_mesh_nocollapse0, node000_lr0_b2697_s_cb_mesh_nocollapse0, node000_lr0_b2699_s_cb_mesh_nocollapse0, node000_lr0_b2700_s_cb_mesh_nocollapse0, node000_lr0_b2701_s_cb_mesh_nocollapse0, node000_lr0_b2702_s_cb_mesh_nocollapse0, node000_lr0_b2704_s_cb_mesh_nocollapse0, node000_lr0_b2706_s_cb_mesh_nocollapse0, node000_lr0_b2709_s_cb_mesh_nocollapse0, node000_lr0_b2721_s_cb_mesh_nocollapse0, node000_lr0_b2725_s_cb_mesh_nocollapse0, node000_lr0_b2726_s_cb_mesh_nocollapse0, node000_lr0_b2728_s_cb_mesh_nocollapse0, node000_lr0_b2730_s_cb_mesh_nocollapse0, node000_lr0_b2731_s_cb_mesh_nocollapse0, node000_lr0_b2733_s_cb_mesh_nocollapse0, node000_lr0_b2754_s_cb_mesh_nocollapse0, node000_lr0_b2755_s_cb_mesh_nocollapse0, node000_lr0_b2757_s_cb_mesh_nocollapse0, node000_lr0_b2759_s_cb_mesh_nocollapse0, node000_lr0_b2761_s_cb_mesh_nocollapse0, node000_lr0_b2762_s_cb_mesh_nocollapse0, node000_lr0_b2766_s_cb_mesh_nocollapse0, node000_lr0_b2778_s_cb_mesh_nocollapse0, node000_lr0_b2781_s_cb_mesh_nocollapse0, node000_lr0_b2783_s_cb_mesh_nocollapse0, node000_lr0_b2784_s_cb_mesh_nocollapse0, node000_lr0_b2785_s_cb_mesh_nocollapse0, node000_lr0_b2786_s_cb_mesh_nocollapse0, node000_lr0_b2787_s_cb_mesh_nocollapse0, node000_lr0_b2788_s_cb_mesh_nocollapse0, node000_lr0_b2790_s_cb_mesh_nocollapse0, node000_lr0_b2793_s_cb_mesh_nocollapse0, node000_lr0_b2805_s_cb_mesh_nocollapse0, node000_lr0_b2810_s_cb_mesh_nocollapse0, node000_lr0_b2811_s_cb_mesh_nocollapse0, node000_lr0_b2816_s_cb_mesh_nocollapse0, node000_lr0_b2835_s_cb_mesh_nocollapse0, node000_lr0_b2839_s_cb_mesh_nocollapse0, node000_lr0_b2840_s_cb_mesh_nocollapse0, node000_lr0_b2841_s_cb_mesh_nocollapse0, node000_lr0_b2843_s_cb_mesh_nocollapse0, node000_lr0_b2845_s_cb_mesh_nocollapse0, node000_lr0_b2848_s_cb_mesh_nocollapse0, node000_lr0_b2849_s_cb_mesh_nocollapse0, node000_lr0_b2868_s_cb_mesh_nocollapse0, node000_lr0_b2870_s_cb_mesh_nocollapse0, node000_lr0_b2872_s_cb_mesh_nocollapse0, node000_lr0_b2891_s_cb_mesh_nocollapse0, node000_lr0_b2893_s_cb_mesh_nocollapse0, node000_lr0_b2902_s_cb_mesh_nocollapse0, node000_lr0_b2904_s_cb_mesh_nocollapse0, node000_lr0_b2923_s_cb_mesh_nocollapse0, node000_lr0_b2928_s_cb_mesh_nocollapse0, node000_lr0_b2949_s_cb_mesh_nocollapse0, node000_lr0_b2954_s_cb_mesh_nocollapse0, node000_lr0_b2957_s_cb_mesh_nocollapse0, node000_lr0_b2980_s_cb_mesh_nocollapse0, node000_lr0_b2983_s_cb_mesh_nocollapse0, node000_lr0_b377_s_cb_mesh_mat0_pbr_reflectivit",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_inferno\\s2_3d_skybox.vpk",
+      "kind": "vpk",
+      "addon": "s2_3d_skybox",
+      "hero": "node000_lr0_b10_s_cb_mesh_nocollapse0, node000_lr0_b11_s_cb_mesh_nocollapse0, node000_lr0_b12_s_cb_mesh_nocollapse0, node000_lr0_b13_s_cb_mesh_nocollapse0, node000_lr0_b17_s_cb_mesh_nocollapse0, node000_lr0_b18_s_cb_mesh_nocollapse0, node000_lr0_b19_s_cb_mesh_nocollapse0, node000_lr0_b20_s_cb_mesh_nocollapse0, node000_lr0_b21_s_cb_mesh_mat0_pbr_reflectivit, node000_lr0_b21_s_cb_mesh_nocollapse0, node000_lr0_b22_s_cb_mesh_nocollapse0, node000_lr0_b24_s_cb_mesh_nocollapse0, node000_lr0_b25_s_cb_mesh_nocollapse0, node000_lr0_b26_s_cb_mesh_nocollapse0, node000_lr0_b27_s_cb_mesh_nocollapse0, node000_lr0_b28_s_cb_mesh_nocollapse0, node000_lr0_b29_s_cb_mesh_nocollapse0, node000_lr0_b30_s_cb_mesh_nocollapse0, node000_lr0_b33_s_cb_mesh_nocollapse0, node000_lr0_b34_s_cb_mesh_nocollapse0, node000_lr0_b35_s_cb_mesh_nocollapse0, node000_lr0_b36_s_cb_mesh_nocollapse0, node000_lr0_b37_s_cb_mesh_nocollapse0, node000_lr0_b38_s_cb_mesh_nocollapse0, node000_lr0_b39_s_cb_mesh_nocollapse0, node000_lr0_b3_s_cb_mesh_nocollapse0, node000_lr0_b41_s_cb_mesh_nocollapse0, node000_lr0_b42_s_cb_mesh_mat0_pbr_reflectivit, node000_lr0_b42_s_cb_mesh_nocollapse0, node000_lr0_b43_s_cb_mesh_nocollapse0, node000_lr0_b44_s_cb_mesh_nocollapse0, node000_lr0_b45_s_cb_mesh_nocollapse0, node000_lr0_b46_s_cb_mesh_nocollapse0, node000_lr0_b4_s_cb_mesh_nocollapse0, node000_lr0_b50_s_cb_mesh_nocollapse0, node000_lr0_b51_s_cb_mesh_nocollapse0, node000_lr0_b52_s_cb_mesh_nocollapse0, node000_lr0_b53_s_cb_mesh_nocollapse0, node000_lr0_b54_s_cb_mesh_nocollapse0, node000_lr0_b59_s_cb_mesh_nocollapse0, node000_lr0_b60_s_cb_mesh_nocollapse0, node000_lr0_b9_s_cb_mesh_nocollapse0",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_inferno\\inferno_skybox.vpk",
+      "kind": "vpk",
+      "addon": "inferno_skybox",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_nomerge7, node000_lr0_c3192_s_cb_mesh_mat0_antenna_card_cm00_lp574803036_nzp_nsh, node000_lr0_c3192_s_cb_mesh_mat0_antenna_card_nsh, node000_lr0_c3192_s_cb_mesh_mat0_antenna_card_nzp_nsh, node000_world_lr0_agg0_75_inferno_background_dirt_grass_dry_blend_01, node000_world_lr0_agg10_66_inferno_background_buildings_01_blend, node000_world_lr0_agg11_2_inferno_stone_wall_09_debris, node000_world_lr0_agg12_2_background_foliage_01, node000_world_lr0_agg13_1_background_foliage_bush_01, node000_world_lr0_agg14_1_background_foliage_grass_01, node000_world_lr0_agg1_4_inferno_background_stone_wall_grass_blend_01, node000_world_lr0_agg2_4_inferno_skybox_mountain_01, node000_world_lr0_agg3_43_inferno_treeline_01, node000_world_lr0_agg4_2_inferno_stone_wall04_plaster03_blend, node000_world_lr0_agg5_1_inferno_trim_wood02clean_wood02dirty_blend, node000_world_lr0_agg6_2_reflectivity_20b, node000_world_lr0_agg7_3_background_countryside_road_01, node000_world_lr0_agg8_2_bk01_trim_concrete01a, node000_world_lr0_agg9_17_inferno_background_buildings_01",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_inferno\\inferno_backdrop.vpk",
+      "kind": "vpk",
+      "addon": "inferno_backdrop",
+      "hero": "node000_world_lr0_agg0_11_inferno_roof_shingles01_shingles02_blend, node000_world_lr0_agg1_731_inferno_soil_trail_01, node000_world_lr0_agg2_3_inferno_soil_trail_02, node000_world_lr0_agg3_256_inferno_stone_wall_09_blend, node000_world_lr0_agg4_3_inferno_trim_wood02clean_wood02dirty_blend, node000_world_lr0_agg5_27_inferno_stone_wall_09_debris, node000_world_lr0_agg6_11_inferno_stone_wall_09_debris, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_inferno\\de_inferno_skybox.vpk",
+      "kind": "vpk",
+      "addon": "de_inferno_skybox",
+      "hero": "node000_lr0_c0_s_nomerge0, node000_lr0_c15_s_cb_mesh_blocklight6_shadow, node000_lr0_c16_s_cb_mesh_blocklight7_shadow, node000_lr0_c17_s_cb_mesh_blocklight8_shadow, node000_lr0_c18_s_cb_mesh_blocklight9_shadow, node000_lr0_c1_s_cb_mesh_blocklight0_shadow, node000_lr0_c21_s_cb_mesh_blocklight10_shadow, node000_lr0_c22_s_cb_mesh_blocklight11_shadow, node000_lr0_c2_s_cb_mesh_blocklight1_shadow, node000_lr0_c2_s_cb_mesh_mat0_skybox_bushes_c_nzp, node000_lr0_c5_s_cb_mesh_blocklight2_shadow, node000_lr0_c6_s_cb_mesh_blocklight3_shadow, node000_lr0_c7_s_cb_mesh_blocklight4_shadow, node000_lr0_c8_s_cb_mesh_blocklight5_shadow, node000_world_lr0_agg0_1_inferno_bell_tower_color, node000_world_lr0_agg1_1_inferno_building_skybox_color, node000_world_lr0_agg2_1_inferno_building_skybox_plaster, node000_world_lr0_agg3_5_inferno_skybox_building_cheap_color, node000_world_lr0_agg4_1_skybox_trees_color, node000_world_lr0_agg5_1_inferno_large_gate_color, node000_world_lr0_agg6_1_roofing_tile_a, node000_world_lr0_agg7_1_hr_grass_dirt_blend_001b_skybox",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_inferno\\3d_skybox_s2.vpk",
+      "kind": "vpk",
+      "addon": "3d_skybox_s2",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge33, node000_lr0_c0_s_cb_nomerge34, node000_lr0_c0_s_cb_nomerge35, node000_lr0_c0_s_cb_nomerge36, node000_lr0_c0_s_cb_nomerge37, node000_lr0_c0_s_cb_nomerge38, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_nomerge40, node000_lr0_c0_s_nomerge41, node000_lr0_c398_s_cb_mesh_blocklight0_shadow, node000_lr0_c400_s_cb_mesh_blocklight1_shadow, node000_lr0_c445_s_cb_mesh_blocklight2_shadow, node000_lr0_c446_s_cb_mesh_blocklight3_shadow, node000_lr0_c448_s_cb_mesh_blocklight4_shadow, node000_lr0_c449_s_cb_mesh_blocklight5_shadow, node000_lr0_c541_s_cb_mesh_blocklight6_shadow, node000_lr0_c542_s_cb_mesh_blocklight7_shadow, node000_lr0_c544_s_cb_mesh_blocklight8_shadow, node000_lr0_c545_s_cb_mesh_blocklight9_shadow, node000_lr0_c590_s_cb_mesh_blocklight10_shadow, node000_lr0_c592_s_cb_mesh_blocklight11_shadow, node000_lr0_c7924_s_cb_mesh_mat0_inferno_stone_f_nsh, node000_world_lr0_agg0_3_antenna_card, node000_world_lr0_agg10_3_inferno_stone_wall_09_debris, node000_world_lr0_agg11_9_background_foliage_01, node000_world_lr0_agg12_12_background_foliage_bush_01, node000_world_lr0_agg13_2_background_foliage_grass_01, node000_world_lr0_agg14_5_antenna_card, node000_world_lr0_agg1_9_inferno_background_dirt_grass_dry_blend_01, node000_world_lr0_agg2_10_inferno_background_stone_wall_grass_blend_01, node000_world_lr0_agg3_4_inferno_skybox_mountain_01, node000_world_lr0_agg4_2_inferno_soil_trail_01, node000_world_lr0_agg5_2_inferno_stone_wall04_plaster03_blend, node000_world_lr0_agg6_2_inferno_trim_wood02clean_wood02dirty_blend, node000_world_lr0_agg7_5_background_countryside_road_01, node000_world_lr0_agg8_2_bk01_trim_concrete01a, node000_world_lr0_agg9_83_inferno_background_buildings_01",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_inferno\\3d_skybox.vpk",
+      "kind": "vpk",
+      "addon": "3d_skybox",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c10_s_cb_mesh_blocklight4_shadow, node000_lr0_c12_s_cb_mesh_blocklight5_shadow, node000_lr0_c1_s_cb_mesh_blocklight0_shadow, node000_lr0_c24_s_cb_mesh_blocklight6_shadow, node000_lr0_c25_s_cb_mesh_blocklight7_shadow, node000_lr0_c26_s_cb_mesh_blocklight8_shadow, node000_lr0_c28_s_cb_mesh_blocklight9_shadow, node000_lr0_c2_s_cb_mesh_blocklight1_shadow, node000_lr0_c2_s_cb_mesh_mat0_skybox_bushes_c_nzp, node000_lr0_c33_s_cb_mesh_blocklight10_shadow, node000_lr0_c34_s_cb_mesh_blocklight11_shadow, node000_lr0_c8_s_cb_mesh_blocklight2_shadow, node000_lr0_c9_s_cb_mesh_blocklight3_shadow, node000_world_lr0_agg0_1_inferno_bell_tower_color, node000_world_lr0_agg1_1_inferno_building_skybox_color, node000_world_lr0_agg2_1_inferno_building_skybox_plaster, node000_world_lr0_agg3_5_inferno_skybox_building_cheap_color, node000_world_lr0_agg4_1_skybox_trees_color, node000_world_lr0_agg5_1_inferno_large_gate_color, node000_world_lr0_agg6_1_roofing_tile_a, node000_world_lr0_agg7_1_hr_grass_dirt_blend_001b_skybox",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_dust2\\de_dust2_skybox.vpk",
+      "kind": "vpk",
+      "addon": "de_dust2_skybox",
+      "hero": "node000__lr0_agg0_7_hr_dust_blend_asphalt_07, node000__lr0_agg1_2_hr_dust_plaster_06c, node000__lr0_agg2_3_hr_dust_plaster_09, node000__lr0_agg3_3_hr_dust_plaster_09b, node000__lr0_agg4_8_hr_dust_plaster_09c, node000__lr0_agg5_9_dust_windows_01, node000_lr0_c0_s_cb_mesh_blocklight0_shadow, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge33, node000_lr0_c0_s_cb_nomerge34, node000_lr0_c0_s_cb_nomerge35, node000_lr0_c0_s_cb_nomerge36, node000_lr0_c0_s_cb_nomerge37, node000_lr0_c0_s_cb_nomerge38, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge40, node000_lr0_c0_s_cb_nomerge41, node000_lr0_c0_s_cb_nomerge42, node000_lr0_c0_s_cb_nomerge43, node000_lr0_c0_s_cb_nomerge44, node000_lr0_c0_s_cb_nomerge45, node000_lr0_c0_s_cb_nomerge46, node000_lr0_c0_s_cb_nomerge47, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_nomerge2, node000_lr0_c11_s_cb_mesh_blocklight3_shadow, node000_lr0_c14_s_cb_mesh_blocklight4_shadow, node000_lr0_c2_s_cb_mesh_blocklight1_noshadow, node000_lr0_c2_s_cb_mesh_mat0_antenna_card_cm00_lp2038922814_nsh, node000_lr0_c2_s_cb_mesh_mat0_antenna_card_nsh, node000_lr0_c2_s_cb_mesh_mat0_antenna_card_nzp, node000_lr0_c2_s_cb_mesh_mat0_antenna_card_nzp_nsh, node000_lr0_c3_s_cb_mesh_blocklight2_shadow, node000_prop0_lr0_agg40_2_palm_bark_01_nomotion, node000_prop1_lr0_agg41_1_sumac_01_nomotion, node000_prop2_lr0_agg42_2_palm_frond_01_nomotion, node000_world_lr0_agg10_2_hr_dust_plaster_09b, node000_world_lr0_agg11_4_hr_dust_plaster_09c, node000_world_lr0_agg12_1_dust_curbs_001, node000_world_lr0_agg13_2_dust_curbs_001_painted, node000_world_lr0_agg14_1_dust_door_46x106_04, node000_world_lr0_agg15_1_dust_kasbah_block_lifter, node000_world_lr0_agg16_1_dome001_color, node000_world_lr0_agg17_1_dust_kasbah_wood_crane, node000_world_lr0_agg18_1_dust_mudbrick_plaster_skybox, node000_world_lr0_agg19_3_hr_dust_ground_sand_skybox, node000_world_lr0_agg20_4_hr_dust_skybox_buildings_02, node000_world_lr0_agg21_1_hr_dust_wall_trim001_color, node000_world_lr0_agg22_1_dust_window_frame_wood_01, node000_world_lr0_agg23_2_dust_windows_low, node000_world_lr0_agg24_1_olive_bark_01_nomotion, node000_world_lr0_agg25_6_olive_branch_01, node000_world_lr0_agg26_1_olive_branch_01_nomotion, node000_world_lr0_agg27_1_nuke_concrete_barrier_color, node000_world_lr0_agg28_2_hr_dust_ground_sand_skybox, node000_world_lr0_agg29_2_antenna_card, node000_world_lr0_agg30_2_satellite_dish_card, node000_world_lr0_agg31_1_dust_door_46x106_04, node000_world_lr0_agg32_1_dust_light_pole_color, node000_world_lr0_agg33_1_dust_300d_color, node000_world_lr0_agg34_1_dust_300d_interior_color, node000_world_lr0_agg35_1_dust_300d_wheel_color, node000_world_lr0_agg36_2_dust_windows_01, node000_world_lr0_agg37_8_dust_windows_low, node000_world_lr0_agg38_1_power_pole_color, node000_world_lr0_agg39_1_power_pole_insulators_color, node000_world_lr0_agg6_2_hr_dust_blend_asphalt_06, node000_world_lr0_agg7_2_hr_dust_plaster_06, node000_world_lr0_agg8_2_hr_dust_plaster_06c, node000_world_lr0_agg9_3_hr_dust_plaster_09, unnamed_31",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_anubis\\de_anubis_skybox.vpk",
+      "kind": "vpk",
+      "addon": "de_anubis_skybox",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge100, node000_lr0_c0_s_cb_nomerge101, node000_lr0_c0_s_cb_nomerge102, node000_lr0_c0_s_cb_nomerge103, node000_lr0_c0_s_cb_nomerge104, node000_lr0_c0_s_cb_nomerge105, node000_lr0_c0_s_cb_nomerge106, node000_lr0_c0_s_cb_nomerge107, node000_lr0_c0_s_cb_nomerge108, node000_lr0_c0_s_cb_nomerge109, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge110, node000_lr0_c0_s_cb_nomerge111, node000_lr0_c0_s_cb_nomerge112, node000_lr0_c0_s_cb_nomerge113, node000_lr0_c0_s_cb_nomerge114, node000_lr0_c0_s_cb_nomerge115, node000_lr0_c0_s_cb_nomerge116, node000_lr0_c0_s_cb_nomerge117, node000_lr0_c0_s_cb_nomerge118, node000_lr0_c0_s_cb_nomerge119, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge120, node000_lr0_c0_s_cb_nomerge121, node000_lr0_c0_s_cb_nomerge122, node000_lr0_c0_s_cb_nomerge123, node000_lr0_c0_s_cb_nomerge124, node000_lr0_c0_s_cb_nomerge125, node000_lr0_c0_s_cb_nomerge126, node000_lr0_c0_s_cb_nomerge127, node000_lr0_c0_s_cb_nomerge128, node000_lr0_c0_s_cb_nomerge129, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge130, node000_lr0_c0_s_cb_nomerge131, node000_lr0_c0_s_cb_nomerge132, node000_lr0_c0_s_cb_nomerge133, node000_lr0_c0_s_cb_nomerge134, node000_lr0_c0_s_cb_nomerge135, node000_lr0_c0_s_cb_nomerge136, node000_lr0_c0_s_cb_nomerge137, node000_lr0_c0_s_cb_nomerge138, node000_lr0_c0_s_cb_nomerge139, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge140, node000_lr0_c0_s_cb_nomerge141, node000_lr0_c0_s_cb_nomerge142, node000_lr0_c0_s_cb_nomerge143, node000_lr0_c0_s_cb_nomerge144, node000_lr0_c0_s_cb_nomerge145, node000_lr0_c0_s_cb_nomerge146, node000_lr0_c0_s_cb_nomerge147, node000_lr0_c0_s_cb_nomerge148, node000_lr0_c0_s_cb_nomerge149, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge150, node000_lr0_c0_s_cb_nomerge151, node000_lr0_c0_s_cb_nomerge152, node000_lr0_c0_s_cb_nomerge153, node000_lr0_c0_s_cb_nomerge154, node000_lr0_c0_s_cb_nomerge155, node000_lr0_c0_s_cb_nomerge156, node000_lr0_c0_s_cb_nomerge157, node000_lr0_c0_s_cb_nomerge158, node000_lr0_c0_s_cb_nomerge159, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge160, node000_lr0_c0_s_cb_nomerge161, node000_lr0_c0_s_cb_nomerge162, node000_lr0_c0_s_cb_nomerge163, node000_lr0_c0_s_cb_nomerge164, node000_lr0_c0_s_cb_nomerge165, node000_lr0_c0_s_cb_nomerge166, node000_lr0_c0_s_cb_nomerge167, node000_lr0_c0_s_cb_nomerge168, node000_lr0_c0_s_cb_nomerge169, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge170, node000_lr0_c0_s_cb_nomerge171, node000_lr0_c0_s_cb_nomerge172, node000_lr0_c0_s_cb_nomerge173, node000_lr0_c0_s_cb_nomerge174, node000_lr0_c0_s_cb_nomerge175, node000_lr0_c0_s_cb_nomerge176, node000_lr0_c0_s_cb_nomerge177, node000_lr0_c0_s_cb_nomerge178, node000_lr0_c0_s_cb_nomerge179, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge180, node000_lr0_c0_s_cb_nomerge181, node000_lr0_c0_s_cb_nomerge182, node000_lr0_c0_s_cb_nomerge183, node000_lr0_c0_s_cb_nomerge184, node000_lr0_c0_s_cb_nomerge185, node000_lr0_c0_s_cb_nomerge186, node000_lr0_c0_s_cb_nomerge187, node000_lr0_c0_s_cb_nomerge188, node000_lr0_c0_s_cb_nomerge189, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge190, node000_lr0_c0_s_cb_nomerge191, node000_lr0_c0_s_cb_nomerge192, node000_lr0_c0_s_cb_nomerge193, node000_lr0_c0_s_cb_nomerge194, node000_lr0_c0_s_cb_nomerge195, node000_lr0_c0_s_cb_nomerge196, node000_lr0_c0_s_cb_nomerge197, node000_lr0_c0_s_cb_nomerge198, node000_lr0_c0_s_cb_nomerge199, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge200, node000_lr0_c0_s_cb_nomerge201, node000_lr0_c0_s_cb_nomerge202, node000_lr0_c0_s_cb_nomerge203, node000_lr0_c0_s_cb_nomerge204, node000_lr0_c0_s_cb_nomerge205, node000_lr0_c0_s_cb_nomerge206, node000_lr0_c0_s_cb_nomerge207, node000_lr0_c0_s_cb_nomerge208, node000_lr0_c0_s_cb_nomerge209, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge210, node000_lr0_c0_s_cb_nomerge211, node000_lr0_c0_s_cb_nomerge212, node000_lr0_c0_s_cb_nomerge213, node000_lr0_c0_s_cb_nomerge214, node000_lr0_c0_s_cb_nomerge215, node000_lr0_c0_s_cb_nomerge216, node000_lr0_c0_s_cb_nomerge217, node000_lr0_c0_s_cb_nomerge218, node000_lr0_c0_s_cb_nomerge219, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge220, node000_lr0_c0_s_cb_nomerge221, node000_lr0_c0_s_cb_nomerge222, node000_lr0_c0_s_cb_nomerge223, node000_lr0_c0_s_cb_nomerge224, node000_lr0_c0_s_cb_nomerge225, node000_lr0_c0_s_cb_nomerge226, node000_lr0_c0_s_cb_nomerge227, node000_lr0_c0_s_cb_nomerge228, node000_lr0_c0_s_cb_nomerge229, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge230, node000_lr0_c0_s_cb_nomerge231, node000_lr0_c0_s_cb_nomerge232, node000_lr0_c0_s_cb_nomerge233, node000_lr0_c0_s_cb_nomerge234, node000_lr0_c0_s_cb_nomerge235, node000_lr0_c0_s_cb_nomerge236, node000_lr0_c0_s_cb_nomerge237, node000_lr0_c0_s_cb_nomerge238, node000_lr0_c0_s_cb_nomerge239, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge240, node000_lr0_c0_s_cb_nomerge241, node000_lr0_c0_s_cb_nomerge242, node000_lr0_c0_s_cb_nomerge243, node000_lr0_c0_s_cb_nomerge244, node000_lr0_c0_s_cb_nomerge245, node000_lr0_c0_s_cb_nomerge246, node000_lr0_c0_s_cb_nomerge247, node000_lr0_c0_s_cb_nomerge248, node000_lr0_c0_s_cb_nomerge249, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge250, node000_lr0_c0_s_cb_nomerge251, node000_lr0_c0_s_cb_nomerge252, node000_lr0_c0_s_cb_nomerge253, node000_lr0_c0_s_cb_nomerge254, node000_lr0_c0_s_cb_nomerge255, node000_lr0_c0_s_cb_nomerge256, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge33, node000_lr0_c0_s_cb_nomerge34, node000_lr0_c0_s_cb_nomerge35, node000_lr0_c0_s_cb_nomerge36, node000_lr0_c0_s_cb_nomerge37, node000_lr0_c0_s_cb_nomerge38, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge40, node000_lr0_c0_s_cb_nomerge41, node000_lr0_c0_s_cb_nomerge42, node000_lr0_c0_s_cb_nomerge43, node000_lr0_c0_s_cb_nomerge44, node000_lr0_c0_s_cb_nomerge45, node000_lr0_c0_s_cb_nomerge46, node000_lr0_c0_s_cb_nomerge47, node000_lr0_c0_s_cb_nomerge48, node000_lr0_c0_s_cb_nomerge49, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge50, node000_lr0_c0_s_cb_nomerge51, node000_lr0_c0_s_cb_nomerge52, node000_lr0_c0_s_cb_nomerge53, node000_lr0_c0_s_cb_nomerge54, node000_lr0_c0_s_cb_nomerge55, node000_lr0_c0_s_cb_nomerge56, node000_lr0_c0_s_cb_nomerge57, node000_lr0_c0_s_cb_nomerge58, node000_lr0_c0_s_cb_nomerge59, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge60, node000_lr0_c0_s_cb_nomerge61, node000_lr0_c0_s_cb_nomerge62, node000_lr0_c0_s_cb_nomerge63, node000_lr0_c0_s_cb_nomerge64, node000_lr0_c0_s_cb_nomerge65, node000_lr0_c0_s_cb_nomerge66, node000_lr0_c0_s_cb_nomerge67, node000_lr0_c0_s_cb_nomerge68, node000_lr0_c0_s_cb_nomerge69, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge70, node000_lr0_c0_s_cb_nomerge71, node000_lr0_c0_s_cb_nomerge72, node000_lr0_c0_s_cb_nomerge73, node000_lr0_c0_s_cb_nomerge74, node000_lr0_c0_s_cb_nomerge75, node000_lr0_c0_s_cb_nomerge76, node000_lr0_c0_s_cb_nomerge77, node000_lr0_c0_s_cb_nomerge78, node000_lr0_c0_s_cb_nomerge79, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge80, node000_lr0_c0_s_cb_nomerge81, node000_lr0_c0_s_cb_nomerge82, node000_lr0_c0_s_cb_nomerge83, node000_lr0_c0_s_cb_nomerge84, node000_lr0_c0_s_cb_nomerge85, node000_lr0_c0_s_cb_nomerge86, node000_lr0_c0_s_cb_nomerge87, node000_lr0_c0_s_cb_nomerge88, node000_lr0_c0_s_cb_nomerge89, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_cb_nomerge90, node000_lr0_c0_s_cb_nomerge91, node000_lr0_c0_s_cb_nomerge92, node000_lr0_c0_s_cb_nomerge93, node000_lr0_c0_s_cb_nomerge94, node000_lr0_c0_s_cb_nomerge95, node000_lr0_c0_s_cb_nomerge96, node000_lr0_c0_s_cb_nomerge97, node000_lr0_c0_s_cb_nomerge98, node000_lr0_c0_s_cb_nomerge99, node000_lr0_c0_s_nomerge257, node000_lr0_c2_s_cb_mesh_mat0_stone_wall03_cm00_lp368579405, node000_prop0_lr0_agg7_1_hr_sand_skybox, node000_prop1_lr0_agg8_1_mountain_range, node000_prop2_lr0_agg9_27_venice_boat_2, node000_world_lr0_agg0_7_hr_sand_skybox, node000_world_lr0_agg1_3_hr_sand_skybox_beach, node000_world_lr0_agg2_2_mountain_range, node000_world_lr0_agg3_2_mudbrick02_plaster01_blend, node000_world_lr0_agg4_1_hr_stone_wall01_wall02, node000_world_lr0_agg5_1_mountain_range, node000_world_lr0_agg6_1_vertigo_scaffolding_tarp_color, phys_level_water, unnamed_238, unnamed_242",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\de_ancient\\de_ancient_3dskybox.vpk",
+      "kind": "vpk",
+      "addon": "de_ancient_3dskybox",
+      "hero": "node000_lr0_c0_s_nomerge0, node000_lr0_c0_s_nomerge1, node000_lr0_c121_s_cb_mesh_blocklight0_shadow, node000_lr0_c222_s_cb_mesh_blocklight1_shadow, node000_lr0_c2_s_cb_mesh_mat0_hr_aztec_blend__nsh, node000_lr0_c2_s_cb_mesh_mat0_hr_aztec_blend__nzp_nsh, node000_world_lr0_agg0_1_aztec_skybox_bldg_b_color, node000_world_lr0_agg1_4_aztec_skybox_tree_cards_01_color",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\cs_office\\cs_office_3d_skybox.vpk",
+      "kind": "vpk",
+      "addon": "cs_office_3d_skybox",
+      "hero": "node000_lr0_c0_s_cb_mesh_blocklight0_shadow, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c2_s_cb_mesh_mat0_antn02, node000_lr0_c2_s_cb_mesh_mat0_antn02_nzp, node000_world_lr0_agg0_2_assault_skybox_building02, unnamed_72_3",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\cs_italy_s2\\cs_italy_s2_skybox.vpk",
+      "kind": "vpk",
+      "addon": "cs_italy_s2_skybox",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_nomerge5, node000_lr0_c2_s_cb_mesh_mat0_italy_plaster_b_cm00_lp590729515_nsh, node000_lr0_c2_s_cb_mesh_mat0_italy_plaster_b_cm00_lp590729515_nzp_nsh, node000_lr0_c2_s_cb_mesh_mat0_italy_plaster_b_nsh, node000_lr0_c2_s_cb_mesh_mat0_italy_plaster_b_nzp, node000_lr0_c2_s_cb_mesh_mat0_italy_plaster_b_nzp_nsh, node000_lr0_c7_s_cb_mesh_blocklight0_shadow, node000_lr0_c8_s_cb_mesh_blocklight1_shadow, node000_lr0_c9_s_cb_mesh_blocklight2_shadow, node000_world_lr0_agg0_2_cobblestone_grass_blend_1, node000_world_lr0_agg10_1_gray_50, node000_world_lr0_agg11_1_plywood_trim_blend_1, node000_world_lr0_agg12_1_campanile_window, node000_world_lr0_agg13_1_clock_tower_clock, node000_world_lr0_agg14_36_grassy_mountain, node000_world_lr0_agg15_38_grassy_mountain, node000_world_lr0_agg16_10_italy_wood_door_1_1b, node000_world_lr0_agg17_5_italy_windows_glass_01a, node000_world_lr0_agg18_1_electric_cables_1, node000_world_lr0_agg19_2_italy_roof_top_1, node000_world_lr0_agg1_5_concrete_15_trim_blend_1, node000_world_lr0_agg20_1_italy_window_small_1_42, node000_world_lr0_agg21_4_background_foliage_bush_01, node000_world_lr0_agg22_1_trim_1, node000_world_lr0_agg23_1_concrete_15_trim_blend_1, node000_world_lr0_agg24_3_italy_plaster_damaged_blend_01, node000_world_lr0_agg25_2_italy_plaster_stone_blend_01, node000_world_lr0_agg26_1_metal_trim_weathered_rust_blend_01, node000_world_lr0_agg27_3_italy_roof_top_1, node000_world_lr0_agg28_2_background_foliage_01, node000_world_lr0_agg2_3_italy_plaster_brick_blend_01, node000_world_lr0_agg3_20_italy_plaster_damaged_blend_01, node000_world_lr0_agg4_9_italy_plaster_stone_blend_01, node000_world_lr0_agg5_2_italy_windowkit_concrete_01, node000_world_lr0_agg6_8_italy_windowkit_wood_01, node000_world_lr0_agg7_7_italy_windowkit_wood_01, node000_world_lr0_agg8_1_metal_trim_weathered_rust_blend_01, node000_world_lr0_agg9_9_window_atlas_1",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\cs_italy\\cs_italy_skybox_s2.vpk",
+      "kind": "vpk",
+      "addon": "cs_italy_skybox_s2",
+      "hero": "node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge33, node000_lr0_c0_s_cb_nomerge34, node000_lr0_c0_s_cb_nomerge35, node000_lr0_c0_s_cb_nomerge36, node000_lr0_c0_s_cb_nomerge37, node000_lr0_c0_s_cb_nomerge38, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge40, node000_lr0_c0_s_cb_nomerge41, node000_lr0_c0_s_cb_nomerge42, node000_lr0_c0_s_cb_nomerge43, node000_lr0_c0_s_cb_nomerge44, node000_lr0_c0_s_cb_nomerge45, node000_lr0_c0_s_cb_nomerge46, node000_lr0_c0_s_cb_nomerge47, node000_lr0_c0_s_cb_nomerge48, node000_lr0_c0_s_cb_nomerge49, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge50, node000_lr0_c0_s_cb_nomerge51, node000_lr0_c0_s_cb_nomerge52, node000_lr0_c0_s_cb_nomerge53, node000_lr0_c0_s_cb_nomerge54, node000_lr0_c0_s_cb_nomerge55, node000_lr0_c0_s_cb_nomerge56, node000_lr0_c0_s_cb_nomerge57, node000_lr0_c0_s_cb_nomerge58, node000_lr0_c0_s_cb_nomerge59, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge60, node000_lr0_c0_s_cb_nomerge61, node000_lr0_c0_s_cb_nomerge62, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c23_s_cb_mesh_blocklight, node000_lr0_c24_s_cb_mesh_blocklight, node000_lr0_c32_s_cb_mesh_blocklight, node000_lr0_c33_s_cb_mesh_blocklight, node000_lr0_c34_s_cb_mesh_blocklight, node000_lr0_c35_s_cb_mesh_blocklight, node000_lr0_c42_s_cb_mesh_blocklight, node000_lr0_c43_s_cb_mesh_blocklight, node000_lr0_c44_s_cb_mesh_blocklight, node000_lr0_c45_s_cb_mesh_blocklight, node000_world_lr0_agg0_2_brick_plaster_blend_clean_02, node000_world_lr0_agg1_2_concrete_trim_weathered_dirt_blend_01, node000_world_lr0_agg2_8_campanile_window, node000_world_lr0_agg3_1_clock_tower_clock, node000_world_lr0_agg4_8_trim_1",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\cs_italy\\cs_italy_skybox.vpk",
+      "kind": "vpk",
+      "addon": "cs_italy_skybox",
+      "hero": "node000_lr0_c0_s_cb_mesh_blocklight0_shadow, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c14_s_cb_mesh_blocklight5_shadow, node000_lr0_c15_s_cb_mesh_blocklight6_shadow, node000_lr0_c1_s_cb_mesh_blocklight1_shadow, node000_lr0_c2_s_cb_mesh_mat0_brick_floor_02, node000_lr0_c7_s_cb_mesh_blocklight2_shadow, node000_lr0_c8_s_cb_mesh_blocklight3_shadow, node000_lr0_c9_s_cb_mesh_blocklight4_shadow, node000_world_lr0_agg0_1_tileroof01, node000_world_lr0_agg1_1_italy_skybox_tower, node000_world_lr0_agg2_1_infwllftop2",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\prefabs\\ar_baggage\\ar_baggage_skybox.vpk",
+      "kind": "vpk",
+      "addon": "ar_baggage_skybox",
+      "hero": "mover_plane1_76, mover_plane2_80, node000_lr0_c0_s_cb_mesh_blocklight0_shadow, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c2_s_cb_mesh_mat0_asphalt_road_we, node000_lr0_c2_s_cb_mesh_mat0_asphalt_road_we_cm00_lp596967129_nzp, node000_lr0_c2_s_cb_mesh_mat0_asphalt_road_we_nzp, node000_prop0_lr0_agg4_1_nuke_metalgrate_01, node000_prop1_lr0_agg5_1_baggage_concrete_wall_01, node000_prop2_lr0_agg6_1_concrete_15_trim, node000_prop3_lr0_agg7_1_dizzy_facade_color, node000_prop4_lr0_agg8_1_window_002, node000_prop5_lr0_agg9_11_nuke_skybox_buildings_color, node000_prop6_lr0_agg10_1_metal_trim_clean_notint, node000_world_lr0_agg0_1_asphalt_road_wet_blend_01, node000_world_lr0_agg1_1_asphalt_road_wet_blend_01, node000_world_lr0_agg2_1_nuke_skybox_buildings_color, node000_world_lr0_agg3_1_de_vertigo_skybox01",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\lobby_mapveto.vpk",
+      "kind": "vpk",
+      "addon": "lobby_mapveto",
+      "hero": "node000_lr0_c0_s_cb_mesh_overlay0, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c10_s_cb_mesh_overlay10, node000_lr0_c11_s_cb_mesh_overlay11, node000_lr0_c12_s_cb_mesh_mat0_hr_sound_insula, node000_lr0_c12_s_cb_mesh_overlay12, node000_lr0_c13_s_cb_mesh_overlay13, node000_lr0_c14_s_cb_mesh_overlay14, node000_lr0_c15_s_cb_mesh_overlay15, node000_lr0_c16_s_cb_mesh_overlay16, node000_lr0_c1_s_cb_mesh_overlay1, node000_lr0_c2_s_cb_mesh_overlay2, node000_lr0_c3_s_cb_mesh_overlay3, node000_lr0_c4_s_cb_mesh_overlay4, node000_lr0_c5_s_cb_mesh_overlay5, node000_lr0_c6_s_cb_mesh_overlay6, node000_lr0_c7_s_cb_mesh_overlay7, node000_lr0_c8_s_cb_mesh_overlay8, node000_lr0_c8_s_mesh_base, node000_lr0_c9_s_cb_mesh_overlay9, node000_world_lr0_agg0_2_concrete_int_01, node000_world_lr0_agg10_1_wood_planks_2, node000_world_lr0_agg11_1_briefing_map_02_color, node000_world_lr0_agg12_1_autumn_presentation_podium_color, node000_world_lr0_agg13_1_podium_extras_color, node000_world_lr0_agg14_2_coop_ammo_stash_color, node000_world_lr0_agg15_1_coop_foot_locker_color, node000_world_lr0_agg16_2_coop_military_crate_color, node000_world_lr0_agg17_2_coop_weapon_rack_color, node000_world_lr0_agg18_1_coop_wooden_table_color, node000_world_lr0_agg19_2_grenade_box_color, node000_world_lr0_agg1_2_drainage_concreteceiling_01, node000_world_lr0_agg20_1_phoenix_briefing_board01_color, node000_world_lr0_agg21_7_ceiling_panel_grid_color, node000_world_lr0_agg22_1_projector_screen_color, node000_world_lr0_agg23_1_projector, node000_world_lr0_agg24_1_dust_shipping_crate_02_painted_color, node000_world_lr0_agg25_1_dust_door_46x106_05, node000_world_lr0_agg26_5_hr_dust_roof_trim001_color, node000_world_lr0_agg27_1_dust_window_bars_metal_01, node000_world_lr0_agg28_1_dust_window_frame_plaster_01, node000_world_lr0_agg29_3_weapon_crate_a, node000_world_lr0_agg2_2_hr_concrete_floor_05, node000_world_lr0_agg30_1_metal_ammo_box_1, node000_world_lr0_agg31_3_airduct_hvac_001, node000_world_lr0_agg32_1_weeds_01, node000_world_lr0_agg33_2_metal_door_001, node000_world_lr0_agg34_3_metal_pipe_001, node000_world_lr0_agg35_1_metal_pipe_002, node000_world_lr0_agg36_2_nuke_chair_color, node000_world_lr0_agg37_2_nuke_fire_extinguisher_color, node000_world_lr0_agg38_2_nuke_fluorescent_light_color, node000_world_lr0_agg39_1_nuke_fluorescent_light_on_color, node000_world_lr0_agg3_2_hr_concrete_polished_001, node000_world_lr0_agg40_2_nuke_twin_spot_02_color, node000_world_lr0_agg41_1_nuke_locker_color, node000_world_lr0_agg42_1_nuke_whiteboard_color, node000_world_lr0_agg43_1_nuke_sink_color, node000_world_lr0_agg44_2_signs_001, node000_world_lr0_agg45_1_sprinkler_001, node000_world_lr0_agg46_3_web_joist_001, node000_world_lr0_agg47_1_wires_001, node000_world_lr0_agg48_1_outlets_a, node000_world_lr0_agg49_1_food_pile_color, node000_world_lr0_agg4_2_hr_concrete_polished_001_dark, node000_world_lr0_agg50_1_hr_clothes_pile_color, node000_world_lr0_agg51_1_hardwareitems01, node000_world_lr0_agg52_1_sink, node000_world_lr0_agg53_2_survival_bucket_color, node000_world_lr0_agg54_1_survival_cardboard_color, node000_world_lr0_agg55_1_survival_radiator_color, node000_world_lr0_agg56_1_survival_shelf_color, node000_world_lr0_agg57_2_survival_outlets_switches_color, node000_world_lr0_agg58_3_hr_wall_cables_color, node000_world_lr0_agg59_1_chair_cafeteria, node000_world_lr0_agg5_3_hr_concrete_stair_001, node000_world_lr0_agg60_1_chair_office2, node000_world_lr0_agg61_1_phone_motel_new_color, node000_world_lr0_agg62_1_styrofoam_cups, node000_world_lr0_agg63_1_table_folding, node000_world_lr0_agg64_1_cardboard01_color, node000_world_lr0_agg65_1_light_shop, node000_world_lr0_agg66_1_lightbulb01a, node000_world_lr0_agg67_3_pipeset08d_128_001a, node000_world_lr0_agg68_1_ammocan, node000_world_lr0_agg69_1_hotel_ceiling_firealarm001, node000_world_lr0_agg6_2_hr_concrete_wall_005, node000_world_lr0_agg70_2_prison_objects004, node000_world_lr0_agg71_1_mill_floor01_blend, node000_world_lr0_agg72_1_plywood_ext_02, node000_world_lr0_agg7_2_hr_dust_blend_plaster_white_01c, node000_world_lr0_agg8_2_hr_dust_blend_plaster_white_02, node000_world_lr0_agg9_2_hr_dust_cinderblock_01, unnamed_2_27, unnamed_2_49, unnamed_2_62, unnamed_4, unnamed_6, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\editor\\zoo\\smartprop_zoo.vpk",
+      "kind": "vpk",
+      "addon": "smartprop_zoo",
+      "hero": "node000_lr0_c0s_cb_bmesh_overlay0_cm00_lp2059332063_nsh, node000_lr0_c2s_cb_bmesh_mat0_inferno_trim_wo_cm00_lp2059332063, node000_lr0_c2s_cbmesh_mat0_inferno_trim_wo_cm00_lp2059332063_nsh, node000_prop0_lr0_agg13_2_lamp_01_tint_dirty, node000_prop100_lr0_agg113_3_trashbag_03_base, node000_prop101_lr0_agg114_2_tv_crt_vhs_combo_01, node000_prop102_lr0_agg115_4_gate_metal_02_b, node000_prop103_lr0_agg116_6_train_passengers_emissive_02c, node000_prop104_lr0_agg117_6_chair_plastic_bucket_01_scratched_01, node000_prop105_lr0_agg118_1_terrace_chair_02_tint_clean, node000_prop106_lr0_agg119_24_fluorescent_lights_01_frames, node000_prop107_lr0_agg120_8_train_locomotive_shunter_01_detail, node000_prop108_lr0_agg121_2_pictures_10, node000_prop109_lr0_agg122_6_garbage_bin_02, node000_prop10_lr0_agg23_2_crate_ibc_kit_01_default_tint, node000_prop110_lr0_agg123_37_large_truck_01_wheel, node000_prop111_lr0_agg124_7_wall_clock_01_glow_off, node000_prop112_lr0_agg125_1_salt_locker_01, node000_prop113_lr0_agg126_1_furniture_couch_02a, node000_prop114_lr0_agg127_8_mailbox_01, node000_prop115_lr0_agg128_2_pk01_planter_05_tint_dirty, node000_prop116_lr0_agg129_10_garbage_bin_01, node000_prop117_lr0_agg130_14_ceiling_fan_01, node000_prop118_lr0_agg131_4_baggage_cart_01_tarp_medium, node000_prop119_lr0_agg132_24_large_truck_01_cabin, node000_prop11_lr0_agg24_20_train_station_01a, node000_prop120_lr0_agg133_8_gate_metal_folding_01, node000_prop121_lr0_agg134_34_antenna_kit_01, node000_prop122_lr0_agg135_4_lamp_02_base, node000_prop123_lr0_agg136_4_gate_metal_02a_tint, node000_prop124_lr0_agg137_1_terrace_chair_02_tint_dirty, node000_prop125_lr0_agg138_4_bulb_01_glow_white_50, node000_prop126_lr0_agg139_1_mailbox_01_tint, node000_prop127_lr0_agg140_9_gutter_kit_01_tint, node000_prop128_lr0_agg141_80_postcard_kit_01, node000_prop129_lr0_agg142_1_compactcar_01_exterior_clean, node000_prop12_lr0_agg25_10_luggage_cart_01b_tint, node000_prop130_lr0_agg143_1_terrace_chair_01_tint_clean, node000_prop131_lr0_agg144_1_furniture_couch_02a_tint, node000_prop132_lr0_agg145_1_ac_unit_wall_mounted_01_default_wet, node000_prop133_lr0_agg146_2_gate_metal_folding_01_tint_dirty, node000_prop134_lr0_agg147_2_atm_01_tint_clean, node000_prop135_lr0_agg148_19_streetnamekit_02_a, node000_prop136_lr0_agg149_4_gate_metal_01_tint_clean, node000_prop137_lr0_agg150_51_train_railcar_base_details_01, node000_prop138_lr0_agg151_8_crate_ibc_kit_decals_01, node000_prop139_lr0_agg152_1_drill_electric_01, node000_prop13_lr0_agg26_1_fountain_01_tint_clean, node000_prop140_lr0_agg153_3_hand_truck_dolly_tint_clean, node000_prop141_lr0_agg154_1_fire_extinguisher_01, node000_prop142_lr0_agg155_30_mailbox_kit_02_default_blend, node000_prop143_lr0_agg156_1_salt_locker_01_tint, node000_prop144_lr0_agg157_17_grapplinghook_01, node000_prop145_lr0_agg158_9_satelite_dish_01, node000_prop146_lr0_agg159_23_lamp_02, node000_prop147_lr0_agg160_3_pallet_jack_01_tint, node000_prop148_lr0_agg161_3_alarm_box_01a, node000_prop149_lr0_agg162_2_lamp_02_shade_glow_medium, node000_prop14_lr0_agg27_2_trashbin_01, node000_prop150_lr0_agg163_2_compactcar_02_lights_01_glow_strong, node000_prop151_lr0_agg164_1_ceiling_fan_01_glow_low, node000_prop152_lr0_agg165_2_pk01_planter_03, node000_prop153_lr0_agg166_1_chimney_kit_03, node000_prop154_lr0_agg167_2_barrel_kit_01, node000_prop155_lr0_agg168_1_trike_trailer, node000_prop156_lr0_agg169_3_sign_01_farmacia_b, node000_prop157_lr0_agg170_4_metalbucket_01, node000_prop158_lr0_agg171_1_pk01_planter_02_tint_clean, node000_prop159_lr0_agg172_1_wine_bottle_02_b_dusty, node000_prop15_lr0_agg28_8_chimney_kit_01, node000_prop160_lr0_agg173_2_lamp_01_shade_glow_strong, node000_prop161_lr0_agg174_6_garbage_bin_02_painted_tint_dirty, node000_prop162_lr0_agg175_21_baggage_cart_01_dirty, node000_prop163_lr0_agg176_16_electrical_meters_01_dirty, node000_prop164_lr0_agg177_1_sign_01_farmacia_a_glow_low, node000_prop165_lr0_agg178_8_train_railcar_base_tintable_01, node000_prop166_lr0_agg179_2_tapemeasure_01, node000_prop167_lr0_agg180_2_tv_crt_01, node000_prop168_lr0_agg181_3_espressomaker_01, node000_prop169_lr0_agg182_7_compactcar_02_body_clean_01, node000_prop16_lr0_agg29_1_pk01_planter_04_tint_clean, node000_prop170_lr0_agg183_2_lamp_01_shade_glow_off, node000_prop171_lr0_agg184_2_pictures_11, node000_prop172_lr0_agg185_2_pictures_03, node000_prop173_lr0_agg186_1_fountain_01_tint, node000_prop174_lr0_agg187_6_chair_plastic_bucket_01_scratched_tint_01, node000_prop175_lr0_agg188_6_hand_truck_dolly_01, node000_prop176_lr0_agg189_26_postcard_kit_01_frame, node000_prop177_lr0_agg190_1_conveyor_control_panel_01a_medium, node000_prop178_lr0_agg191_2_pk01_planter_02_tint, node000_prop179_lr0_agg192_34_roofkit01_trim_01_base, node000_prop17_lr0_agg30_7_barn_door_01, node000_prop180_lr0_agg193_2_pk01_planter_02, node000_prop181_lr0_agg194_4_gate_metal_folding_01_tint, node000_prop182_lr0_agg195_4_baggage_cart_01_tarp_dirty_tint, node000_prop183_lr0_agg196_1_door_simple_01_interior, node000_prop184_lr0_agg197_4_gate_metal_02_a, node000_prop185_lr0_agg198_1_terrace_chair_01_tint, node000_prop186_lr0_agg199_1_lamp_industrial_01_glow_med, node000_prop187_lr0_agg200_5_gardening_tools_01, node000_prop188_lr0_agg201_2_terrace_table_01_tint_clean, node000_prop189_lr0_agg202_27_flagkit_01_animated, node000_prop18_lr0_agg31_1_furniture_couch_01b_tint, node000_prop190_lr0_agg203_16_interior_lamp_kit_03_glow_off, node000_prop191_lr0_agg204_2_bust_02_polished_base, node000_prop192_lr0_agg205_2_lamp_02_shade_glow_strong, node000_prop193_lr0_agg206_8_accesspanels_kit_01, node000_prop194_lr0_agg207_16_book_kit_01, node000_prop195_lr0_agg208_6_ceramic_kit_01, node000_prop196_lr0_agg209_6_handheld_lamp_kit_01, node000_prop197_lr0_agg210_7_sign_01_a, node000_prop198_lr0_agg211_1_barstool_01_tint, node000_prop199_lr0_agg212_1_alarm_box_01b_selfillum_strong, node000_prop19_lr0_agg32_2_accesspanels_kit_01_tint_dirty, node000_prop1_lr0_agg14_2_conveyor_control_panel_01a_tint_dirty, node000_prop200_lr0_agg213_5_conveyor_control_panel_01b_glow_strong, node000_prop201_lr0_agg214_4_train_locomotive_passenger_01_mainbody_01_tint_01, node000_prop202_lr0_agg215_5_large_truck_01_trailer_interior, node000_prop203_lr0_agg216_12_train_passengers_emissive_02b, node000_prop204_lr0_agg217_3_ticket_kiosk_01_glow_strong, node000_prop205_lr0_agg218_1_furniture_couch_01a, node000_prop206_lr0_agg219_2_compactcar_01_exterior_dirty, node000_prop207_lr0_agg220_1_train_cargo_turbine_01e_clean, node000_prop208_lr0_agg221_142_bollard_kit_01, node000_prop209_lr0_agg222_2_lamp_01_tint_clean, node000_prop20_lr0_agg33_7_manholecoverkit_01, node000_prop210_lr0_agg223_3_pallet_jack_01, node000_prop211_lr0_agg224_1_wine_bottle_02_a_dusty, node000_prop212_lr0_agg225_3_door_double_02_blend_dirt, node000_prop213_lr0_agg226_1_trashbin_01_tint_dirty, node000_prop214_lr0_agg227_10_fluorescent_lights_01_bulbs_glow_off, node000_prop215_lr0_agg228_6_gate_metal_01_tint, node000_prop216_lr0_agg229_1_wine_bottle_02_c, node000_prop217_lr0_agg230_2_pictures_02, node000_prop218_lr0_agg231_1_furniture_couch_01b, node000_prop219_lr0_agg232_2_lamp_02_shade_glow_off, node000_prop21_lr0_agg34_14_trike_body, node000_prop220_lr0_agg233_1_train_locomotive_shunter_01_body, node000_prop221_lr0_agg234_1_furniture_couch_02b, node000_prop222_lr0_agg235_4_hrts2_metal_chain_01, node000_prop223_lr0_agg236_4_crate_plastic_01_tint_medium, node000_prop224_lr0_agg237_14_baggage_cart_01_medium, node000_prop225_lr0_agg238_19_gk01_gas_meters_01_medium, node000_prop226_lr0_agg239_1_pictures_01, node000_prop227_lr0_agg240_13_train_station_01b, node000_prop228_lr0_agg241_2_bust_01_polished_base, node000_prop229_lr0_agg242_1_wall_plaque_kit_01_clean, node000_prop22_lr0_agg35_2_hvac_unit_large_01_decals, node000_prop230_lr0_agg243_18_cress_plant_kit_01, node000_prop231_lr0_agg244_12_blend_train_steel_walkways_rusted-white_paint, node000_prop232_lr0_agg245_1_pk01_planter_03_tint_dirty, node000_prop233_lr0_agg246_31_conveyor_control_panel_01b, node000_prop234_lr0_agg247_3_street_trashcan_03_clean, node000_prop235_lr0_agg248_27_large_truck_01_trailer, node000_prop236_lr0_agg249_12_plastic_crate_kit_01, node000_prop237_lr0_agg250_8_baggage_cart_01_tarp_dirty, node000_prop238_lr0_agg251_35_baggage_cart_01_clean, node000_prop239_lr0_agg252_2_pictures_07, node000_prop23_lr0_agg36_16_electrical_meters_01_clean, node000_prop240_lr0_agg253_1_compactcar_01_glass_opaque, node000_prop241_lr0_agg254_10_mailbox_kit_02_tint, node000_prop242_lr0_agg255_1_conveyor_control_panel_01a_dirty, node000_prop243_lr0_agg256_5_compactcar_02_body_rust_01, node000_prop244_lr0_agg257_16_mailbox_kit_01, node000_prop245_lr0_agg258_2_lamp_02_shade, node000_prop246_lr0_agg259_2_door_simple_56_112_01_blend_dirt, node000_prop247_lr0_agg260_2_conveyor_control_panel_01a_tint_clean, node000_prop248_lr0_agg261_94_hammer_01, node000_prop249_lr0_agg262_35_pk01_planter_01, node000_prop24_lr0_agg37_3_lamp_kit_03_lamp_01_a_glowlow, node000_prop250_lr0_agg263_2_fountain_01, node000_prop251_lr0_agg264_4_roofkit01_shingles_01_base, node000_prop252_lr0_agg265_1_train_cargo_turbine_01d_clean, node000_prop253_lr0_agg266_4_baggage_cart_01_tarp_clean_tint, node000_prop254_lr0_agg267_6_trike_body_dirty, node000_prop255_lr0_agg268_1_pictures_06, node000_prop256_lr0_agg269_58_bk01_trim_concrete01a, node000_prop257_lr0_agg270_15_shipping_container_decals_01, node000_prop258_lr0_agg271_3_wateringcan_01, node000_prop259_lr0_agg272_1_dvd_vhs_player_01, node000_prop25_lr0_agg38_4_lamp_kit_03_lamp_01_a, node000_prop260_lr0_agg273_1_bust_01_weathered_base, node000_prop261_lr0_agg274_2_restaurant_sign_01_base, node000_prop262_lr0_agg275_16_lamp_01, node000_prop263_lr0_agg276_2_lamp_01_shade, node000_prop264_lr0_agg277_3_street_trashcan_03_medium_tint, node000_prop265_lr0_agg278_1_wine_bottle_02_c_dusty, node000_prop266_lr0_agg279_6_garbage_bin_02_painted_tint, node000_prop267_lr0_agg280_1_gate_metal_03, node000_prop268_lr0_agg281_23_bicycle_kit_01_tint_clean, node000_prop269_lr0_agg282_3_logo_train_badge_01_outdoor, node000_prop26_lr0_agg39_2_large_truck_01_trailer_lights_glow_strong, node000_prop270_lr0_agg283_3_terrace_chair_01, node000_prop271_lr0_agg284_3_train_locomotive_shunter_01_glass, node000_prop272_lr0_agg285_1_barstool_01, node000_prop273_lr0_agg286_7_chimney_kit_02, node000_prop274_lr0_agg287_10_mailbox_kit_02_tint_default_blend, node000_prop275_lr0_agg288_3_hand_truck_dolly_tint_dirty, node000_prop276_lr0_agg289_1_pk01_planter_02_tint_dirty, node000_prop277_lr0_agg290_3_street_trashcan_03_dirty_tint, node000_prop278_lr0_agg291_40_train_locomotive_passenger_01_detailbits_01_tint_01, node000_prop279_lr0_agg292_30_lamp_02_tint, node000_prop27_lr0_agg40_5_lamp_kit_03_lamp_02_a, node000_prop280_lr0_agg293_1_terrace_chair_02_tint, node000_prop281_lr0_agg294_5_garbage_bin_01_tint_dirty, node000_prop282_lr0_agg295_3_street_trashcan_03_clean_tint, node000_prop283_lr0_agg296_1_pictures_09, node000_prop284_lr0_agg297_2_gate_metal_folding_01_tint_clean, node000_prop285_lr0_agg298_1_trashbin_01_tint, node000_prop286_lr0_agg299_2_pictures_08, node000_prop287_lr0_agg300_6_chair_folding_01_tint_clean, node000_prop288_lr0_agg301_1_stone_statue_01_c, node000_prop289_lr0_agg302_3_wall_plaque_kit_01, node000_prop28_lr0_agg41_1_compactcar_01_exterior_notint, node000_prop290_lr0_agg303_7_building_vent_01_a, node000_prop291_lr0_agg304_9_italy_windows_glass_01a, node000_prop292_lr0_agg305_2_pictures_05, node000_prop293_lr0_agg306_7_barn_door_01_b, node000_prop294_lr0_agg307_2_atm_01_tint_dirty, node000_prop295_lr0_agg308_14_compactcar_01_exterior, node000_prop296_lr0_agg309_1_chandelier_01, node000_prop297_lr0_agg310_3_street_trashcan_03_medium, node000_prop298_lr0_agg311_3_shipping_container_01_tint_wet_01, node000_prop299_lr0_agg312_14_crate_plastic_01_tint_clean, node000_prop29_lr0_agg42_2_conveyor_control_panel_01a_tint_medium, node000_prop2_lr0_agg15_4_compactcar_02_lights_01, node000_prop300_lr0_agg313_3_logo_train_badge_01_indoor, node000_prop301_lr0_agg314_1_train_cargo_turbine_01c_clean, node000_prop302_lr0_agg315_7_hvac_unit_large_01_tint, node000_prop303_lr0_agg316_2_ladder_01_tint, node000_prop304_lr0_agg317_7_luggage_cart_01b, node000_prop305_lr0_agg318_2_wine_bottle_01_a, node000_prop306_lr0_agg319_3_pk01_planter_03_tint_clean, node000_prop307_lr0_agg320_1_stone_statue_01_a, node000_prop308_lr0_agg321_5_hvac_unit_large_01, node000_prop309_lr0_agg322_4_gate_metal_02_b_tint_clean, node000_prop30_lr0_agg43_2_atm_01, node000_prop310_lr0_agg323_4_lamp_01_tint, node000_prop311_lr0_agg324_3_satelite_dish_01_tint, node000_prop312_lr0_agg325_3_accesspanels_kit_01_blend_tint_01b, node000_prop313_lr0_agg326_2_terrace_chair_02, node000_prop314_lr0_agg327_2_door_double_01_blend_dirt, node000_prop315_lr0_agg328_1_barn_door_01_tint_default_blend, node000_prop316_lr0_agg329_1_lamp_industrial_01_glow_high, node000_prop317_lr0_agg330_39_flagkit_01, node000_prop318_lr0_agg331_8_earthquake_kit_01, node000_prop319_lr0_agg332_1_terrace_chair_01_tint_dirty, node000_prop31_lr0_agg44_1_trashbag_02_dull, node000_prop320_lr0_agg333_1_door_simple_01_exterior, node000_prop321_lr0_agg334_18_sk01_signs_01_base, node000_prop322_lr0_agg335_2_pictures_04, node000_prop323_lr0_agg336_1_train_railcar_tarp_car_01b_blend, node000_prop324_lr0_agg337_10_luggage_cart_01a_tint, node000_prop325_lr0_agg338_1_wine_bottle_02_b, node000_prop326_lr0_agg339_2_toolbox_01_dirty, node000_prop327_lr0_agg340_6_pk01_planter_01_tint, node000_prop328_lr0_agg341_11_radiator_01_tint_clean, node000_prop329_lr0_agg342_1_wine_bottle_01_a_dusty, node000_prop32_lr0_agg45_31_streetnamekit_01_a_letters, node000_prop330_lr0_agg343_1_trashbag_03_dull, node000_prop331_lr0_agg344_7_bicycle_kit_01_tint_dirty, node000_prop332_lr0_agg345_1_gate_metal_03_tint, node000_prop333_lr0_agg346_1_train_cargo_turbine_01b_clean, node000_prop334_lr0_agg347_19_cutlery_kit_01, node000_prop335_lr0_agg348_2_ac_unit_wall_mounted_01, node000_prop336_lr0_agg349_2_terrace_table_01_tint_dirty, node000_prop337_lr0_agg350_20_streetnamekit_01_a, node000_prop338_lr0_agg351_1_fire_extinguisher_01_tint, node000_prop339_lr0_agg352_7_street_trashcan_03_dirty, node000_prop33_lr0_agg46_2_pk01_planter_04_tint, node000_prop340_lr0_agg353_10_terrace_table_01, node000_prop341_lr0_agg354_2_lamp_01_shade_glow_medium, node000_prop342_lr0_agg355_1_conveyor_control_panel_01a_clean, node000_prop343_lr0_agg356_1_stone_statue_01_b, node000_prop344_lr0_agg357_2_alarm_box_01b, node000_prop345_lr0_agg358_5_lamp_kit_03_lamp_01_a_glowoff, node000_prop346_lr0_agg359_4_large_truck_01_cabin_glass_opaque, node000_prop347_lr0_agg360_1_hrts2_blend_plywood01_plywood_01_painted, node000_prop348_lr0_agg361_27_shipping_container_01_tint_01, node000_prop349_lr0_agg362_17_pk01_planter_05, node000_prop34_lr0_agg47_10_fluorescent_lights_01_bulbs, node000_prop350_lr0_agg363_1_furniture_couch_01a_tint, node000_prop351_lr0_agg364_2_train_locomotive_passenger_01_decal_01, node000_prop352_lr0_agg365_11_roofkit01_wood_ceiling_01, node000_prop353_lr0_agg366_1_compactcar_01_interior, node000_prop35_lr0_agg48_99_roofkit01_woodtrim_01, node000_prop36_lr0_agg49_1_sign_01_farmacia_a_glow_high, node000_prop37_lr0_agg50_27_chair_folding_01_tint, node000_prop38_lr0_agg51_15_bulb_01_glow_white_100, node000_prop39_lr0_agg52_6_interior_lamp_kit_03_glow_strong, node000_prop3_lr0_agg16_12_terrace_tablecloth_01, node000_prop40_lr0_agg53_5_garbage_bin_01_tint, node000_prop41_lr0_agg54_1_wine_bottle_02_a, node000_prop42_lr0_agg55_6_interior_lamp_kit_03, node000_prop43_lr0_agg56_6_crate_ibc_kit_01, node000_prop44_lr0_agg57_3_hand_truck_dolly_tint, node000_prop45_lr0_agg58_1_barstool_01_tint_clean, node000_prop46_lr0_agg59_4_baggage_cart_01_tarp_medium_tint, node000_prop47_lr0_agg60_1_large_truck_01_cabin_lights_glow_strong, node000_prop48_lr0_agg61_3_missile_01, node000_prop49_lr0_agg62_1_furniture_couch_02b_tint, node000_prop4_lr0_agg17_3_compactcar_02_interior_dirty_01, node000_prop50_lr0_agg63_1_train_cargo_shipping_container_decals, node000_prop51_lr0_agg64_2_train_railcar_tarp_car_01b, node000_prop52_lr0_agg65_83_door_details_01, node000_prop53_lr0_agg66_100_inferno_metalgates_01a_base, node000_prop54_lr0_agg67_2_pk01_planter_04, node000_prop55_lr0_agg68_1_bust_02_weathered_base, node000_prop56_lr0_agg69_1_fire_extinguisher_01_tint_clean, node000_prop57_lr0_agg70_5_pictures_01_frame, node000_prop58_lr0_agg71_10_church_bell_01, node000_prop59_lr0_agg72_1_train_railcar_tarp_car_01a_blend, node000_prop5_lr0_agg18_1_black_simple, node000_prop60_lr0_agg73_37_plate_kit_01_b, node000_prop61_lr0_agg74_12_doorbell_kit_01, node000_prop62_lr0_agg75_3_chair_folding_01, node000_prop63_lr0_agg76_3_large_truck_01_cabin_lights_glow_off, node000_prop64_lr0_agg77_20_streetnamekit_02_a_letters, node000_prop65_lr0_agg78_6_radiator_01_tint, node000_prop66_lr0_agg79_4_bicycle_kit_01_details, node000_prop67_lr0_agg80_4_accesspanels_kit_01_tint, node000_prop68_lr0_agg81_63_gutter_kit_01, node000_prop69_lr0_agg82_1_train_locomotive_passenger_01_glass_01, node000_prop6_lr0_agg19_1_train_locomotive_shunter_01_decal, node000_prop70_lr0_agg83_4_lamp_01_base, node000_prop71_lr0_agg84_13_rk01_trim_wood01a, node000_prop72_lr0_agg85_1_train_cargo_turbine_01a_clean, node000_prop73_lr0_agg86_9_wall_clock_01_glow_high, node000_prop74_lr0_agg87_12_terrace_parasol_01, node000_prop75_lr0_agg88_2_ladder_01, node000_prop76_lr0_agg89_16_baggage_cart_01_tarp_clean, node000_prop77_lr0_agg90_1_pk01_planter_04_tint_dirty, node000_prop78_lr0_agg91_19_radiator_01, node000_prop79_lr0_agg92_1_lamp_industrial_01_glow_off, node000_prop7_lr0_agg20_1_sign_01_farmacia_a_glow_off, node000_prop80_lr0_agg93_40_bk01_trim_wood01b, node000_prop81_lr0_agg94_6_chimney_kit_04, node000_prop82_lr0_agg95_10_gate_metal_01, node000_prop83_lr0_agg96_12_luggage_cart_01a, node000_prop84_lr0_agg97_4_train_railcar_base_catchplate_trim_blend_01, node000_prop85_lr0_agg98_5_crate_plastic_01_tint_dirty, node000_prop86_lr0_agg99_2_terrace_table_01_tint, node000_prop87_lr0_agg100_3_trashbag_02_base, node000_prop88_lr0_agg101_1_ceiling_fan_01_glow_high, node000_prop89_lr0_agg102_6_garbage_bin_02_painted, node000_prop8_lr0_agg21_34_bollard_kit_01_alpha, node000_prop90_lr0_agg103_1_trashbag_01_dull, node000_prop91_lr0_agg104_4_train_railcar_base_catchplate_tarp_01, node000_prop92_lr0_agg105_2_pk01_planter_05_tint, node000_prop93_lr0_agg106_7_mailbox_kit_01_letter_01, node000_prop94_lr0_agg107_6_large_truck_01_trailer_lights_glow_off, node000_prop95_lr0_agg108_13_ceramic_kit_02, node000_prop96_lr0_agg109_14_train_station_01_concrete_ground_01, node000_prop97_lr0_agg110_3_trashbag_01_base, node000_prop98_lr0_agg111_58_bird_spike_01, node000_prop99_lr0_agg112_13_bicycle_kit_01, node000_prop9_lr0_agg22_38_sk01_pole_01_base, node000_world_lr0_agg0_1_inferno_metalgates_01a_base, node000_world_lr0_agg10_2_gutter_kit_01_tint, node000_world_lr0_agg11_2_lamp_02_tint, node000_world_lr0_agg12_2_sk01_pole_01_base, node000_world_lr0_agg1_15_reflectivity_30, node000_world_lr0_agg2_14_reflectivity_30, node000_world_lr0_agg3_2_bk01_trim_concrete01a, node000_world_lr0_agg4_1_roofkit01_trim_01_base, node000_world_lr0_agg5_1_roofkit01_woodtrim_01, node000_world_lr0_agg6_1_antenna_kit_01, node000_world_lr0_agg7_1_book_kit_01, node000_world_lr0_agg8_1_gk01_gas_meters_01_medium, node000_world_lr0_agg9_1_gutter_kit_01, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "F:\\Downloaded Files\\CSwin64\\game\\csgo\\maps\\editor\\toolscene_lighting_de_dust_day.vpk",
+      "kind": "vpk",
+      "addon": "toolscene_lighting_de_dust_day",
+      "hero": "node000_lr0_c0_s_cb_mesh_base, node000_lr0_c0_s_cb_mesh_overlay0, node000_lr0_c0_s_cb_nomerge0, node000_lr0_c0_s_cb_nomerge1, node000_lr0_c0_s_cb_nomerge10, node000_lr0_c0_s_cb_nomerge100, node000_lr0_c0_s_cb_nomerge101, node000_lr0_c0_s_cb_nomerge102, node000_lr0_c0_s_cb_nomerge103, node000_lr0_c0_s_cb_nomerge104, node000_lr0_c0_s_cb_nomerge11, node000_lr0_c0_s_cb_nomerge12, node000_lr0_c0_s_cb_nomerge13, node000_lr0_c0_s_cb_nomerge14, node000_lr0_c0_s_cb_nomerge15, node000_lr0_c0_s_cb_nomerge16, node000_lr0_c0_s_cb_nomerge17, node000_lr0_c0_s_cb_nomerge18, node000_lr0_c0_s_cb_nomerge19, node000_lr0_c0_s_cb_nomerge2, node000_lr0_c0_s_cb_nomerge20, node000_lr0_c0_s_cb_nomerge21, node000_lr0_c0_s_cb_nomerge22, node000_lr0_c0_s_cb_nomerge23, node000_lr0_c0_s_cb_nomerge24, node000_lr0_c0_s_cb_nomerge25, node000_lr0_c0_s_cb_nomerge26, node000_lr0_c0_s_cb_nomerge27, node000_lr0_c0_s_cb_nomerge28, node000_lr0_c0_s_cb_nomerge29, node000_lr0_c0_s_cb_nomerge3, node000_lr0_c0_s_cb_nomerge30, node000_lr0_c0_s_cb_nomerge31, node000_lr0_c0_s_cb_nomerge32, node000_lr0_c0_s_cb_nomerge33, node000_lr0_c0_s_cb_nomerge34, node000_lr0_c0_s_cb_nomerge35, node000_lr0_c0_s_cb_nomerge36, node000_lr0_c0_s_cb_nomerge37, node000_lr0_c0_s_cb_nomerge38, node000_lr0_c0_s_cb_nomerge39, node000_lr0_c0_s_cb_nomerge4, node000_lr0_c0_s_cb_nomerge40, node000_lr0_c0_s_cb_nomerge41, node000_lr0_c0_s_cb_nomerge42, node000_lr0_c0_s_cb_nomerge43, node000_lr0_c0_s_cb_nomerge44, node000_lr0_c0_s_cb_nomerge45, node000_lr0_c0_s_cb_nomerge46, node000_lr0_c0_s_cb_nomerge47, node000_lr0_c0_s_cb_nomerge48, node000_lr0_c0_s_cb_nomerge49, node000_lr0_c0_s_cb_nomerge5, node000_lr0_c0_s_cb_nomerge50, node000_lr0_c0_s_cb_nomerge51, node000_lr0_c0_s_cb_nomerge52, node000_lr0_c0_s_cb_nomerge53, node000_lr0_c0_s_cb_nomerge54, node000_lr0_c0_s_cb_nomerge55, node000_lr0_c0_s_cb_nomerge56, node000_lr0_c0_s_cb_nomerge57, node000_lr0_c0_s_cb_nomerge58, node000_lr0_c0_s_cb_nomerge59, node000_lr0_c0_s_cb_nomerge6, node000_lr0_c0_s_cb_nomerge60, node000_lr0_c0_s_cb_nomerge61, node000_lr0_c0_s_cb_nomerge62, node000_lr0_c0_s_cb_nomerge63, node000_lr0_c0_s_cb_nomerge64, node000_lr0_c0_s_cb_nomerge65, node000_lr0_c0_s_cb_nomerge66, node000_lr0_c0_s_cb_nomerge67, node000_lr0_c0_s_cb_nomerge68, node000_lr0_c0_s_cb_nomerge69, node000_lr0_c0_s_cb_nomerge7, node000_lr0_c0_s_cb_nomerge70, node000_lr0_c0_s_cb_nomerge71, node000_lr0_c0_s_cb_nomerge72, node000_lr0_c0_s_cb_nomerge73, node000_lr0_c0_s_cb_nomerge74, node000_lr0_c0_s_cb_nomerge75, node000_lr0_c0_s_cb_nomerge76, node000_lr0_c0_s_cb_nomerge77, node000_lr0_c0_s_cb_nomerge78, node000_lr0_c0_s_cb_nomerge79, node000_lr0_c0_s_cb_nomerge8, node000_lr0_c0_s_cb_nomerge80, node000_lr0_c0_s_cb_nomerge81, node000_lr0_c0_s_cb_nomerge82, node000_lr0_c0_s_cb_nomerge83, node000_lr0_c0_s_cb_nomerge84, node000_lr0_c0_s_cb_nomerge85, node000_lr0_c0_s_cb_nomerge86, node000_lr0_c0_s_cb_nomerge87, node000_lr0_c0_s_cb_nomerge88, node000_lr0_c0_s_cb_nomerge89, node000_lr0_c0_s_cb_nomerge9, node000_lr0_c0_s_cb_nomerge90, node000_lr0_c0_s_cb_nomerge91, node000_lr0_c0_s_cb_nomerge92, node000_lr0_c0_s_cb_nomerge93, node000_lr0_c0_s_cb_nomerge94, node000_lr0_c0_s_cb_nomerge95, node000_lr0_c0_s_cb_nomerge96, node000_lr0_c0_s_cb_nomerge97, node000_lr0_c0_s_cb_nomerge98, node000_lr0_c0_s_cb_nomerge99, node000_lr0_c2_s_cb_mesh_mat0_hr_dust_blend_f, node000_world_lr0_agg0_4_hr_dust_plaster_06, node000_world_lr0_agg1_2_hr_dust_plaster_06b, node000_world_lr0_agg2_2_hr_dust_plaster_06c, node000_world_lr0_agg3_2_hr_dust_plaster_09, node000_world_lr0_agg4_3_hr_dust_plaster_20b, node000_world_lr0_agg5_2_hr_dust_plaster_20c, unnamed_1080, world_physics",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\0_-_aerodynamic\\0 - Aerodynamic\\pak50_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak50_dir",
+      "hero": "chrono",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\k2so_bebop_v1_2\\pak77_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak77_dir",
+      "hero": "bebop",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\abrams_thanos\\pak78_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak78_dir",
+      "hero": "abrams",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\open_deadlock_core11\\Reduced CSDK 10\\Reduced Deadlock\\content\\citadel_addons\\maps",
+      "kind": "addon",
+      "addon": "maps",
+      "hero": "node000_lr0_c2_s_cb_mesh_mat0_blend_concrete_, node000_world_lr0_agg11_3_concrete_brick_01_draw0, node000_world_lr0_agg11_3_concrete_brick_01_draw1, node000_world_lr0_agg11_3_concrete_brick_01_draw2, node000_world_lr0_agg15_30_concrete_trim_02_draw0, node000_world_lr0_agg15_30_concrete_trim_02_draw1, node000_world_lr0_agg15_30_concrete_trim_02_draw10, node000_world_lr0_agg15_30_concrete_trim_02_draw11, node000_world_lr0_agg15_30_concrete_trim_02_draw12, node000_world_lr0_agg15_30_concrete_trim_02_draw13, node000_world_lr0_agg15_30_concrete_trim_02_draw14, node000_world_lr0_agg15_30_concrete_trim_02_draw15, node000_world_lr0_agg15_30_concrete_trim_02_draw16, node000_world_lr0_agg15_30_concrete_trim_02_draw17, node000_world_lr0_agg15_30_concrete_trim_02_draw18, node000_world_lr0_agg15_30_concrete_trim_02_draw19, node000_world_lr0_agg15_30_concrete_trim_02_draw2, node000_world_lr0_agg15_30_concrete_trim_02_draw20, node000_world_lr0_agg15_30_concrete_trim_02_draw21, node000_world_lr0_agg15_30_concrete_trim_02_draw22, node000_world_lr0_agg15_30_concrete_trim_02_draw23, node000_world_lr0_agg15_30_concrete_trim_02_draw24, node000_world_lr0_agg15_30_concrete_trim_02_draw25, node000_world_lr0_agg15_30_concrete_trim_02_draw26",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\customization_pack_aa89d\\0 - underwear and heart\\pak50_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak50_dir",
+      "hero": "chrono",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\customization_pack_aa89d\\0 - no underwear\\pak50_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak50_dir",
+      "hero": "chrono",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\base_dadd3\\base\\pak51_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak51_dir",
+      "hero": "chrono",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\customization_pack_aa89d\\0 - no underwear and heart\\pak49_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak49_dir",
+      "hero": "chrono",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\lowpolyhazev1withatail.vpk",
+      "kind": "vpk",
+      "addon": "lowpolyhazev1withatail",
+      "hero": "haze",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\oldviper\\pak62_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak62_dir",
+      "hero": "viper",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\pak62_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak62_dir",
+      "hero": "viper",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\Documents\\mods\\froglock.vpk",
+      "kind": "vpk",
+      "addon": "froglock",
+      "hero": "frog",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\mo_and_mo_unzip_\\pak91_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak91_dir",
+      "hero": "digger",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak46_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak46_dir",
+      "hero": "gigawatt_prisoner",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\daisymod.vpk",
+      "kind": "vpk",
+      "addon": "daisymod",
+      "hero": "gigawatt_prisoner",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\smug_jug_spirit_urn\\pak49_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak49_dir",
+      "hero": "idol_urn",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\pak42_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak42_dir",
+      "hero": "trooper, trooper_humanoid, trooper_melee",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\pak41_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak41_dir",
+      "hero": "trooper, trooper_melee",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak57_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak57_dir",
+      "hero": "idol_urn",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak67_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak67_dir",
+      "hero": "abrams",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak66_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak66_dir",
+      "hero": "abrams",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak61_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak61_dir",
+      "hero": "titan",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak64_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak64_dir",
+      "hero": "synth",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\tommy_warden\\tommy_warden.vpk",
+      "kind": "vpk",
+      "addon": "tommy_warden",
+      "hero": "warden",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak62_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak62_dir",
+      "hero": "mirage",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak63_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak63_dir",
+      "hero": "chrono",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak58_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak58_dir",
+      "hero": "astro",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak56_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak56_dir",
+      "hero": "yamato",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Documents\\downloadedmods\\pak60_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak60_dir",
+      "hero": "soul_container",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\pak83_dir\\pak83_dir.vpk",
+      "kind": "vpk",
+      "addon": "pak83_dir",
+      "hero": "viscous",
+      "code": "OK"
+    },
+    {
+      "path": "D:\\Users\\alacrity\\Downloads\\Greenscreen\\maps\\greenscreen.vpk",
+      "kind": "vpk",
+      "addon": "greenscreen",
+      "hero": "node000_world_lr0_agg0_6_reflectivity_30, world_physics",
+      "code": "OK"
+    }
+  ],
+  "absent_roots": 0,
+  "absent_projects": 0
+}

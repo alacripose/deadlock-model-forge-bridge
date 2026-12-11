@@ -1,0 +1,317 @@
+mod app;
+mod font;
+mod forge;
+mod guide;
+mod render;
+mod roster;
+mod still;
+
+use std::sync::Arc;
+use std::time::Instant;
+
+use winit::application::ApplicationHandler;
+use winit::event::{ElementState, MouseButton, MouseScrollDelta, WindowEvent};
+use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
+use winit::keyboard::{Key, NamedKey};
+use winit::window::{Window, WindowId};
+
+use app::App;
+use render::{Gpu, Painter};
+
+struct Speed {
+    start: Instant,
+    first_frame: Option<f64>,
+    frames: Vec<f64>,
+    last: Option<Instant>,
+    limit: Option<usize>,
+}
+
+impl Speed {
+    fn new(limit: Option<usize>) -> Self {
+        Self {
+            start: Instant::now(),
+            first_frame: None,
+            frames: Vec::new(),
+            last: None,
+            limit,
+        }
+    }
+
+    fn frame(&mut self) {
+        let now = Instant::now();
+        if self.first_frame.is_none() {
+            self.first_frame = Some(now.duration_since(self.start).as_secs_f64() * 1000.0);
+        }
+        if let Some(last) = self.last {
+            self.frames
+                .push(now.duration_since(last).as_secs_f64() * 1000.0);
+        }
+        self.last = Some(now);
+    }
+
+    fn done(&self) -> bool {
+        match self.limit {
+            Some(limit) => self.frames.len() >= limit,
+            None => false,
+        }
+    }
+
+    fn write(&self, grid_build: f64) {
+        let mut sorted = self.frames.clone();
+        sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+        let median = if sorted.is_empty() {
+            0.0
+        } else {
+            sorted[sorted.len() / 2]
+        };
+        let report = serde_json::json!({
+            "schema": "bridge.speed/1",
+            "samples": self.frames.len(),
+            "cold_start_ms": self.first_frame.unwrap_or(0.0),
+            "grid_build_ms": grid_build,
+            "frame_ms_median": median,
+            "frame_ms": self.frames,
+            "note": "One run on this machine. No target number is claimed below these samples."
+        });
+        let path = std::path::Path::new("reports/speed.json");
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::write(
+            path,
+            serde_json::to_string_pretty(&report).unwrap_or_default(),
+        );
+    }
+}
+
+struct App2 {
+    gpu: Option<Gpu>,
+    state: App,
+    speed: Speed,
+    pointer: (f32, f32),
+    grid_build: f64,
+    last_tick: Instant,
+}
+
+impl ApplicationHandler for App2 {
+    fn resumed(&mut self, event_loop: &ActiveEventLoop) {
+        if self.gpu.is_some() {
+            return;
+        }
+        let window = Arc::new(
+            event_loop
+                .create_window(
+                    Window::default_attributes()
+                        .with_title("Deadlock Model Forge Bridge - T-FORGE-BRIDGE-0001")
+                        .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0)),
+                )
+                .expect("window"),
+        );
+        let instance = wgpu::Instance::default();
+        match Gpu::new(&instance, window) {
+            Ok(gpu) => self.gpu = Some(gpu),
+            Err(code) => {
+                eprintln!("{code}");
+                event_loop.exit();
+            }
+        }
+        if let Some(gpu) = self.gpu.as_ref() {
+            gpu.window.request_redraw();
+        }
+    }
+
+    fn about_to_wait(&mut self, _event_loop: &ActiveEventLoop) {
+        // A frame is requested from the loop itself so the instrument does not
+        // depend on a compositor sending RedrawRequested on its own.
+        if let Some(gpu) = self.gpu.as_ref() {
+            gpu.window.request_redraw();
+        }
+    }
+
+    fn exiting(&mut self, _event_loop: &ActiveEventLoop) {
+        if !self.speed.frames.is_empty() {
+            self.speed.write(self.grid_build);
+        }
+    }
+
+    fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
+        match event {
+            WindowEvent::CloseRequested => event_loop.exit(),
+            WindowEvent::Resized(size) => {
+                if let Some(gpu) = self.gpu.as_mut() {
+                    if size.width > 0 && size.height > 0 {
+                        gpu.config.width = size.width;
+                        gpu.config.height = size.height;
+                        gpu.surface.configure(&gpu.device, &gpu.config);
+                    }
+                }
+            }
+            WindowEvent::CursorMoved { position, .. } => {
+                self.pointer = (position.x as f32, position.y as f32);
+                let tab = self.state.hit_tab(self.pointer.0, self.pointer.1);
+                if !tab {
+                    self.state.hit_tile(self.pointer.0, self.pointer.1);
+                }
+                if let Some(gpu) = self.gpu.as_ref() {
+                    gpu.window.request_redraw();
+                }
+            }
+            WindowEvent::MouseInput {
+                state: ElementState::Pressed,
+                button: MouseButton::Left,
+                ..
+            } => {
+                if self.state.hit_tab(self.pointer.0, self.pointer.1) {
+                    let index = self.state.hover_tab.map(|index| index as i32).unwrap_or(0);
+                    let current = app::Tab::ALL
+                        .iter()
+                        .position(|tab| *tab == self.state.tab)
+                        .unwrap_or(0) as i32;
+                    self.state.next_tab(index - current);
+                } else {
+                    self.state.activate();
+                }
+                if let Some(gpu) = self.gpu.as_ref() {
+                    gpu.window.request_redraw();
+                }
+            }
+            WindowEvent::MouseWheel { delta, .. } => {
+                let step = match delta {
+                    MouseScrollDelta::LineDelta(_, lines) => lines * 56.0,
+                    MouseScrollDelta::PixelDelta(position) => position.y as f32,
+                };
+                // A wheel forward moves the grid up, the way every list on this desktop behaves.
+                self.state.scroll_by(-step);
+                if let Some(gpu) = self.gpu.as_ref() {
+                    gpu.window.request_redraw();
+                }
+            }
+            WindowEvent::KeyboardInput { event, .. } => {
+                if event.state != ElementState::Pressed {
+                    return;
+                }
+                match event.logical_key {
+                    Key::Named(NamedKey::Escape) => event_loop.exit(),
+                    Key::Named(NamedKey::ArrowDown) => self.state.move_selection(1),
+                    Key::Named(NamedKey::ArrowUp) => self.state.move_selection(-1),
+                    Key::Named(NamedKey::ArrowRight) => self.state.next_tab(1),
+                    Key::Named(NamedKey::ArrowLeft) => self.state.next_tab(-1),
+                    Key::Named(NamedKey::Tab) => self.state.next_tab(1),
+                    Key::Named(NamedKey::Enter) => self.state.activate(),
+                    _ => return,
+                }
+                if let Some(gpu) = self.gpu.as_ref() {
+                    gpu.window.request_redraw();
+                }
+            }
+            WindowEvent::RedrawRequested => {
+                let Some(gpu) = self.gpu.as_ref() else {
+                    return;
+                };
+                let now = Instant::now();
+                let delta = now.duration_since(self.last_tick).as_secs_f32();
+                self.last_tick = now;
+                self.state.advance(delta.min(0.05));
+
+                let width = gpu.config.width as f32;
+                let height = gpu.config.height as f32;
+                let mut painter = Painter::default();
+                let build = Instant::now();
+                self.state.paint(&mut painter, width, height);
+                self.grid_build = build.elapsed().as_secs_f64() * 1000.0;
+
+                let frame = match gpu.surface.get_current_texture() {
+                    wgpu::CurrentSurfaceTexture::Success(frame) => frame,
+                    wgpu::CurrentSurfaceTexture::Suboptimal(frame) => frame,
+                    wgpu::CurrentSurfaceTexture::Outdated | wgpu::CurrentSurfaceTexture::Lost => {
+                        gpu.surface.configure(&gpu.device, &gpu.config);
+                        gpu.window.request_redraw();
+                        return;
+                    }
+                    _ => {
+                        gpu.window.request_redraw();
+                        return;
+                    }
+                };
+                let view = frame
+                    .texture
+                    .create_view(&wgpu::TextureViewDescriptor::default());
+                gpu.renderer
+                    .draw(&gpu.device, &gpu.queue, &view, &painter, width, height);
+                // wgpu 30 presents when the surface texture is dropped.
+                drop(frame);
+                self.speed.frame();
+                if self.speed.done() {
+                    self.speed.write(self.grid_build);
+                    event_loop.exit();
+                    return;
+                }
+                gpu.window.request_redraw();
+            }
+            _ => {}
+        }
+    }
+}
+
+fn main() {
+    let limit = std::env::args()
+        .find(|arg| arg == "--speed")
+        .map(|_| 120usize);
+    // `--still <file.bmp>` paints one frame into a texture and reads it back: no window, no compositor. The
+    // entrance is settled first, so the picture is the grid at rest and not the first frame of the fade.
+    if let Some(index) = std::env::args().position(|argument| argument == "--still") {
+        let output = std::env::args()
+            .nth(index + 1)
+            .unwrap_or_else(|| "reports/still.bmp".to_string());
+        let discovery = forge::Discovery::load();
+        let roster = roster::Roster::load();
+        let mut state = App::new(&discovery, &roster);
+        for _ in 0..40 {
+            state.advance(0.02);
+        }
+        match still::render(&mut state, &output) {
+            Ok(line) => println!("{line}"),
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    // `--roster` reads the roster, writes its summary and exits before an event loop exists: the grid can be
+    // measured without a window, which is how this piece is checked on a machine somebody is using.
+    if std::env::args().any(|argument| argument == "--roster") {
+        let roster = roster::Roster::load();
+        match roster.write(std::path::Path::new("reports/roster.json")) {
+            Ok(()) => {
+                println!("{}", roster.status());
+                println!("source {}", roster.source);
+                println!("digest {}", roster.digest);
+                println!("tiles {}", roster.tiles().len());
+            }
+            Err(error) => {
+                eprintln!("REFUSED roster-write-failed: {error}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    let discovery = forge::Discovery::load();
+    let _ = discovery.write(std::path::Path::new("reports/discovery.json"));
+    // The roster is read once and its summary written beside the discovery report, so the grid and the artifact
+    // carry the same row count and the same source digest.
+    let roster = roster::Roster::load();
+    let _ = roster.write(std::path::Path::new("reports/roster.json"));
+    let state = App::new(&discovery, &roster);
+    let event_loop = EventLoop::new().expect("event-loop");
+    event_loop.set_control_flow(ControlFlow::Poll);
+    let mut app = App2 {
+        gpu: None,
+        state,
+        speed: Speed::new(limit),
+        pointer: (0.0, 0.0),
+        grid_build: 0.0,
+        last_tick: Instant::now(),
+    };
+    event_loop.run_app(&mut app).expect("event-loop-run");
+}

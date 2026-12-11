@@ -1,0 +1,32 @@
+# T-FORGE-BRIDGE-0001 — guide shell and discovery
+
+Owner: Ala. Runner: Buffy.
+
+## Scope
+
+A companion app to `deadlock-model-forge`, at `F:/Documents/deadlock-model-forge-bridge`. It is a
+guided model porter: tiles are content, the sidebar is a harness of tabs, and a spine of 15 steps
+drives the port. Every surface has motion. No prose on a screen.
+
+Piece 1 is the shell and discovery:
+
+1. crate, licence, build and checks
+2. window: content tabs, tile grid, 15-step spine, motion
+3. step screens wired to their forge function, with `blender-run-required` where the call needs a
+   Blender run and a refusal code where it cannot run at all
+4. `reports/guide-map.json`, 32 rows, feature to step, forge `file:line`
+5. `reports/discovery.json`, mod project roots and `mod-project-absent`
+6. speed instrument, one run, raw samples
+7. commit, push, CI
+
+## Outside this piece
+
+The bone-map screen, the two render paths, the signing service, the material editor bridge.
+
+## Bound rules
+
+- discovery through the forge scan only (`pipeline_ops.py:136`, `:252`, `:265`; `oldmods.py:1198`)
+- `MAPPED` default, influence cap four read-only, Extra policies unchanged
+- no socket, no remote
+- no key in this tree
+- every working file on `F:`

@@ -1,0 +1,457 @@
+{
+  "absent": 0,
+  "projects": [
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "agent_god_build",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/agent_god_build"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "agent_god_files",
+      "probes": 3,
+      "revision": "none",
+      "root": "C:/Users/ala/Documents/agent_god_files"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "ala-system",
+      "probes": 0,
+      "revision": "2e72b340+",
+      "root": "F:/Documents/ala-system"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "ala_civ_bots_prototype",
+      "probes": 7,
+      "revision": "897dcda0+",
+      "root": "C:/Users/ala/Documents/ala_civ_bots_prototype"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "ala_package_designer",
+      "probes": 1,
+      "revision": "ee136cd6+",
+      "root": "C:/Users/ala/Documents/ala_package_designer"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "alacripose-landing",
+      "probes": 3,
+      "revision": "624ef231",
+      "root": "F:/Documents/alacripose-landing"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "AWA3D",
+      "probes": 1,
+      "revision": "c915fbe5+",
+      "root": "F:/Documents/AWA3D"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "AWSO_BSPT-main",
+      "probes": 0,
+      "revision": "none",
+      "root": "C:/Users/ala/Downloads/AWSO_BSPT-main"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "brass-meridian",
+      "probes": 1,
+      "revision": "9c221e3d",
+      "root": "F:/Documents/brass-meridian"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "bspt",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/Documents/bspt"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "citadel_compiler",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Documents/citadel_compiler"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "citadel_lua",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Downloads/citadel_lua"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "civ_target",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/civ_target"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "civilian-restore",
+      "probes": 2,
+      "revision": "none",
+      "root": "F:/Documents/civilian-restore"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Community_SDK_11",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Downloads/Community SDK 11"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "db-mc-indev",
+      "probes": 4,
+      "revision": "17b3099b+",
+      "root": "C:/Users/ala/Documents/db-mc-indev"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "deadlock-classic",
+      "probes": 0,
+      "revision": "c1e1a922+",
+      "root": "F:/Documents/deadlock-classic"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "deadlock-model-forge",
+      "probes": 53,
+      "revision": "3675b791+",
+      "root": "C:/Users/ala/Documents/deadlock-model-forge"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "deadlock-model-forge-bridge",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/Documents/deadlock-model-forge-bridge"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Deadlock_Compiler_Assistant",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Downloads/Deadlock Compiler Assistant Tool"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "dl-enclave",
+      "probes": 0,
+      "revision": "462ad767+",
+      "root": "C:/Users/ala/Documents/dl-enclave"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "goose-work",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/goose-work"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "gpui-probe",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/gpui-probe"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "income-engine",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/Documents/income-engine"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "laya-cua-agent",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/Documents/laya-cua-agent"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "mako-ios6",
+      "probes": 1,
+      "revision": "68af4d08",
+      "root": "F:/Documents/mako-ios6"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "mc3-client13",
+      "probes": 0,
+      "revision": "4c01b774+",
+      "root": "F:/Documents/mc3-client13"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "minidoc",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/Documents/minidoc"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "mods",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/mods"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "one-lane",
+      "probes": 0,
+      "revision": "none",
+      "root": "C:/Users/ala/Documents/one-lane"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "open_deadlock_core_10_D",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Documents/open_deadlock_core"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "open_deadlock_core_11_D",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Documents/open_deadlock_core11"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "openlock",
+      "probes": 3,
+      "revision": "8c818aeb+",
+      "root": "C:/Users/ala/Documents/openlock"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "openlock_modern",
+      "probes": 6,
+      "revision": "none",
+      "root": "C:/Users/ala/Documents/openlock_modern"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "planet-shploingus",
+      "probes": 0,
+      "revision": "115fdf74+",
+      "root": "F:/planet-shploingus"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "popit-blender",
+      "probes": 26,
+      "revision": "5a84736d+",
+      "root": "F:/Documents/popit-blender"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "popit-shell",
+      "probes": 22,
+      "revision": "d02acf34",
+      "root": "F:/Documents/popit-shell"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "portal-shell",
+      "probes": 1,
+      "revision": "5d16b137+",
+      "root": "F:/Documents/portal-shell"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "portal_shell",
+      "probes": 1,
+      "revision": "none",
+      "root": "C:/Users/ala/Documents/portal_shell"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Project8_Staging",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Reduced_CSDK_10_D",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Documents/Reduced CSDK 10"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Reduced_CSDK_10_F",
+      "probes": 728,
+      "revision": "none",
+      "root": "F:/Downloaded Files/Reduced CSDK 10"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Reduced_CSDK_10_Staging",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging/Reduced_CSDK_10"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Reduced_CSDK_12_D",
+      "probes": 0,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Documents/Reduced_CSDK_12"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Reduced_CSDK_12_Downloads",
+      "probes": 694,
+      "revision": "none",
+      "root": "D:/Users/alacrity/Downloads/Reduced_CSDK_12"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "Reduced_CSDK_13",
+      "probes": 4,
+      "revision": "none",
+      "root": "C:/Users/ala/Downloads/Reduced_CSDK_13"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "secure-shell",
+      "probes": 1,
+      "revision": "61917037",
+      "root": "C:/Users/ala/Documents/secure-shell"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "secure_shell_v2",
+      "probes": 0,
+      "revision": "e4016983+",
+      "root": "C:/Users/ala/Documents/secure_shell_v2"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "shploingus",
+      "probes": 4,
+      "revision": "1f47a7ad+",
+      "root": "F:/shploingus"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "shploingus-clean",
+      "probes": 3,
+      "revision": "4681e180",
+      "root": "C:/Users/ala/Documents/shploingus-clean"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "shploingus-game",
+      "probes": 3,
+      "revision": "c5f78d6d+",
+      "root": "F:/shploingus-game"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "shploingus-mod-sources",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/shploingus-mod-sources"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "soul-lens",
+      "probes": 5,
+      "revision": "ca311a4f+",
+      "root": "C:/Users/ala/Documents/soul-lens"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "stripe",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/Documents/stripe"
+    },
+    {
+      "agents": false,
+      "code": "OK",
+      "name": "testport1",
+      "probes": 2,
+      "revision": "d3151222+",
+      "root": "C:/Users/ala/Documents/testport1"
+    },
+    {
+      "agents": true,
+      "code": "OK",
+      "name": "wayfinder-hand",
+      "probes": 0,
+      "revision": "none",
+      "root": "F:/Documents/wayfinder-hand"
+    }
+  ],
+  "rows": 56,
+  "schema": "bridge.roster/1",
+  "source": "F:/Documents/civilian-restore/docs/family-projects.json",
+  "source_digest": "blake3:9fdde59be44094d7961d6714d1f2f06121f0514f9ad6deefc91debacf97c6d31"
+}

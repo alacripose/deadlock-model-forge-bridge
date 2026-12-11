@@ -1,0 +1,11 @@
+/target
+*.pdb
+*.exe
+__pycache__/
+*.pyc
+.freebuff/
+.cloud-attachments/
+.civilian-check.json
+/probes/build/tmp/
+# A still is kept as the PNG; the BMP is the raw readback and is rebuilt by --still.
+reports/*.bmp
