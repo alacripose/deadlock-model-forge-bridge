@@ -72,7 +72,7 @@
     "unweighted": 0,
     "max_influences": 4,
     "max_error": 1.1102230246251565e-16,
-    "seconds": 0.551,
+    "seconds": 0.722,
     "mode": "MAPPED",
     "extra_policy": "FOLD",
     "function": "blender/hero_retarget_workbench/weights.py:426 solve_range, region bound :230",
