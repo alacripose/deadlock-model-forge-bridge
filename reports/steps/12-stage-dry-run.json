@@ -1,0 +1,14 @@
+{
+  "code": "resourcecompiler-absent",
+  "facts": {
+    "blender": null,
+    "dry_run": true,
+    "function": "forge/compile.py:164 compile_stage",
+    "missing": "resourcecompiler.exe on PATH, which the CSDK provides",
+    "source": "F:/mods\\mina_dagger",
+    "stage_root": "F:/mods\\mina_dagger/content/citadel_addons"
+  },
+  "name": "STAGE DRY RUN",
+  "schema": "bridge.step/1",
+  "step": 12
+}

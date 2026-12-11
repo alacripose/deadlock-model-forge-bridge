@@ -1,0 +1,28 @@
+{
+  "code": "OK",
+  "facts": {
+    "function": "forge/oldmods.py:1198 inventory, called from blender/hero_retarget_workbench/pipeline_ops.py:252",
+    "generated": "2026-11-14T01:37:22+00:00",
+    "projects": 223,
+    "projects_absent": 0,
+    "projects_present": 223,
+    "receipt": "C:/Users/ala/Documents/deadlock-model-forge\\artifacts/receipts/old-mods.json",
+    "receipt_digest": "blake3:55c5eaedb6162c3f0334c4298071d9339348e42d65e8bde551a3e8741a38e785",
+    "root_paths_present": [
+      "D:\\Users\\alacrity\\Documents",
+      "D:\\Users\\alacrity\\Downloads",
+      "D:\\Games",
+      "E:\\SteamLibrary",
+      "D:\\SteamLibrary",
+      "F:\\mods",
+      "F:\\Downloaded Files",
+      "F:\\shploingus-mod-sources"
+    ],
+    "roots": 8,
+    "roots_absent": 0,
+    "roots_present": 8
+  },
+  "name": "DISCOVER",
+  "schema": "bridge.step/1",
+  "step": 1
+}

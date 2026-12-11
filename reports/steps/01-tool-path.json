@@ -1,0 +1,11 @@
+{
+  "code": "s2v-cli-absent",
+  "facts": {
+    "function": "forge/paths.py:299 find_s2v",
+    "missing": "Source2Viewer-CLI.exe on PATH",
+    "searched": "where Source2Viewer-CLI.exe"
+  },
+  "name": "TOOL PATH",
+  "schema": "bridge.step/1",
+  "step": 1
+}

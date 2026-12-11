@@ -1,0 +1,12 @@
+{
+  "code": "OK",
+  "facts": {
+    "function": "forge/live.py:508 list_heroes",
+    "next": "list_heroes reads scripts/heroes.vdata_c out of this VPK through the s2v CLI",
+    "read": false,
+    "vpk": "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk"
+  },
+  "name": "ROSTER READ",
+  "schema": "bridge.step/1",
+  "step": 2
+}

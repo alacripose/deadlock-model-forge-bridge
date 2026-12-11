@@ -2,9 +2,11 @@ mod app;
 mod font;
 mod forge;
 mod guide;
+mod measure;
 mod render;
 mod roster;
 mod steps;
+mod steps_run;
 mod still;
 
 use std::sync::Arc;
@@ -284,6 +286,42 @@ fn main() {
     let limit = std::env::args()
         .find(|arg| arg == "--speed")
         .map(|_| 120usize);
+    // `--measure <file.json>` times the three surfaces offscreen: the grid at rest, the grid scrolling, and a step
+    // page opening and closing. No window.
+    if let Some(index) = std::env::args().position(|argument| argument == "--measure") {
+        let output = std::env::args()
+            .nth(index + 1)
+            .unwrap_or_else(|| "reports/speed.json".to_string());
+        let discovery = forge::Discovery::load();
+        let roster = roster::Roster::load();
+        let mut state = App::new(&discovery, &roster);
+        match measure::run(&mut state, &output) {
+            Ok(line) => println!("{line}"),
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    // `--steps` runs the steps that need no Blender run and writes one artifact each.
+    if std::env::args().any(|argument| argument == "--steps") {
+        match steps_run::run() {
+            Ok(rows) => {
+                for row in rows {
+                    println!(
+                        "{:02} {:<18} {:<26} {}",
+                        row.number, row.name, row.code, row.artifact
+                    );
+                }
+            }
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
     // `--still <file.bmp>` paints one frame into a texture and reads it back: no window, no compositor. The
     // entrance is settled first, so the picture is the grid at rest and not the first frame of the fade.
     if let Some(index) = std::env::args().position(|argument| argument == "--still") {

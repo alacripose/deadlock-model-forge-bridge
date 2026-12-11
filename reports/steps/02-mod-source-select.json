@@ -1,0 +1,73 @@
+{
+  "code": "OK",
+  "facts": {
+    "candidates": [
+      {
+        "first": "F:/mods\\weref_content\\materials\\silver_outfit\\base.vmat",
+        "name": "weref_content",
+        "root": "F:/mods\\weref_content",
+        "source_files": 32
+      },
+      {
+        "first": "F:/mods\\astro\\game\\models\\abilities\\astro_explosive.vmdl_c",
+        "name": "astro",
+        "root": "F:/mods\\astro",
+        "source_files": 1
+      },
+      {
+        "first": "F:/mods\\gendy\\models\\heroes_staging\\warden\\warden.vmdl_c",
+        "name": "gendy",
+        "root": "F:/mods\\gendy",
+        "source_files": 1
+      },
+      {
+        "first": "F:/mods\\linda\\models\\heroes_wip\\familiar\\familiar_wip.vmdl_c",
+        "name": "linda",
+        "root": "F:/mods\\linda",
+        "source_files": 1
+      },
+      {
+        "first": "F:/mods\\mina_dagger\\models\\heroes_wip\\vampirebat\\vampirebat.vmdl_c",
+        "name": "mina_dagger",
+        "root": "F:/mods\\mina_dagger",
+        "source_files": 1
+      },
+      {
+        "first": "F:/mods\\thick_mayu\\models\\heroes_wip\\doorman_v2\\doorman.vmdl_c",
+        "name": "thick_mayu",
+        "root": "F:/mods\\thick_mayu",
+        "source_files": 1
+      },
+      {
+        "first": "F:/mods\\weref\\models\\heroes_wip\\werewolf\\werewolf.vmdl_c",
+        "name": "weref",
+        "root": "F:/mods\\weref",
+        "source_files": 1
+      },
+      {
+        "first": "F:/mods\\Weref_game\\models\\heroes_wip\\werewolf\\werewolf.vmdl_c",
+        "name": "Weref_game",
+        "root": "F:/mods\\Weref_game",
+        "source_files": 1
+      },
+      {
+        "first": "F:/mods\\weref_hd\\models\\heroes_wip\\werewolf\\werewolf.vmdl_c",
+        "name": "weref_hd",
+        "root": "F:/mods\\weref_hd",
+        "source_files": 1
+      },
+      {
+        "first": null,
+        "name": "thick_mayu_b",
+        "root": "F:/mods\\thick_mayu_b",
+        "source_files": 0
+      }
+    ],
+    "chosen": "weref_content",
+    "function": "forge/oldmods.py:1198 inventory",
+    "root": "F:/mods"
+  },
+  "name": "MOD SOURCE SELECT",
+  "schema": "bridge.step/1",
+  "step": 2
+}
