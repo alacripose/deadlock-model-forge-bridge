@@ -114,7 +114,10 @@ impl Discovery {
                     .and_then(|value| value.as_array())
                     .map(|models| models.len())
                     .unwrap_or(0),
-                bytes: row.get("bytes").and_then(|value| value.as_u64()).unwrap_or(0),
+                bytes: row
+                    .get("bytes")
+                    .and_then(|value| value.as_u64())
+                    .unwrap_or(0),
                 cloth: row
                     .get("cloth_sections")
                     .and_then(|value| value.as_array())

@@ -224,13 +224,19 @@ impl ApplicationHandler for App2 {
                             self.state.open_rules();
                         }
                     }
-                    Key::Character(letter) if self.state.rules_open && letter.eq_ignore_ascii_case("e") => {
+                    Key::Character(letter)
+                        if self.state.rules_open && letter.eq_ignore_ascii_case("e") =>
+                    {
                         self.state.mark_rule("EXTRA");
                     }
-                    Key::Character(letter) if self.state.rules_open && letter.eq_ignore_ascii_case("i") => {
+                    Key::Character(letter)
+                        if self.state.rules_open && letter.eq_ignore_ascii_case("i") =>
+                    {
                         self.state.mark_rule("IGNORED");
                     }
-                    Key::Character(letter) if self.state.rules_open && letter.eq_ignore_ascii_case("s") => {
+                    Key::Character(letter)
+                        if self.state.rules_open && letter.eq_ignore_ascii_case("s") =>
+                    {
                         self.state.save_rules();
                     }
                     Key::Named(NamedKey::ArrowDown) => {
@@ -421,10 +427,7 @@ fn main() {
             .position(|argument| argument == "--blender-home")
             .and_then(|at| std::env::args().nth(at + 1))
             .unwrap_or_else(|| "tools/blender-home".to_string());
-        match probe::write(
-            std::path::Path::new(&out),
-            std::path::Path::new(&home),
-        ) {
+        match probe::write(std::path::Path::new(&out), std::path::Path::new(&home)) {
             Ok(code) => println!("{code} -> {out}"),
             Err(code) => {
                 eprintln!("REFUSED {code}");
@@ -467,8 +470,13 @@ fn main() {
         // `--step <n>` paints the screen of that step instead of the grid, so a screen can be looked at the same
         // way: offscreen, one frame, no window.
         if let Some(at) = std::env::args().position(|argument| argument == "--step") {
-            if let Some(number) = std::env::args().nth(at + 1).and_then(|value| value.parse::<usize>().ok()) {
-                state.current_step = number.saturating_sub(1).min(state.screens.len().saturating_sub(1));
+            if let Some(number) = std::env::args()
+                .nth(at + 1)
+                .and_then(|value| value.parse::<usize>().ok())
+            {
+                state.current_step = number
+                    .saturating_sub(1)
+                    .min(state.screens.len().saturating_sub(1));
                 state.open_screen();
             }
         }
@@ -493,7 +501,10 @@ fn main() {
         let _ = state.content.write(std::path::Path::new(content::PATH));
         state.open_rules();
         if let Some(at) = std::env::args().position(|argument| argument == "--rule") {
-            if let Some(row) = std::env::args().nth(at + 1).and_then(|value| value.parse::<usize>().ok()) {
+            if let Some(row) = std::env::args()
+                .nth(at + 1)
+                .and_then(|value| value.parse::<usize>().ok())
+            {
                 state.rule_row = row.min(state.rules.rows.len().saturating_sub(1));
             }
         }

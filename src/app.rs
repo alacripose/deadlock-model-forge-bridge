@@ -276,12 +276,7 @@ impl App {
     /// The tab strip's rectangles, shared by the painter and the pointer so a click lands where the button is.
     pub fn tab_rect(index: usize) -> (f32, f32, f32, f32) {
         let left = SIDEBAR + 28.0;
-        (
-            left + index as f32 * (TAB_W + 8.0),
-            TAB_Y,
-            TAB_W,
-            TAB_H,
-        )
+        (left + index as f32 * (TAB_W + 8.0), TAB_Y, TAB_W, TAB_H)
     }
 
     pub fn paint(&mut self, painter: &mut Painter, width: f32, height: f32) {
@@ -318,7 +313,13 @@ impl App {
             let active = row == self.current_step;
             if active {
                 let pulse = 0.5 + 0.5 * (self.time * 2.0).sin();
-                painter.rect(16.0, y - 4.0, SIDEBAR - 32.0, ROW - 2.0, render::SURFACE_LIFT);
+                painter.rect(
+                    16.0,
+                    y - 4.0,
+                    SIDEBAR - 32.0,
+                    ROW - 2.0,
+                    render::SURFACE_LIFT,
+                );
                 painter.rect(
                     16.0,
                     y - 4.0,
@@ -372,7 +373,13 @@ impl App {
                     render::GROUND
                 },
             );
-            painter.border(x, y, w, h, if active { render::LINE } else { render::GROUND });
+            painter.border(
+                x,
+                y,
+                w,
+                h,
+                if active { render::LINE } else { render::GROUND },
+            );
             let label = format!("{} {}", tab_name(at), self.tiles[at].len());
             let wide = crate::font::width(&label, 1.2);
             painter.text(
@@ -407,8 +414,20 @@ impl App {
             render::MUTED,
             &counts,
         );
-        painter.text(left, section_y + 18.0, 1.0, render::MUTED, self.steps[self.current_step].anchor);
-        painter.rect(left, section_y + 32.0, width - left - 28.0, 1.0, render::LINE);
+        painter.text(
+            left,
+            section_y + 18.0,
+            1.0,
+            render::MUTED,
+            self.steps[self.current_step].anchor,
+        );
+        painter.rect(
+            left,
+            section_y + 32.0,
+            width - left - 28.0,
+            1.0,
+            render::LINE,
+        );
 
         let gap = 16.0;
         let columns = 3.0;
@@ -431,7 +450,13 @@ impl App {
 
         if count == 0 {
             painter.rect(left, grid_top, width - left - 28.0, TILE_H, render::SURFACE);
-            painter.text(left + 18.0, grid_top + 20.0, 1.6, render::MUTED, "TILE-ABSENT");
+            painter.text(
+                left + 18.0,
+                grid_top + 20.0,
+                1.6,
+                render::MUTED,
+                "TILE-ABSENT",
+            );
             painter.text(
                 left + 18.0,
                 grid_top + 46.0,
@@ -497,8 +522,20 @@ impl App {
                     render::REFUSED
                 },
             );
-            painter.text(base_x + 16.0, y + 14.0, 1.5, render::INK, &clip(&tile.label, 22));
-            painter.text(base_x + 16.0, y + 38.0, 1.0, render::MUTED, &clip(&tile.value, 30));
+            painter.text(
+                base_x + 16.0,
+                y + 14.0,
+                1.5,
+                render::INK,
+                &clip(&tile.label, 22),
+            );
+            painter.text(
+                base_x + 16.0,
+                y + 38.0,
+                1.0,
+                render::MUTED,
+                &clip(&tile.value, 30),
+            );
 
             // The picture: the row's identicon, five cells by five, ten pixels each.
             let plate_x = base_x + tile_w - 16.0 - 50.0;
@@ -561,11 +598,29 @@ impl App {
         }
 
         // The footer bar: the artifact this window was measured from, and its digest.
-        painter.rect(SIDEBAR + 1.0, height - 26.0, width - SIDEBAR - 1.0, 1.0, render::LINE);
-        painter.text(left, height - 18.0, 0.9, render::MUTED, &clip(&self.content.source, 84));
+        painter.rect(
+            SIDEBAR + 1.0,
+            height - 26.0,
+            width - SIDEBAR - 1.0,
+            1.0,
+            render::LINE,
+        );
+        painter.text(
+            left,
+            height - 18.0,
+            0.9,
+            render::MUTED,
+            &clip(&self.content.source, 84),
+        );
         let digest = clipped(&self.content.digest, 30);
         let wide = crate::font::width(&digest, 0.9);
-        painter.text(width - 28.0 - wide, height - 18.0, 0.9, render::GOLD, &digest);
+        painter.text(
+            width - 28.0 - wide,
+            height - 18.0,
+            0.9,
+            render::GOLD,
+            &digest,
+        );
 
         if let Some(at) = self.screen {
             self.paint_screen(painter, width, height, at);
@@ -635,7 +690,13 @@ impl App {
         painter.rect(left + 18.0, top + 64.0, w - 36.0, 1.0, render::LINE);
 
         if screen.features.is_empty() {
-            painter.text(left + 18.0, top + 80.0, 1.2, render::REFUSED, "feature-absent");
+            painter.text(
+                left + 18.0,
+                top + 80.0,
+                1.2,
+                render::REFUSED,
+                "feature-absent",
+            );
         }
         for (row, feature) in screen.features.iter().enumerate() {
             let y = top + 78.0 + row as f32 * 24.0;

@@ -27,13 +27,18 @@ fn walk(dir: &Path, depth: usize, extensions: &[&str], found: &mut Vec<PathBuf>)
     if depth == 0 {
         return;
     }
-    let Ok(entries) = std::fs::read_dir(dir) else { return };
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
     for entry in entries.flatten() {
         let path = entry.path();
         if path.is_dir() {
             walk(&path, depth - 1, extensions, found);
         } else if let Some(extension) = path.extension().and_then(|value| value.to_str()) {
-            if extensions.iter().any(|wanted| wanted.eq_ignore_ascii_case(extension)) {
+            if extensions
+                .iter()
+                .any(|wanted| wanted.eq_ignore_ascii_case(extension))
+            {
                 found.push(path);
             }
         }
@@ -123,7 +128,10 @@ fn roster() -> (String, serde_json::Value) {
         "C:/Program Files/Steam/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk",
         "F:/SteamLibrary/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk",
     ];
-    let Some(vpk) = candidates.iter().find(|candidate| Path::new(candidate).is_file()) else {
+    let Some(vpk) = candidates
+        .iter()
+        .find(|candidate| Path::new(candidate).is_file())
+    else {
         return (
             "game-install-absent".to_string(),
             serde_json::json!({
@@ -299,7 +307,11 @@ fn stage() -> (String, serde_json::Value) {
     let source = Path::new(MODS).join("weref_content");
     match csdk.path.clone() {
         Some(root) => {
-            let compiler = root.join("game").join("bin").join("win64").join("resourcecompiler.exe");
+            let compiler = root
+                .join("game")
+                .join("bin")
+                .join("win64")
+                .join("resourcecompiler.exe");
             let (build, date) = tools::read_build(&root);
             (
                 "OK".to_string(),
@@ -427,7 +439,9 @@ fn run_chain_script(script: &str, args: &[&str]) -> Result<(Option<i32>, String,
         command.arg(arg);
     }
     point_blender_home(&mut command);
-    let output = command.output().map_err(|error| format!("blender-run-failed: {error}"))?;
+    let output = command
+        .output()
+        .map_err(|error| format!("blender-run-failed: {error}"))?;
     Ok((
         output.status.code(),
         String::from_utf8_lossy(&output.stdout).to_string(),
@@ -440,7 +454,9 @@ fn mod_bind() -> (String, serde_json::Value) {
     let facts_path = Path::new("reports/steps/chain/bind-facts.json");
     let _ = std::fs::remove_file(facts_path);
     let hero = Path::new(CHAIN_VMDL);
-    let hero_digest = std::fs::read(hero).map(|bytes| digest(&bytes)).unwrap_or_default();
+    let hero_digest = std::fs::read(hero)
+        .map(|bytes| digest(&bytes))
+        .unwrap_or_default();
     let mod_vmdl = "F:/mods/weref_content/models/heroes_wip/werewolf/werewolf.vmdl";
     if !Path::new(mod_vmdl).is_file() {
         return (
@@ -450,11 +466,21 @@ fn mod_bind() -> (String, serde_json::Value) {
     }
     let run = run_chain_script(
         "chain/porter_bind.py",
-        &[CHAIN_VMDL, mod_vmdl, &facts_path.display().to_string(), &hero_digest],
+        &[
+            CHAIN_VMDL,
+            mod_vmdl,
+            &facts_path.display().to_string(),
+            &hero_digest,
+        ],
     );
     let (exit, stdout, stderr) = match run {
         Ok(values) => values,
-        Err(code) => return (code.clone(), serde_json::json!({ "missing": "blender.exe through the forge's resolver" })),
+        Err(code) => {
+            return (
+                code.clone(),
+                serde_json::json!({ "missing": "blender.exe through the forge's resolver" }),
+            )
+        }
     };
     let Some(mut facts) = read_facts(facts_path) else {
         return (
@@ -472,11 +498,15 @@ fn mod_bind() -> (String, serde_json::Value) {
         .and_then(|value| value.get("path"))
         .and_then(|value| value.as_str())
     {
-        let proof_digest = std::fs::read(path).map(|bytes| digest(&bytes)).unwrap_or_default();
+        let proof_digest = std::fs::read(path)
+            .map(|bytes| digest(&bytes))
+            .unwrap_or_default();
         facts["proof"]["digest"] = serde_json::Value::String(proof_digest);
     }
     if let Some(body) = facts.get("mod_body_dmx").and_then(|value| value.as_str()) {
-        let body_digest = std::fs::read(body).map(|bytes| digest(&bytes)).unwrap_or_default();
+        let body_digest = std::fs::read(body)
+            .map(|bytes| digest(&bytes))
+            .unwrap_or_default();
         facts["mod_body_digest"] = serde_json::Value::String(body_digest);
     }
     let code = facts
@@ -497,7 +527,12 @@ fn stage_compile() -> (String, serde_json::Value) {
     );
     let (exit, _stdout, stderr) = match run {
         Ok(values) => values,
-        Err(code) => return (code.clone(), serde_json::json!({ "missing": "blender.exe" })),
+        Err(code) => {
+            return (
+                code.clone(),
+                serde_json::json!({ "missing": "blender.exe" }),
+            )
+        }
     };
     let Some(facts) = read_facts(facts_path) else {
         return (
@@ -520,8 +555,7 @@ fn stage_compile() -> (String, serde_json::Value) {
 /// The hero this chain ports, the VPK it comes out of, the extracted vmdl, and the chain script.
 pub const CHAIN_VMDL: &str =
     "reports/steps/chain/hornet/models/heroes_staging/hornet_v3/hornet.vmdl";
-pub const CHAIN_VPK: &str =
-    "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk";
+pub const CHAIN_VPK: &str = "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk";
 pub const CHAIN_GAMEINFO: &str =
     "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/gameinfo.gi";
 pub const CHAIN_SCRIPT: &str = "chain/porter_chain.py";
@@ -532,7 +566,12 @@ fn chain_extract() -> (String, serde_json::Value) {
     let resolved = tools::s2v();
     let mut files = Vec::new();
     if vmdl.is_file() {
-        walk(Path::new("reports/steps/chain/hornet"), 6, &["vmdl", "dmx", "vtex", "vmat", "vnmclip"], &mut files);
+        walk(
+            Path::new("reports/steps/chain/hornet"),
+            6,
+            &["vmdl", "dmx", "vtex", "vmat", "vnmclip"],
+            &mut files,
+        );
         let bytes = std::fs::read(vmdl).unwrap_or_default();
         return (
             "OK".to_string(),
@@ -578,9 +617,20 @@ fn chain_extract() -> (String, serde_json::Value) {
         .as_ref()
         .map(|output| String::from_utf8_lossy(&output.stdout).to_string())
         .unwrap_or_default();
-    walk(root, 6, &["vmdl", "dmx", "vtex", "vmat", "vnmclip"], &mut files);
-    let digest_text = std::fs::read(vmdl).map(|bytes| digest(&bytes)).unwrap_or_default();
-    let code = if exit == Some(0) && vmdl.is_file() { "OK" } else { "s2v-extract-failed" };
+    walk(
+        root,
+        6,
+        &["vmdl", "dmx", "vtex", "vmat", "vnmclip"],
+        &mut files,
+    );
+    let digest_text = std::fs::read(vmdl)
+        .map(|bytes| digest(&bytes))
+        .unwrap_or_default();
+    let code = if exit == Some(0) && vmdl.is_file() {
+        "OK"
+    } else {
+        "s2v-extract-failed"
+    };
     (
         code.to_string(),
         serde_json::json!({
@@ -622,7 +672,9 @@ fn hero_chain() -> (String, serde_json::Value) {
             }),
         );
     };
-    let vmdl_digest = std::fs::read(vmdl).map(|bytes| digest(&bytes)).unwrap_or_default();
+    let vmdl_digest = std::fs::read(vmdl)
+        .map(|bytes| digest(&bytes))
+        .unwrap_or_default();
     let _ = std::fs::remove_file(facts_path);
     let mut command = Command::new(&exe);
     point_blender_home(&mut command);
@@ -655,7 +707,9 @@ fn hero_chain() -> (String, serde_json::Value) {
     let mut facts: serde_json::Value = serde_json::from_str(&text).unwrap_or(serde_json::json!({}));
     // The digests that need BLAKE3 are computed here: Blender's interpreter carries no blake3 package.
     if let Some(body) = facts.get("body_dmx").and_then(|value| value.as_str()) {
-        let body_digest = std::fs::read(body).map(|bytes| digest(&bytes)).unwrap_or_default();
+        let body_digest = std::fs::read(body)
+            .map(|bytes| digest(&bytes))
+            .unwrap_or_default();
         facts["body_dmx_digest"] = serde_json::Value::String(body_digest);
     }
     if let Some(path) = facts
@@ -663,7 +717,9 @@ fn hero_chain() -> (String, serde_json::Value) {
         .and_then(|value| value.get("path"))
         .and_then(|value| value.as_str())
     {
-        let proof_digest = std::fs::read(path).map(|bytes| digest(&bytes)).unwrap_or_default();
+        let proof_digest = std::fs::read(path)
+            .map(|bytes| digest(&bytes))
+            .unwrap_or_default();
         facts["proof"]["digest"] = serde_json::Value::String(proof_digest);
     }
     facts["blender"] = resolved_facts(&blender);
@@ -679,21 +735,27 @@ fn hero_chain() -> (String, serde_json::Value) {
 
 pub fn run() -> Result<Vec<StepResult>, String> {
     let mut results = Vec::new();
-    let mut push = |number: u8, name: &str, code: String, facts: serde_json::Value| -> Result<(), String> {
-        let artifact = write_artifact(
-            number,
-            name,
-            serde_json::json!({
-                "schema": "bridge.step/1",
-                "step": number,
-                "name": name,
-                "code": code,
-                "facts": facts,
-            }),
-        )?;
-        results.push(StepResult { number, name: name.to_string(), code, artifact });
-        Ok(())
-    };
+    let mut push =
+        |number: u8, name: &str, code: String, facts: serde_json::Value| -> Result<(), String> {
+            let artifact = write_artifact(
+                number,
+                name,
+                serde_json::json!({
+                    "schema": "bridge.step/1",
+                    "step": number,
+                    "name": name,
+                    "code": code,
+                    "facts": facts,
+                }),
+            )?;
+            results.push(StepResult {
+                number,
+                name: name.to_string(),
+                code,
+                artifact,
+            });
+            Ok(())
+        };
     let (code, facts) = discover()?;
     push(1, "DISCOVER", code, facts)?;
     let (code, facts) = tool_path();

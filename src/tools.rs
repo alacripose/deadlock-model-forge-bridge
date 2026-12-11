@@ -74,7 +74,9 @@ fn walk(base: &Path, names: &[&str], depth: usize, checked: &mut Vec<String>) ->
         if level + 1 > depth {
             continue;
         }
-        let Ok(entries) = std::fs::read_dir(&folder) else { continue };
+        let Ok(entries) = std::fs::read_dir(&folder) else {
+            continue;
+        };
         let mut folders: Vec<PathBuf> = Vec::new();
         for entry in entries.flatten() {
             let path = entry.path();
@@ -86,8 +88,14 @@ fn walk(base: &Path, names: &[&str], depth: usize, checked: &mut Vec<String>) ->
                 .and_then(|value| value.to_str())
                 .unwrap_or("")
                 .to_lowercase();
-            if [".git", "node_modules", "__pycache__", "$recycle.bin", "system volume information"]
-                .contains(&name.as_str())
+            if [
+                ".git",
+                "node_modules",
+                "__pycache__",
+                "$recycle.bin",
+                "system volume information",
+            ]
+            .contains(&name.as_str())
             {
                 continue;
             }
@@ -136,17 +144,32 @@ pub fn s2v() -> Resolved {
         checked.push(path.display().to_string());
         if path.is_dir() {
             if let Some(found) = file_in(&path, &S2V_CLI_NAMES, &mut checked) {
-                return Resolved { path: Some(found), rule: "saved S2V_CLI (folder)".into(), checked };
+                return Resolved {
+                    path: Some(found),
+                    rule: "saved S2V_CLI (folder)".into(),
+                    checked,
+                };
             }
         } else if path.is_file() {
             if let Some(name) = path.file_name().and_then(|value| value.to_str()) {
-                if S2V_CLI_NAMES.iter().any(|wanted| wanted.eq_ignore_ascii_case(name)) {
-                    return Resolved { path: Some(path), rule: "saved S2V_CLI (file)".into(), checked };
+                if S2V_CLI_NAMES
+                    .iter()
+                    .any(|wanted| wanted.eq_ignore_ascii_case(name))
+                {
+                    return Resolved {
+                        path: Some(path),
+                        rule: "saved S2V_CLI (file)".into(),
+                        checked,
+                    };
                 }
             }
             if let Some(parent) = path.parent() {
                 if let Some(found) = file_in(parent, &S2V_CLI_NAMES, &mut checked) {
-                    return Resolved { path: Some(found), rule: "saved S2V_CLI (CLI beside the pick)".into(), checked };
+                    return Resolved {
+                        path: Some(found),
+                        rule: "saved S2V_CLI (CLI beside the pick)".into(),
+                        checked,
+                    };
                 }
             }
         }
@@ -155,16 +178,28 @@ pub fn s2v() -> Resolved {
     for name in S2V_CLI_NAMES {
         if let Some(found) = which(name) {
             checked.push(found.display().to_string());
-            return Resolved { path: Some(found), rule: "shutil.which".into(), checked };
+            return Resolved {
+                path: Some(found),
+                rule: "shutil.which".into(),
+                checked,
+            };
         }
         checked.push(format!("PATH/{name}"));
     }
     // The addon's tool roots: the forge checkout and its own tools folders.
     let forge = PathBuf::from("C:/Users/ala/Documents/deadlock-model-forge");
     for root in [forge.clone()] {
-        for folder in [root.clone(), root.join("tools"), root.join("tools").join("s2v")] {
+        for folder in [
+            root.clone(),
+            root.join("tools"),
+            root.join("tools").join("s2v"),
+        ] {
             if let Some(found) = file_in(&folder, &S2V_CLI_NAMES, &mut checked) {
-                return Resolved { path: Some(found), rule: "tool root".into(), checked };
+                return Resolved {
+                    path: Some(found),
+                    rule: "tool root".into(),
+                    checked,
+                };
             }
         }
     }
@@ -173,7 +208,11 @@ pub fn s2v() -> Resolved {
             let base = library.join("steamapps").join("common").join(folder);
             checked.push(base.display().to_string());
             if let Some(found) = file_in(&base, &S2V_CLI_NAMES, &mut checked) {
-                return Resolved { path: Some(found), rule: "Steam library".into(), checked };
+                return Resolved {
+                    path: Some(found),
+                    rule: "Steam library".into(),
+                    checked,
+                };
             }
         }
     }
@@ -184,7 +223,11 @@ pub fn s2v() -> Resolved {
                 continue;
             }
             if let Some(found) = walk(&base, &S2V_CLI_NAMES, 3, &mut checked) {
-                return Resolved { path: Some(found), rule: format!("{name} walk, depth 3"), checked };
+                return Resolved {
+                    path: Some(found),
+                    rule: format!("{name} walk, depth 3"),
+                    checked,
+                };
             }
         }
     }
@@ -197,34 +240,57 @@ pub fn blender() -> Resolved {
         let path = PathBuf::from(configured);
         checked.push(path.display().to_string());
         if path.is_file() {
-            return Resolved { path: Some(path), rule: "saved BLENDER".into(), checked };
+            return Resolved {
+                path: Some(path),
+                rule: "saved BLENDER".into(),
+                checked,
+            };
         }
         if let Some(found) = file_in(&path, &BLENDER_NAMES, &mut checked) {
-            return Resolved { path: Some(found), rule: "saved BLENDER (folder)".into(), checked };
+            return Resolved {
+                path: Some(found),
+                rule: "saved BLENDER (folder)".into(),
+                checked,
+            };
         }
         return Resolved::miss("saved BLENDER", checked);
     }
     for name in BLENDER_NAMES {
         if let Some(found) = which(name) {
             checked.push(found.display().to_string());
-            return Resolved { path: Some(found), rule: "shutil.which".into(), checked };
+            return Resolved {
+                path: Some(found),
+                rule: "shutil.which".into(),
+                checked,
+            };
         }
         checked.push(format!("PATH/{name}"));
     }
     for library in steam_libraries() {
         let base = library.join("steamapps").join("common").join("Blender");
-        for candidate in [base.join("blender.exe"), base.join("5.4").join("blender.exe")] {
+        for candidate in [
+            base.join("blender.exe"),
+            base.join("5.4").join("blender.exe"),
+        ] {
             checked.push(candidate.display().to_string());
             if candidate.is_file() {
-                return Resolved { path: Some(candidate), rule: "Steam library Blender".into(), checked };
+                return Resolved {
+                    path: Some(candidate),
+                    rule: "Steam library Blender".into(),
+                    checked,
+                };
             }
         }
     }
     for variable in ["PROGRAMFILES", "PROGRAMFILES(X86)"] {
-        let Some(base) = std::env::var_os(variable) else { continue };
+        let Some(base) = std::env::var_os(variable) else {
+            continue;
+        };
         let folder = Path::new(&base).join("Blender Foundation").join("Blender");
         checked.push(folder.display().to_string());
-        let Ok(entries) = std::fs::read_dir(&folder) else { continue };
+        let Ok(entries) = std::fs::read_dir(&folder) else {
+            continue;
+        };
         let mut found: Vec<PathBuf> = entries
             .flatten()
             .map(|entry| entry.path().join("blender.exe"))
@@ -232,7 +298,11 @@ pub fn blender() -> Resolved {
             .collect();
         found.sort();
         if let Some(candidate) = found.pop() {
-            return Resolved { path: Some(candidate), rule: "Program Files Blender Foundation".into(), checked };
+            return Resolved {
+                path: Some(candidate),
+                rule: "Program Files Blender Foundation".into(),
+                checked,
+            };
         }
     }
     Resolved::miss("find_blender", checked)
@@ -243,7 +313,11 @@ pub fn blender() -> Resolved {
 pub fn csdk() -> (Resolved, Option<PathBuf>) {
     let mut checked = Vec::new();
     let accept = |root: &Path| -> Option<PathBuf> {
-        let compiler = root.join("game").join("bin").join("win64").join("resourcecompiler.exe");
+        let compiler = root
+            .join("game")
+            .join("bin")
+            .join("win64")
+            .join("resourcecompiler.exe");
         if compiler.is_file() {
             Some(root.to_path_buf())
         } else {
@@ -255,7 +329,11 @@ pub fn csdk() -> (Resolved, Option<PathBuf>) {
         checked.push(path.display().to_string());
         if let Some(root) = accept(&path) {
             return (
-                Resolved { path: Some(root), rule: "saved CSDK13_ROOT".into(), checked },
+                Resolved {
+                    path: Some(root),
+                    rule: "saved CSDK13_ROOT".into(),
+                    checked,
+                },
                 None,
             );
         }
@@ -281,7 +359,11 @@ pub fn csdk() -> (Resolved, Option<PathBuf>) {
                 checked.push(candidate.display().to_string());
                 if let Some(root) = accept(&candidate) {
                     return (
-                        Resolved { path: Some(root), rule: format!("{name} one level"), checked },
+                        Resolved {
+                            path: Some(root),
+                            rule: format!("{name} one level"),
+                            checked,
+                        },
                         None,
                     );
                 }
@@ -319,7 +401,12 @@ pub fn first_line(program: &Path, flag: &str) -> String {
             let text = String::from_utf8_lossy(&output.stdout);
             let line = text.lines().next().unwrap_or("").trim().to_string();
             if line.is_empty() {
-                String::from_utf8_lossy(&output.stderr).lines().next().unwrap_or("").trim().to_string()
+                String::from_utf8_lossy(&output.stderr)
+                    .lines()
+                    .next()
+                    .unwrap_or("")
+                    .trim()
+                    .to_string()
             } else {
                 line
             }

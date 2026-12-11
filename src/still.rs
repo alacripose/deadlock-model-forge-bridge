@@ -42,7 +42,14 @@ pub fn render(app: &mut App, path: &str) -> Result<String, String> {
     let renderer = Renderer::new(&device, format);
     let mut painter = Painter::default();
     app.paint(&mut painter, WIDTH as f32, HEIGHT as f32);
-    renderer.draw(&device, &queue, &view, &painter, WIDTH as f32, HEIGHT as f32);
+    renderer.draw(
+        &device,
+        &queue,
+        &view,
+        &painter,
+        WIDTH as f32,
+        HEIGHT as f32,
+    );
 
     let bytes_per_row = WIDTH * 4;
     let buffer = device.create_buffer(&wgpu::BufferDescriptor {

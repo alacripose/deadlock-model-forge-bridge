@@ -78,7 +78,11 @@ pub fn screens() -> Vec<Screen> {
             .and_then(|value| value.as_str())
             .unwrap_or("STEP")
             .to_string();
-        let state = match row.get("state").and_then(|value| value.as_str()).unwrap_or("ok") {
+        let state = match row
+            .get("state")
+            .and_then(|value| value.as_str())
+            .unwrap_or("ok")
+        {
             "ok" => "OK".to_string(),
             other => other.trim_start_matches("refused:").to_string(),
         };

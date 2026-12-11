@@ -183,7 +183,10 @@ fn rows_for_models(discovery: &Discovery) -> Vec<Row> {
                     value: format!("{}", row.cloth),
                 },
             ];
-            let text = format!("model {} {} {} {}", row.addon, row.models, row.bytes, row.cloth);
+            let text = format!(
+                "model {} {} {} {}",
+                row.addon, row.models, row.bytes, row.cloth
+            );
             Row {
                 label: row.hero.clone(),
                 code: row.code.clone(),
@@ -226,7 +229,11 @@ fn rows_for_materials(discovery: &Discovery) -> Vec<Row> {
                 } else {
                     row.addon.clone()
                 },
-                code: if row.code == "OK" { code } else { row.code.clone() },
+                code: if row.code == "OK" {
+                    code
+                } else {
+                    row.code.clone()
+                },
                 numbers,
                 cells: cells_for(&text),
                 bars,
@@ -266,7 +273,11 @@ fn rows_for_clips(discovery: &Discovery) -> Vec<Row> {
                 } else {
                     row.addon.clone()
                 },
-                code: if row.code == "OK" { code } else { row.code.clone() },
+                code: if row.code == "OK" {
+                    code
+                } else {
+                    row.code.clone()
+                },
                 numbers,
                 cells: cells_for(&text),
                 bars,
@@ -289,7 +300,6 @@ impl Content {
         let models = rows_for_models(discovery);
         let materials = rows_for_materials(discovery);
         let clips = rows_for_clips(discovery);
-        let mut digest = String::new();
         let source = format!("{} + {}", roster.source, discovery.source);
         let mut content = Self {
             source,
@@ -319,8 +329,7 @@ impl Content {
         };
         // The digest is over the rows as written, so the file and the window carry one identity.
         let text = content.serialise();
-        digest = format!("blake3:{}", blake3::hash(text.as_bytes()).to_hex());
-        content.digest = digest;
+        content.digest = format!("blake3:{}", blake3::hash(text.as_bytes()).to_hex());
         content
     }
 
@@ -332,11 +341,17 @@ impl Content {
     }
 
     pub fn view_code(&self, index: usize) -> &str {
-        self.views.get(index).map(|view| view.code.as_str()).unwrap_or("view-absent")
+        self.views
+            .get(index)
+            .map(|view| view.code.as_str())
+            .unwrap_or("view-absent")
     }
 
     pub fn rows(&self, index: usize) -> usize {
-        self.views.get(index).map(|view| view.rows.len()).unwrap_or(0)
+        self.views
+            .get(index)
+            .map(|view| view.rows.len())
+            .unwrap_or(0)
     }
 
     /// The rows and their cells, so `reports/content.json` is the picture as well as the numbers.

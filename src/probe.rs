@@ -10,7 +10,8 @@ use serde_json::json;
 
 /// The forge checkout, and the two addon trees a Blender instance needs to run the porter.
 pub const FORGE_ROOT: &str = "C:/Users/ala/Documents/deadlock-model-forge";
-pub const WORKBENCH: &str = "C:/Users/ala/Documents/deadlock-model-forge/blender/hero_retarget_workbench";
+pub const WORKBENCH: &str =
+    "C:/Users/ala/Documents/deadlock-model-forge/blender/hero_retarget_workbench";
 pub const EXTENSION: &str = "extensions/user_default/pulse_src_ops";
 
 /// Write the status file and return its code: `forge-installed`, or the first missing path as a refusal.
@@ -18,7 +19,10 @@ pub fn write(out: &Path, blender_home: &Path) -> Result<String, String> {
     let extension: PathBuf = blender_home.join(EXTENSION);
     let checks = [
         ("forge-root", Path::new(FORGE_ROOT).to_path_buf()),
-        ("hero-retarget-workbench", Path::new(WORKBENCH).to_path_buf()),
+        (
+            "hero-retarget-workbench",
+            Path::new(WORKBENCH).to_path_buf(),
+        ),
         ("pulse-src-ops", extension),
     ];
     let rows: Vec<serde_json::Value> = checks

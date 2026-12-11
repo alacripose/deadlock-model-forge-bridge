@@ -109,8 +109,14 @@ impl RuleSet {
                 .and_then(|value| value.as_str())
                 .unwrap_or(PATH)
                 .to_string(),
-            rules: value.get("rules").and_then(|value| value.as_u64()).unwrap_or(0) as usize,
-            sources: value.get("sources").and_then(|value| value.as_u64()).unwrap_or(0) as usize,
+            rules: value
+                .get("rules")
+                .and_then(|value| value.as_u64())
+                .unwrap_or(0) as usize,
+            sources: value
+                .get("sources")
+                .and_then(|value| value.as_u64())
+                .unwrap_or(0) as usize,
             rows,
             code: "OK".to_string(),
             first: 0,
@@ -179,7 +185,8 @@ impl RuleSet {
 
     /// Write the decisions back into the rule-set file, so the choice survives the window.
     pub fn save(&self) -> Result<(), String> {
-        let text = std::fs::read_to_string(PATH).map_err(|error| format!("rule-set-read: {error}"))?;
+        let text =
+            std::fs::read_to_string(PATH).map_err(|error| format!("rule-set-read: {error}"))?;
         let mut value: serde_json::Value =
             serde_json::from_str(&text).map_err(|error| format!("rule-set-parse: {error}"))?;
         let rows = value
@@ -193,7 +200,8 @@ impl RuleSet {
         }
         value["decided_count"] = serde_json::json!(self.decided());
         value["undecided_count"] = serde_json::json!(self.undecided());
-        let text = serde_json::to_string_pretty(&value).map_err(|error| format!("rule-set-encode: {error}"))?;
+        let text = serde_json::to_string_pretty(&value)
+            .map_err(|error| format!("rule-set-encode: {error}"))?;
         std::fs::write(PATH, text + "\n").map_err(|error| format!("rule-set-write: {error}"))
     }
 
@@ -237,14 +245,30 @@ impl RuleSet {
         );
         painter.text(left + 18.0, top + 42.0, 1.1, render::MUTED, &sub);
         let code = self.code.as_str();
-        let tone = if code == "OK" { render::OK } else { render::REFUSED };
+        let tone = if code == "OK" {
+            render::OK
+        } else {
+            render::REFUSED
+        };
         let wide = crate::font::width(code, 1.3);
         painter.text(left + width - 18.0 - wide, top + 18.0, 1.3, tone, code);
         painter.rect(left + 18.0, top + 62.0, width - 36.0, 1.0, render::LINE);
         // Column names, so a row is read the same way every time.
         painter.text(left + 30.0, top + 66.0, 0.9, render::MUTED, "MOD BONE");
-        painter.text(left + 250.0, top + 66.0, 0.9, render::MUTED, "OFFERED HERO BONE");
-        painter.text(left + width - 210.0, top + 66.0, 0.9, render::MUTED, "STATE · DECIDE");
+        painter.text(
+            left + 250.0,
+            top + 66.0,
+            0.9,
+            render::MUTED,
+            "OFFERED HERO BONE",
+        );
+        painter.text(
+            left + width - 210.0,
+            top + 66.0,
+            0.9,
+            render::MUTED,
+            "STATE · DECIDE",
+        );
 
         let fit = (((height - 96.0 - 34.0) / ROW).floor() as usize).clamp(1, VISIBLE);
         let count = self.rows.len();
@@ -263,14 +287,24 @@ impl RuleSet {
             }
             let decided = row.decided.clone();
             if decided.is_some() {
-                painter.rect(left + 12.0, y, width - 24.0, ROW - 6.0, render::SURFACE_LIFT);
+                painter.rect(
+                    left + 12.0,
+                    y,
+                    width - 24.0,
+                    ROW - 6.0,
+                    render::SURFACE_LIFT,
+                );
             }
             painter.rect(
                 left + 18.0,
                 y,
                 2.0,
                 ROW - 6.0,
-                if decided.is_some() { render::OK } else { render::GOLD },
+                if decided.is_some() {
+                    render::OK
+                } else {
+                    render::GOLD
+                },
             );
             painter.text(left + 30.0, y + 6.0, 1.3, render::INK, &clip(&row.bone, 26));
             let offer = if row.target.is_empty() {
@@ -282,10 +316,20 @@ impl RuleSet {
                 left + 250.0,
                 y + 6.0,
                 1.2,
-                if row.target.is_empty() { render::MUTED } else { render::INK },
+                if row.target.is_empty() {
+                    render::MUTED
+                } else {
+                    render::INK
+                },
                 &clip(&offer, 30),
             );
-            painter.text(left + 30.0, y + 24.0, 0.85, render::MUTED, &clip(&row.evidence, 108));
+            painter.text(
+                left + 30.0,
+                y + 24.0,
+                0.85,
+                render::MUTED,
+                &clip(&row.evidence, 108),
+            );
 
             let state = decided.clone().unwrap_or_else(|| self.offered(row));
             let state_width = crate::font::width(&state, 1.0);
@@ -294,15 +338,16 @@ impl RuleSet {
                 state_x,
                 y + 6.0,
                 1.0,
-                if decided.is_some() { render::OK } else { render::MUTED },
+                if decided.is_some() {
+                    render::OK
+                } else {
+                    render::MUTED
+                },
                 &state,
             );
 
-            let labels: [(&str, &'static str); 3] = [
-                ("MAP", "MAPPED"),
-                ("EXTRA", "EXTRA"),
-                ("IGNORE", "IGNORED"),
-            ];
+            let labels: [(&str, &'static str); 3] =
+                [("MAP", "MAPPED"), ("EXTRA", "EXTRA"), ("IGNORE", "IGNORED")];
             let mut x = left + width - 18.0;
             for (label, target) in labels.iter().rev() {
                 let w = crate::font::width(label, 0.85) + 14.0;
@@ -347,7 +392,13 @@ impl RuleSet {
                 count
             )
         };
-        painter.text(left + 18.0, top + height - 24.0, 1.0, render::MUTED, &footer);
+        painter.text(
+            left + 18.0,
+            top + height - 24.0,
+            1.0,
+            render::MUTED,
+            &footer,
+        );
         painter.text(
             left + 18.0,
             top + height - 12.0,

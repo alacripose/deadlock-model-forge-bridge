@@ -18,7 +18,10 @@ fn one(app: &mut App) -> (f64, usize) {
     let start = Instant::now();
     let mut painter = Painter::default();
     app.paint(&mut painter, WIDTH, HEIGHT);
-    (start.elapsed().as_secs_f64() * 1000.0, painter.vertices.len())
+    (
+        start.elapsed().as_secs_f64() * 1000.0,
+        painter.vertices.len(),
+    )
 }
 
 fn stats(frames: &[f64]) -> serde_json::Value {
@@ -119,8 +122,11 @@ pub fn run(app: &mut App, path: &str) -> Result<String, String> {
     if let Some(parent) = std::path::Path::new(path).parent() {
         std::fs::create_dir_all(parent).map_err(|error| format!("speed-dir-failed: {error}"))?;
     }
-    std::fs::write(path, serde_json::to_string_pretty(&report).unwrap_or_default() + "\n")
-        .map_err(|error| format!("speed-write-failed: {error}"))?;
+    std::fs::write(
+        path,
+        serde_json::to_string_pretty(&report).unwrap_or_default() + "\n",
+    )
+    .map_err(|error| format!("speed-write-failed: {error}"))?;
     Ok(format!(
         "grid {} quads · scroll {} · page {} · wrote {path}",
         grid_quads, scroll_quads, page_quads
