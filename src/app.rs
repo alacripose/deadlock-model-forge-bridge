@@ -5,6 +5,7 @@
 
 use crate::render::{self, Painter};
 use crate::roster::Roster;
+use crate::steps::Screen;
 
 pub const SIDEBAR: f32 = 300.0;
 pub const ROW: f32 = 22.0;
@@ -84,6 +85,10 @@ pub struct App {
     pub scroll: f32,
     pub scroll_target: f32,
     pub max_scroll: f32,
+    /// The step screen that is open, if one is. `None` is the grid.
+    pub screen: Option<usize>,
+    pub feature: usize,
+    pub screens: Vec<Screen>,
 }
 
 impl App {
@@ -118,7 +123,29 @@ impl App {
             scroll: 0.0,
             scroll_target: 0.0,
             max_scroll: 0.0,
+            screen: None,
+            feature: 0,
+            screens: crate::steps::screens(),
         }
+    }
+
+    /// Open the screen of the step the spine is on. A screen is the step's own page, over the grid.
+    pub fn open_screen(&mut self) {
+        self.screen = Some(self.current_step.min(self.screens.len().saturating_sub(1)));
+        self.feature = 0;
+    }
+
+    pub fn close_screen(&mut self) {
+        self.screen = None;
+    }
+
+    pub fn move_feature(&mut self, step: i32) {
+        let Some(index) = self.screen else { return };
+        let count = self.screens[index].features.len() as i32;
+        if count == 0 {
+            return;
+        }
+        self.feature = (self.feature as i32 + step).rem_euclid(count) as usize;
     }
 
     pub fn advance(&mut self, delta: f32) {
@@ -439,6 +466,94 @@ impl App {
             painter.rect(width - 12.0, viewport_top, 2.0, track, render::LINE);
             painter.rect(width - 13.0, position, 4.0, bar, render::GOLD);
         }
+
+        if let Some(index) = self.screen {
+            self.paint_screen(painter, width, height, index);
+        }
+    }
+
+    /// A step's own page over the grid: the forge function it calls, and the code for each one.
+    fn paint_screen(&self, painter: &mut Painter, width: f32, height: f32, index: usize) {
+        let screen = &self.screens[index];
+        let left = SIDEBAR + 28.0;
+        let top = 96.0;
+        let w = width - left - 28.0;
+        let h = height - top - 40.0;
+        // The grid stays under the page, dimmed, so the screen reads as a page over it and not a second column.
+        painter.rect(
+            SIDEBAR + 1.0,
+            0.0,
+            width - SIDEBAR - 1.0,
+            height,
+            [0.0, 0.0, 0.0, 0.55],
+        );
+        painter.rect(left, top, w, h, render::SURFACE);
+        painter.border(left, top, w, h, render::LINE);
+        painter.rect(left, top, w, 2.0, render::GOLD);
+
+        painter.text(
+            left + 18.0,
+            top + 16.0,
+            2.2,
+            render::INK,
+            &format!("{:02}  {}", screen.number, screen.name),
+        );
+        let code = screen.step_code();
+        let tone = if code == "OK" {
+            render::OK
+        } else if code.starts_with("blender") {
+            render::MUTED
+        } else {
+            render::REFUSED
+        };
+        let wide = crate::font::width(code, 1.4);
+        painter.text(left + w - 18.0 - wide, top + 20.0, 1.4, tone, code);
+        let under = format!("{}  ·  {}", screen.anchor, screen.summary());
+        painter.text(left + 18.0, top + 44.0, 1.1, render::MUTED, &under);
+        painter.rect(left + 18.0, top + 64.0, w - 36.0, 1.0, render::LINE);
+
+        if screen.features.is_empty() {
+            painter.text(left + 18.0, top + 80.0, 1.2, render::REFUSED, "feature-absent");
+        }
+        for (row, feature) in screen.features.iter().enumerate() {
+            let y = top + 78.0 + row as f32 * 24.0;
+            if y > top + h - 46.0 {
+                break;
+            }
+            let active = row == self.feature;
+            if active {
+                painter.rect(left + 10.0, y - 5.0, w - 20.0, 22.0, render::SURFACE_LIFT);
+            }
+            painter.text(
+                left + 18.0,
+                y,
+                1.3,
+                if active { render::INK } else { render::MUTED },
+                &feature.id,
+            );
+            let anchor = crate::font::width(&feature.anchor, 1.0);
+            painter.text(
+                left + (w - anchor) / 2.0,
+                y + 2.0,
+                1.0,
+                render::MUTED,
+                &feature.anchor,
+            );
+            let code = crate::font::width(&feature.code, 1.0);
+            let tone = if feature.code == "OK" {
+                render::OK
+            } else {
+                render::REFUSED
+            };
+            painter.text(left + w - 18.0 - code, y + 1.0, 1.0, tone, &feature.code);
+        }
+        painter.text(
+            left + 18.0,
+            top + h - 24.0,
+            1.0,
+            render::MUTED,
+            "ENTER CLOSES · UP/DOWN MOVE · ESC CLOSES OR QUITS",
+        );
     }
 
     pub fn hit_tile(&mut self, x: f32, y: f32) {

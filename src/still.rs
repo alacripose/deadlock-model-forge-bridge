@@ -84,7 +84,6 @@ pub fn render(app: &mut App, path: &str) -> Result<String, String> {
         .get_mapped_range()
         .map_err(|error| format!("map-failed: {error}"))?
         .to_vec();
-    drop(slice);
     buffer.unmap();
     write_bmp(path, &data)?;
     Ok(format!(

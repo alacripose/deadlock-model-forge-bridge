@@ -4,6 +4,7 @@ mod forge;
 mod guide;
 mod render;
 mod roster;
+mod steps;
 mod still;
 
 use std::sync::Arc;
@@ -191,13 +192,39 @@ impl ApplicationHandler for App2 {
                     return;
                 }
                 match event.logical_key {
-                    Key::Named(NamedKey::Escape) => event_loop.exit(),
-                    Key::Named(NamedKey::ArrowDown) => self.state.move_selection(1),
-                    Key::Named(NamedKey::ArrowUp) => self.state.move_selection(-1),
+                    // Escape closes the step screen first, and only quits from the grid. Enter opens the screen
+                    // of the step the spine is on, and closes it again, so one key walks in and out.
+                    Key::Named(NamedKey::Escape) => {
+                        if self.state.screen.is_some() {
+                            self.state.close_screen();
+                        } else {
+                            event_loop.exit();
+                        }
+                    }
+                    Key::Named(NamedKey::ArrowDown) => {
+                        if self.state.screen.is_some() {
+                            self.state.move_feature(1);
+                        } else {
+                            self.state.move_selection(1);
+                        }
+                    }
+                    Key::Named(NamedKey::ArrowUp) => {
+                        if self.state.screen.is_some() {
+                            self.state.move_feature(-1);
+                        } else {
+                            self.state.move_selection(-1);
+                        }
+                    }
                     Key::Named(NamedKey::ArrowRight) => self.state.next_tab(1),
                     Key::Named(NamedKey::ArrowLeft) => self.state.next_tab(-1),
                     Key::Named(NamedKey::Tab) => self.state.next_tab(1),
-                    Key::Named(NamedKey::Enter) => self.state.activate(),
+                    Key::Named(NamedKey::Enter) => {
+                        if self.state.screen.is_some() {
+                            self.state.close_screen();
+                        } else {
+                            self.state.open_screen();
+                        }
+                    }
                     _ => return,
                 }
                 if let Some(gpu) = self.gpu.as_ref() {
@@ -268,6 +295,14 @@ fn main() {
         let mut state = App::new(&discovery, &roster);
         for _ in 0..40 {
             state.advance(0.02);
+        }
+        // `--step <n>` paints the screen of that step instead of the grid, so a screen can be looked at the same
+        // way: offscreen, one frame, no window.
+        if let Some(at) = std::env::args().position(|argument| argument == "--step") {
+            if let Some(number) = std::env::args().nth(at + 1).and_then(|value| value.parse::<usize>().ok()) {
+                state.current_step = number.saturating_sub(1).min(state.screens.len().saturating_sub(1));
+                state.open_screen();
+            }
         }
         match still::render(&mut state, &output) {
             Ok(line) => println!("{line}"),
