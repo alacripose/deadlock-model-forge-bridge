@@ -255,18 +255,14 @@ def main() -> int:
     return 0
 
 
-try:
-    import blake3 as _blake3
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from blake3_pure import blake3 as _blake3  # noqa: E402
 
-    _ENGINE = "blake3"
-except Exception:  # the forge's own interpreter may not carry the package; then the run stops by name
-    _blake3 = None
-    _ENGINE = "blake3-absent"
+_ENGINE = "blake3"
+
 
 def _digest_bytes(data: bytes) -> str:
-    if _ENGINE == "blake3":
-        return "blake3:" + _blake3.blake3(data).hexdigest()
-    raise RuntimeError("blake3-absent")
+    return "blake3:" + _blake3(data).hexdigest()
 
 
 def _digest(path: Path) -> str:
