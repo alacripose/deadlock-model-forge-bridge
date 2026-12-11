@@ -1,0 +1,127 @@
+{
+  "schema": "bridge.hero-chain/1",
+  "blender": "5.4.0 Alpha",
+  "vmdl": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet.vmdl",
+  "vmdl_bytes": 306771,
+  "vmdl_digest": "blake3:240decb377e4017c2445e6860f7811fff1a4cabc61b513200efee49c5c3f84da",
+  "digest_engine": "bridge-blake3",
+  "extensions_enabled": [
+    "bl_ext.user_default.pulse_src_ops",
+    "hero_retarget_workbench"
+  ],
+  "addon_enable": [
+    "FINISHED"
+  ],
+  "dmx_operator": true,
+  "body_dmx": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_body.dmx",
+  "body_dmx_bytes": 9081294,
+  "body_dmx_digest": null,
+  "import_answer": [
+    "FINISHED"
+  ],
+  "mesh_object": "hornet_body.001",
+  "armature_object": "hornet_body",
+  "vertices": 56915,
+  "polygons": 91786,
+  "bones": 63,
+  "materials": 4,
+  "vertex_groups": 31,
+  "bone_names_sample": [
+    "root_motion",
+    "pelvis",
+    "spine_0",
+    "spine_1",
+    "spine_2",
+    "spine_3"
+  ],
+  "map": {
+    "function": "forge/bonerules.py:363 suggest",
+    "rules": 20,
+    "sources": 63,
+    "states": {
+      "MAPPED": 49,
+      "EXTRA": 14,
+      "IGNORED": 0,
+      "UNMATCHED": 0
+    },
+    "mapped_bones": [
+      "spine_0",
+      "spine_1",
+      "spine_2",
+      "spine_3",
+      "neck_0",
+      "base_0",
+      "base_1",
+      "a_hair_braid_0",
+      "a_hair_braid_1",
+      "a_hair_braid_2"
+    ],
+    "mode": "MAPPED",
+    "marked_extra_by_bridge": 14,
+    "note": "the four counts are the rule result plus the 14 rows no rule answers, marked EXTRA so the fold applies"
+  },
+  "solve_options": {
+    "mode": "MAPPED",
+    "max_distance": 0.35,
+    "max_influences": 4,
+    "extra_policy": "FOLD"
+  },
+  "solve": {
+    "vertices": 56915,
+    "processed": 56915,
+    "unweighted": 0,
+    "max_influences": 4,
+    "max_error": 1.1102230246251565e-16,
+    "seconds": 0.765,
+    "mode": "MAPPED",
+    "extra_policy": "FOLD",
+    "function": "blender/hero_retarget_workbench/weights.py:426 solve_range, region bound :230",
+    "code": "OK"
+  },
+  "modeldoc": {
+    "function": "forge/modeldoc.py:257 render_mesh_files, :318 body_groups",
+    "render_meshes": 10,
+    "body_groups": 0,
+    "group_names": [],
+    "code": "OK"
+  },
+  "proof": {
+    "function": "forge/proof.py:226 write_proof",
+    "path": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\hornet-proof.json",
+    "digest": null,
+    "checks": [
+      {
+        "name": "body-extracted",
+        "token": "pass",
+        "detail": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_body.dmx"
+      },
+      {
+        "name": "import-mesh",
+        "token": "pass",
+        "detail": "vertices 56915"
+      },
+      {
+        "name": "import-bones",
+        "token": "pass",
+        "detail": "bones 63"
+      },
+      {
+        "name": "map-mapped",
+        "token": "pass",
+        "detail": "mapped 49"
+      },
+      {
+        "name": "solve-covered",
+        "token": "pass",
+        "detail": "processed 56915"
+      },
+      {
+        "name": "modeldoc-meshes",
+        "token": "pass",
+        "detail": "render meshes 10"
+      }
+    ],
+    "claim": "hero_hornet body imported, mapped and solved in MAPPED mode: 56915 vertices, 63 bones, 49 mapped"
+  },
+  "code": "OK"
+}

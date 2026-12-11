@@ -397,6 +397,164 @@ print('MODELDOC_OK',m.__file__,len([n for n in dir(m) if not n.startswith('_')])
     )
 }
 
+/// The hero this chain ports, the VPK it comes out of, the extracted vmdl, and the chain script.
+pub const CHAIN_VMDL: &str =
+    "reports/steps/chain/hornet/models/heroes_staging/hornet_v3/hornet.vmdl";
+pub const CHAIN_VPK: &str =
+    "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk";
+pub const CHAIN_GAMEINFO: &str =
+    "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/gameinfo.gi";
+pub const CHAIN_SCRIPT: &str = "chain/porter_chain.py";
+
+/// A real extraction from the installed VPK, through the resolved CLI, into a cache under reports/.
+fn chain_extract() -> (String, serde_json::Value) {
+    let vmdl = Path::new(CHAIN_VMDL);
+    let resolved = tools::s2v();
+    let mut files = Vec::new();
+    if vmdl.is_file() {
+        walk(Path::new("reports/steps/chain/hornet"), 6, &["vmdl", "dmx", "vtex", "vmat", "vnmclip"], &mut files);
+        let bytes = std::fs::read(vmdl).unwrap_or_default();
+        return (
+            "OK".to_string(),
+            serde_json::json!({
+                "function": "forge/live.py:727 model.extract",
+                "hero": "hero_hornet",
+                "vpk": CHAIN_VPK,
+                "tree": "F:/Documents/deadlock-model-forge-bridge/reports/steps/chain/hornet",
+                "vmdl": CHAIN_VMDL,
+                "vmdl_bytes": bytes.len(),
+                "vmdl_digest": digest(&bytes),
+                "files_extracted": files.len(),
+                "already_extracted": true,
+                "cli": resolved_facts(&resolved),
+            }),
+        );
+    }
+    let Some(cli) = resolved.path.clone() else {
+        return (
+            "s2v-cli-absent".to_string(),
+            serde_json::json!({
+                "missing": "Source2Viewer-CLI.exe through the forge's resolver",
+                "function": "forge/live.py:727 model.extract",
+                "s2v": resolved_facts(&resolved),
+            }),
+        );
+    };
+    let root = Path::new("reports/steps/chain/hornet");
+    let _ = std::fs::create_dir_all(root);
+    let run = Command::new(&cli)
+        .arg("-i")
+        .arg(CHAIN_VPK)
+        .arg("--game")
+        .arg(CHAIN_GAMEINFO)
+        .arg("--vpk_filepath")
+        .arg("models/heroes_staging/hornet_v3/hornet.vmdl_c")
+        .arg("-o")
+        .arg(root)
+        .arg("-d")
+        .output();
+    let exit = run.as_ref().ok().and_then(|output| output.status.code());
+    let stdout = run
+        .as_ref()
+        .map(|output| String::from_utf8_lossy(&output.stdout).to_string())
+        .unwrap_or_default();
+    walk(root, 6, &["vmdl", "dmx", "vtex", "vmat", "vnmclip"], &mut files);
+    let digest_text = std::fs::read(vmdl).map(|bytes| digest(&bytes)).unwrap_or_default();
+    let code = if exit == Some(0) && vmdl.is_file() { "OK" } else { "s2v-extract-failed" };
+    (
+        code.to_string(),
+        serde_json::json!({
+            "function": "forge/live.py:727 model.extract",
+            "hero": "hero_hornet",
+            "vpk_filepath": "models/heroes_staging/hornet_v3/hornet.vmdl_c",
+            "vpk": CHAIN_VPK,
+            "tree": root.display().to_string(),
+            "vmdl": CHAIN_VMDL,
+            "vmdl_digest": digest_text,
+            "files_extracted": files.len(),
+            "exit": exit,
+            "stdout_tail": stdout.lines().rev().take(2).collect::<Vec<_>>(),
+            "cli": resolved_facts(&resolved),
+        }),
+    )
+}
+
+/// Import, map, solve, modeldoc and proof, in headless Blender, through `chain/porter_chain.py`.
+fn hero_chain() -> (String, serde_json::Value) {
+    let vmdl = Path::new(CHAIN_VMDL);
+    let facts_path = Path::new("reports/steps/chain/chain-facts.json");
+    if !vmdl.is_file() {
+        return (
+            "chain-extraction-absent".to_string(),
+            serde_json::json!({
+                "missing": CHAIN_VMDL,
+                "function": "chain/porter_chain.py needs the extracted vmdl",
+            }),
+        );
+    }
+    let blender = tools::blender();
+    let Some(exe) = blender.path.clone() else {
+        return (
+            "blender-absent".to_string(),
+            serde_json::json!({
+                "missing": "blender.exe through the forge's resolver",
+                "checked": blender.checked,
+            }),
+        );
+    };
+    let vmdl_digest = std::fs::read(vmdl).map(|bytes| digest(&bytes)).unwrap_or_default();
+    let _ = std::fs::remove_file(facts_path);
+    let run = Command::new(&exe)
+        .arg("-b")
+        .arg("--factory-startup")
+        .arg("--python")
+        .arg(CHAIN_SCRIPT)
+        .arg("--")
+        .arg(vmdl)
+        .arg(facts_path)
+        .arg(&vmdl_digest)
+        .output();
+    let exit = run.as_ref().ok().and_then(|output| output.status.code());
+    let stderr = run
+        .as_ref()
+        .map(|output| String::from_utf8_lossy(&output.stderr).to_string())
+        .unwrap_or_default();
+    let Ok(text) = std::fs::read_to_string(facts_path) else {
+        return (
+            "chain-script-wrote-nothing".to_string(),
+            serde_json::json!({
+                "missing": "chain-facts.json from the chain script",
+                "exit": exit,
+                "stderr_tail": stderr.lines().rev().take(6).collect::<Vec<_>>(),
+                "blender": resolved_facts(&blender),
+            }),
+        );
+    };
+    let mut facts: serde_json::Value = serde_json::from_str(&text).unwrap_or(serde_json::json!({}));
+    // The digests that need BLAKE3 are computed here: Blender's interpreter carries no blake3 package.
+    if let Some(body) = facts.get("body_dmx").and_then(|value| value.as_str()) {
+        let body_digest = std::fs::read(body).map(|bytes| digest(&bytes)).unwrap_or_default();
+        facts["body_dmx_digest"] = serde_json::Value::String(body_digest);
+    }
+    if let Some(path) = facts
+        .get("proof")
+        .and_then(|value| value.get("path"))
+        .and_then(|value| value.as_str())
+    {
+        let proof_digest = std::fs::read(path).map(|bytes| digest(&bytes)).unwrap_or_default();
+        facts["proof"]["digest"] = serde_json::Value::String(proof_digest);
+    }
+    facts["blender"] = resolved_facts(&blender);
+    facts["exit"] = serde_json::json!(exit);
+    facts["stderr_tail"] = serde_json::json!(stderr.lines().rev().take(4).collect::<Vec<_>>());
+    let code = facts
+        .get("code")
+        .and_then(|value| value.as_str())
+        .unwrap_or("chain-code-absent")
+        .to_string();
+    (code, facts)
+}
+
 pub fn run() -> Result<Vec<StepResult>, String> {
     let mut results = Vec::new();
     let mut push = |number: u8, name: &str, code: String, facts: serde_json::Value| -> Result<(), String> {
@@ -426,5 +584,9 @@ pub fn run() -> Result<Vec<StepResult>, String> {
     push(3, "READ MODELDOC", code, facts)?;
     let (code, facts) = stage();
     push(12, "STAGE DRY RUN", code, facts)?;
+    let (code, facts) = chain_extract();
+    push(0, "EXTRACT HERO", code, facts)?;
+    let (code, facts) = hero_chain();
+    push(4, "HERO CHAIN", code, facts)?;
     Ok(results)
 }

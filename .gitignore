@@ -11,3 +11,6 @@ __pycache__/
 reports/*.bmp
 # The hero table the CLI decompiled is game data, 576 KB. The artifact names its digest; --steps rebuilds it.
 reports/steps/heroes-read/
+# The extracted hero is game data, 86 MB of dmx, vmat and clips. The artifact names the vmdl digest; --steps rebuilds it.
+reports/steps/chain/hornet/
+reports/steps/chain/blender-config/

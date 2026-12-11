@@ -1,0 +1,145 @@
+{
+  "code": "OK",
+  "facts": {
+    "addon_enable": [
+      "FINISHED"
+    ],
+    "armature_object": "hornet_body",
+    "blender": {
+      "checked": [
+        "PATH/blender.exe",
+        "PATH/blender",
+        "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\blender.exe"
+      ],
+      "digest": "blake3:60722297b1e04a8d01540e8b9ee0ee6618d816171346f22494e3d03a5b97049f",
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\blender.exe",
+      "rule": "Steam library Blender",
+      "version": "Blender 5.4.0 Alpha"
+    },
+    "body_dmx": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_body.dmx",
+    "body_dmx_bytes": 9081294,
+    "body_dmx_digest": "blake3:36a66b6a576bd50e34adac9141ff2637babc2d7d47fd0076690db791a76d82fd",
+    "bone_names_sample": [
+      "root_motion",
+      "pelvis",
+      "spine_0",
+      "spine_1",
+      "spine_2",
+      "spine_3"
+    ],
+    "bones": 63,
+    "code": "OK",
+    "digest_engine": "bridge-blake3",
+    "dmx_operator": true,
+    "exit": 0,
+    "extensions_enabled": [
+      "bl_ext.user_default.pulse_src_ops",
+      "hero_retarget_workbench"
+    ],
+    "import_answer": [
+      "FINISHED"
+    ],
+    "map": {
+      "function": "forge/bonerules.py:363 suggest",
+      "mapped_bones": [
+        "spine_0",
+        "spine_1",
+        "spine_2",
+        "spine_3",
+        "neck_0",
+        "base_0",
+        "base_1",
+        "a_hair_braid_0",
+        "a_hair_braid_1",
+        "a_hair_braid_2"
+      ],
+      "marked_extra_by_bridge": 14,
+      "mode": "MAPPED",
+      "note": "the four counts are the rule result plus the 14 rows no rule answers, marked EXTRA so the fold applies",
+      "rules": 20,
+      "sources": 63,
+      "states": {
+        "EXTRA": 14,
+        "IGNORED": 0,
+        "MAPPED": 49,
+        "UNMATCHED": 0
+      }
+    },
+    "materials": 4,
+    "mesh_object": "hornet_body.001",
+    "modeldoc": {
+      "body_groups": 0,
+      "code": "OK",
+      "function": "forge/modeldoc.py:257 render_mesh_files, :318 body_groups",
+      "group_names": [],
+      "render_meshes": 10
+    },
+    "polygons": 91786,
+    "proof": {
+      "checks": [
+        {
+          "detail": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_body.dmx",
+          "name": "body-extracted",
+          "token": "pass"
+        },
+        {
+          "detail": "vertices 56915",
+          "name": "import-mesh",
+          "token": "pass"
+        },
+        {
+          "detail": "bones 63",
+          "name": "import-bones",
+          "token": "pass"
+        },
+        {
+          "detail": "mapped 49",
+          "name": "map-mapped",
+          "token": "pass"
+        },
+        {
+          "detail": "processed 56915",
+          "name": "solve-covered",
+          "token": "pass"
+        },
+        {
+          "detail": "render meshes 10",
+          "name": "modeldoc-meshes",
+          "token": "pass"
+        }
+      ],
+      "claim": "hero_hornet body imported, mapped and solved in MAPPED mode: 56915 vertices, 63 bones, 49 mapped",
+      "digest": "blake3:b7b67cbd7a6deec911536c2bf2c8c9f0d2d2a42119814f3e62f49ec1b44d73f2",
+      "function": "forge/proof.py:226 write_proof",
+      "path": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\hornet-proof.json"
+    },
+    "schema": "bridge.hero-chain/1",
+    "solve": {
+      "code": "OK",
+      "extra_policy": "FOLD",
+      "function": "blender/hero_retarget_workbench/weights.py:426 solve_range, region bound :230",
+      "max_error": 1.1102230246251563e-16,
+      "max_influences": 4,
+      "mode": "MAPPED",
+      "processed": 56915,
+      "seconds": 0.765,
+      "unweighted": 0,
+      "vertices": 56915
+    },
+    "solve_options": {
+      "extra_policy": "FOLD",
+      "max_distance": 0.35,
+      "max_influences": 4,
+      "mode": "MAPPED"
+    },
+    "stderr_tail": [],
+    "vertex_groups": 31,
+    "vertices": 56915,
+    "vmdl": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet.vmdl",
+    "vmdl_bytes": 306771,
+    "vmdl_digest": "blake3:240decb377e4017c2445e6860f7811fff1a4cabc61b513200efee49c5c3f84da"
+  },
+  "name": "HERO CHAIN",
+  "schema": "bridge.step/1",
+  "step": 4
+}
