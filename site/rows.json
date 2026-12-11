@@ -1,0 +1,12 @@
+{
+  "rows": [
+    { "label": "projects", "value": "56 of 56", "digest": "6ad8d10172b7" },
+    { "label": "models", "value": "223 of 223", "digest": "6ad8d10172b7" },
+    { "label": "materials", "value": "42 of 223", "digest": "6ad8d10172b7" },
+    { "label": "clips", "value": "3 of 223", "digest": "6ad8d10172b7" },
+    { "label": "bind", "value": "42 of 209", "digest": "7bd01bd6ac10" },
+    { "label": "weighted", "value": "192097 of 192097", "digest": "7bd01bd6ac10" },
+    { "label": "rule set", "value": "174 rows", "digest": "63e9f0733e3e" },
+    { "label": "compile", "value": "1 built 0 failed", "digest": "73e8e2d61622" }
+  ]
+}
