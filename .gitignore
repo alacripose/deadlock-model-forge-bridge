@@ -9,3 +9,5 @@ __pycache__/
 /probes/build/tmp/
 # A still is kept as the PNG; the BMP is the raw readback and is rebuilt by --still.
 reports/*.bmp
+# The hero table the CLI decompiled is game data, 576 KB. The artifact names its digest; --steps rebuilds it.
+reports/steps/heroes-read/

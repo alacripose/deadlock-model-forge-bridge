@@ -1,12 +1,28 @@
 {
-  "code": "resourcecompiler-absent",
+  "code": "OK",
   "facts": {
-    "blender": null,
+    "blender": {
+      "checked": [
+        "PATH/blender.exe",
+        "PATH/blender",
+        "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\blender.exe"
+      ],
+      "digest": "blake3:60722297b1e04a8d01540e8b9ee0ee6618d816171346f22494e3d03a5b97049f",
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\blender.exe",
+      "rule": "Steam library Blender",
+      "version": "Blender 5.4.0 Alpha"
+    },
+    "build": "6836",
+    "compiler": "C:\\Users\\ala\\Downloads\\Reduced_CSDK_13\\game\\bin\\win64\\resourcecompiler.exe",
+    "compiler_digest": "blake3:b79040bf25fff4f76c288eea5d20b39d41bb95b1d4efc67fcfe4c1912ac0bea9",
     "dry_run": true,
     "function": "forge/compile.py:164 compile_stage",
-    "missing": "resourcecompiler.exe on PATH, which the CSDK provides",
-    "source": "F:/mods\\mina_dagger",
-    "stage_root": "F:/mods\\mina_dagger/content/citadel_addons"
+    "rule": "Downloads one level",
+    "source": "F:/mods\\weref_content",
+    "stage_root": "F:/mods\\weref_content\\content/citadel_addons",
+    "tree": "C:\\Users\\ala\\Downloads\\Reduced_CSDK_13",
+    "version_date": "Oct 31 2026",
+    "wrote_nothing": true
   },
   "name": "STAGE DRY RUN",
   "schema": "bridge.step/1",

@@ -1,0 +1,32 @@
+{
+  "code": "OK",
+  "facts": {
+    "blender": {
+      "checked": [
+        "PATH/blender.exe",
+        "PATH/blender",
+        "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\blender.exe"
+      ],
+      "digest": "blake3:60722297b1e04a8d01540e8b9ee0ee6618d816171346f22494e3d03a5b97049f",
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\blender.exe",
+      "rule": "Steam library Blender",
+      "version": "Blender 5.4.0 Alpha"
+    },
+    "exit": 0,
+    "function": "forge/modeldoc.py:257 render-meshes, :318 body-groups",
+    "import": "MODELDOC_OK C:\\Users/ala/Documents/deadlock-model-forge\\forge\\modeldoc.py 33",
+    "meshes_rendered": 0,
+    "stderr_tail": [],
+    "stdout_tail": [
+      "Blender quit",
+      "",
+      "Blender 5.4.0 Alpha (hash c95219e309ac built 2026-11-21 02:45:06)",
+      "MODELDOC_OK C:\\Users/ala/Documents/deadlock-model-forge\\forge\\modeldoc.py 33"
+    ],
+    "version": "Blender 5.4.0 Alpha",
+    "why": "no compiled model document was chosen: step 2 selected a source addon, and extraction is that step's own function (forge/live.py:727 model.extract), which needs the resolved s2v CLI on a VPK"
+  },
+  "name": "READ MODELDOC",
+  "schema": "bridge.step/1",
+  "step": 3
+}

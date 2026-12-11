@@ -8,6 +8,7 @@ mod roster;
 mod steps;
 mod steps_run;
 mod still;
+mod tools;
 
 use std::sync::Arc;
 use std::time::Instant;
