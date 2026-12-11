@@ -2,129 +2,41 @@
   "schema": "deadlock-model-forge-bridge.page/1",
   "title": "Model Forge Bridge",
   "theme": "#0c0e11",
-  "styles": [
-    "controls.css",
-    "bridge.css"
-  ],
+  "styles": ["controls.css", "bridge.css"],
   "header": {
     "title": "Model Forge Bridge",
-    "state": "reading the forge status",
+    "state": "forge status not read",
     "actions": [
       {
         "kind": "button",
         "id": "run",
         "class": "popit-button surface",
-        "title": "The forge must be installed in the Blender instance before this page offers a port",
+        "title": "Start a port",
         "label": "Start a port"
       }
     ]
   },
   "blocks": [
-    {
-      "type": "heading",
-      "text": "A porter that names its cost"
-    },
-    {
-      "type": "paragraph",
-      "text": "This page is the companion to the model forge. It ports a hero and a mod body through extract, import, map, solve and compile. It does no work of its own. Every step runs headless through the family dev kit, and every write carries a ticket."
-    },
-    {
-      "type": "paragraph",
-      "text": "The page refuses when the forge is not installed in the Blender instance this bridge names. It reads the status the bridge writes with --forge-probe. It does not offer a run it cannot finish."
-    },
-    {
-      "type": "table",
-      "heading": "What the last run measured",
-      "columns": [
-        "stage",
-        "result",
-        "identity"
-      ],
-      "rows": [
-        [
-          "content views",
-          "56 projects 56/56, 223 models 223/223, 223 material rows 42/223, 223 clip rows 3/223",
-          "blake3:6ad8d10172b7490694e0febf6d02f8f677c135b5ac14672d3be3edeb10860ece"
-        ],
-        [
-          "hero chain",
-          "63 bones, body dmx 9081294 bytes, Blender 5.4.0 Alpha",
-          "blake3:36a66b6a576bd50e34adac9141ff2637babc2d7d47fd0076690db791a76d82fd"
-        ],
-        [
-          "mod bind",
-          "42 of 209 mod bones mapped, 192097 vertices weighted, 0 unweighted",
-          "blake3:7bd01bd6ac1099da09a65388ef0f1e0afe544ac4ac52beca015eb1962331245e"
-        ],
-        [
-          "rule set",
-          "174 rows, 7 offers, 1 decision kept",
-          "blake3:63e9f0733e3eb2acc0bc3d5dbbd005ba35dae9f96c403b52f5239065446cec84"
-        ],
-        [
-          "stage compile",
-          "returncode 0, 1 compiled, 0 failed, 0 skipped, 0m:01s",
-          "blake3:73e8e2d6162261c4dae58b3d7a6bf465933c00d2084f71fbe85ecab98b7e717e"
-        ]
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "One refusal still stands"
-    },
-    {
-      "type": "paragraph",
-      "text": "The compiled stage still asks for a material that is absent: vindicta_headv2.vmat. The compiler reports it and does not fail. A mesh without its material is a visible fault, so it is written here rather than left out."
-    },
+    { "type": "identity", "heading": "Last run", "ids": ["rows"] },
     {
       "type": "actions",
       "items": [
-        {
-          "label": "The forge this page ports for",
-          "href": "https://github.com/alacripose/deadlock-model-forge"
-        },
-        {
-          "label": "This bridge",
-          "href": "https://github.com/alacripose/deadlock-model-forge-bridge"
-        }
+        { "label": "forge", "href": "https://github.com/alacripose/deadlock-model-forge" },
+        { "label": "bridge", "href": "https://github.com/alacripose/deadlock-model-forge-bridge" }
       ]
     },
-    {
-      "type": "noscript",
-      "text": "This page reads forge-status.json with a script. Without a script it cannot learn whether the forge is installed, so it does not offer a port."
-    }
+    { "type": "noscript", "text": "no status read without a script" }
   ],
   "scripts": [
-    {
-      "src": "contour.js"
-    },
-    {
-      "src": "contour-boot.js",
-      "module": true
-    },
-    {
-      "src": "contour-audit.js",
-      "module": true
-    },
-    {
-      "src": "forge-gate.js",
-      "module": true
-    }
+    { "src": "contour.js" },
+    { "src": "contour-boot.js", "module": true },
+    { "src": "contour-audit.js", "module": true },
+    { "src": "forge-gate.js", "module": true }
   ],
   "footer": {
     "spans": [
-      {
-        "id": "forge",
-        "class": "mono",
-        "title": "What the bridge wrote with --forge-probe",
-        "text": "forge status not read"
-      },
-      {
-        "id": "digest",
-        "class": "mono",
-        "title": "The digest of the status file that was read",
-        "text": "no digest"
-      }
+      { "id": "forge", "class": "mono", "title": "forge probe", "text": "forge status not read" },
+      { "id": "digest", "class": "mono", "title": "digest source", "text": "digests in data" }
     ]
   }
 }

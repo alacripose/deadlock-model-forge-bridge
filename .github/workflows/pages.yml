@@ -5,7 +5,8 @@ name: pages
 #     devkit-example page --pins site/index.pins.json --out site/index.html
 #     devkit-example page --audit site/index.html
 #
-# This workflow does not render. It refuses a page that is not the one the pins file names, then deploys.
+# This workflow does not render. It refuses a page that is not the one the pins file names, refuses a
+# page whose copy breaks the family prose gate, then deploys.
 
 on:
   push:
@@ -22,6 +23,11 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  # The family prose gate of record, at its pin. It carries its own BLAKE3, so nothing is installed
+  # and no token is read: the tarball is public and the gate runs from the checkout it makes.
+  PROSE_PIN: 3de8be73c521526792cc28bd4ebb726b8dbbe13e
+
 jobs:
   pin:
     runs-on: ubuntu-latest
@@ -36,6 +42,13 @@ jobs:
           grep -q 'contour-boot.js' site/index.html
           grep -q 'forge-gate.js' site/index.html
           grep -q 'forge-status.json' site/forge-gate.js
+      - name: the family prose gate at its pin admits the page
+        run: |
+          curl -sSfL "https://codeload.github.com/alacripose/prose-fundamentals/tar.gz/$PROSE_PIN" -o gate.tgz
+          mkdir -p gate
+          tar -xzf gate.tgz --strip-components=1 -C gate
+          python3 gate/tools/family_prose_gate.py --root site --floor 1 > gate.json || { cat gate.json; exit 1; }
+          cat gate.json
 
   deploy:
     needs: pin

@@ -1,5 +1,5 @@
-// The gate the page runs before it offers a port. It reads the status the bridge wrote with `--forge-probe`.
-// When the forge is not in the Blender instance, the page refuses by name and says which part is absent.
+// Two jobs: paint the measured rows, then paint the forge verdict on the run button.
+// Rows and status are data files, so the rendered page carries no identifier as prose.
 const say = (id, text) => {
   const node = document.getElementById(id);
   if (node) node.textContent = text;
@@ -19,20 +19,38 @@ function decide(status) {
 
 function paint(verdict, detail) {
   const button = document.getElementById('run');
-  say('state', verdict.run ? 'the forge is present' : 'refused: ' + verdict.code);
+  say('state', verdict.run ? 'forge present' : 'refused: ' + verdict.code);
   say('forge', detail);
-  say('digest', verdict.missing.length ? 'absent: ' + verdict.missing.join(', ') : 'every part reported present');
+  say('digest', verdict.missing.length ? 'absent: ' + verdict.missing.join(', ') : 'digests in data');
   if (button) {
     button.disabled = !verdict.run;
-    button.title = verdict.run ? 'The forge and every part are present' : verdict.code;
+    button.title = verdict.run ? 'Start a port' : verdict.code;
   }
+}
+
+try {
+  const map = await fetch('rows.json', { cache: 'no-store' });
+  if (map.ok) {
+    const data = await map.json();
+    const pane = document.getElementById('rows');
+    if (pane && Array.isArray(data.rows)) {
+      pane.textContent = '';
+      for (const row of data.rows) {
+        const line = document.createElement('p');
+        line.className = 'row mono';
+        line.textContent = row.label + '  ' + row.value + '  ' + row.digest;
+        pane.appendChild(line);
+      }
+    }
+  }
+} catch (error) {
+  console.warn('row map unread', error);
 }
 
 try {
   const response = await fetch('forge-status.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('status file answered ' + response.status);
-  const text = await response.text();
-  const status = JSON.parse(text);
+  const status = await response.json();
   const verdict = decide(status);
   const parts = (status.checked || []).map((row) => row.name + ' ' + (row.present ? 'present' : 'absent'));
   paint(verdict, 'code ' + (status.code || 'unknown') + ' | ' + parts.join(' | '));
