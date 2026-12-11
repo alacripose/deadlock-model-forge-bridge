@@ -110,6 +110,45 @@ def main() -> int:
         )
         facts["manifest_source"] = "written by the bridge after the stage refusal"
 
+    # The document the compiler reads is a KV3 modeldoc, not the DMX. The extracted `hornet.vmdl` carries the
+    # DmeModel bytes, and `resourcecompiler` refused it by name:
+    #   RESOURCE COMPILE ERROR: Load error: Failed to load document kv3 data: Unable to determine buffer
+    # A modeldoc names its mesh file; the mesh stays beside it as hornet_body.dmx.
+    modeldoc = "\n".join([
+        '<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc28:version{fb63b6ca-f435-4aa0-a2c7-c66ddc651dca} -->',
+        '{',
+        '\trootNode = ',
+        '\t{',
+        '\t\t_class = "RootNode"',
+        '\t\tchildren = ',
+        '\t\t[',
+        '\t\t\t{',
+        '\t\t\t\t_class = "BoneMarkupList"',
+        '\t\t\t\tchildren = [  ]',
+        '\t\t\t\tbone_cull_type = "None"',
+        '\t\t\t},',
+        '\t\t\t{',
+        '\t\t\t\t_class = "RenderMeshList"',
+        '\t\t\t\tchildren = ',
+        '\t\t\t\t[',
+        '\t\t\t\t\t{',
+        '\t\t\t\t\t\t_class = "RenderMeshFile"',
+        '\t\t\t\t\t\tname = "hornet_body"',
+        '\t\t\t\t\t\tfilename = "models/heroes_staging/hornet_v3/hornet_body.dmx"',
+        '\t\t\t\t\t},',
+        '\t\t\t\t]',
+        '\t\t\t},',
+        '\t\t]',
+        '\t}',
+        '}',
+        '',
+    ])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(modeldoc, encoding="utf-8")
+    facts["modeldoc"] = {"path": str(target), "bytes": target.stat().st_size,
+                          "format": "kv3 text modeldoc28", "mesh": "hornet_body.dmx"}
+
+
     manifest = (STAGE / "content/citadel_addons" / ADDON / "stage.json").resolve()
     facts["manifest"] = str(manifest)
     if not manifest.is_file():

@@ -1,0 +1,23 @@
+{
+  "blender_home": "tools/blender-home",
+  "checked": [
+    {
+      "name": "forge-root",
+      "path": "C:/Users/ala/Documents/deadlock-model-forge",
+      "present": true
+    },
+    {
+      "name": "hero-retarget-workbench",
+      "path": "C:/Users/ala/Documents/deadlock-model-forge/blender/hero_retarget_workbench",
+      "present": true
+    },
+    {
+      "name": "pulse-src-ops",
+      "path": "tools/blender-home\\extensions/user_default/pulse_src_ops",
+      "present": true
+    }
+  ],
+  "code": "forge-installed",
+  "installed": true,
+  "schema": "bridge.forge-status/1"
+}

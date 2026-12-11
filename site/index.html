@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Model Forge Bridge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #12141a; color: #e8e6e1; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; }
+  p.lead { color: #a9a6a0; margin-top: 0; }
+  section { border: 1px solid #2a2e38; border-radius: .75rem; padding: 1.25rem; margin: 1.5rem 0; }
+  code, pre { font-family: ui-monospace, monospace; }
+  pre { background: #0b0d12; padding: .75rem; border-radius: .5rem; overflow-x: auto; }
+  #verdict[data-state="refused"] { border-color: #7a2c2c; background: #1c1113; }
+  #verdict[data-state="ready"] { border-color: #2c5f3a; background: #101a13; }
+  ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+  button { font: inherit; padding: .5rem 1rem; border-radius: .5rem; border: 1px solid #3a404e; background: #1b2029; color: inherit; }
+  button[disabled] { opacity: .45; cursor: not-allowed; }
+  .small { color: #8b8880; font-size: .875rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Model Forge Bridge</h1>
+  <p class="lead">A companion page for the model forge. It ports a hero and a mod body through extract, import, map, solve and compile. It does no work of its own.</p>
+
+  <section id="verdict" data-state="unknown">
+    <h2 id="verdict-title">Checking the forge</h2>
+    <p id="verdict-reason">Reading the status the bridge wrote.</p>
+    <ul id="verdict-missing"></ul>
+    <p><button id="run" disabled>Start a port</button></p>
+  </section>
+
+  <section>
+    <h2>What it needs</h2>
+    <p>The forge must be installed in the Blender instance this bridge names. The page reads <code>forge-status.json</code>, which the bridge writes with <code>--forge-probe</code>.</p>
+    <pre>cargo run --release -- --forge-probe</pre>
+    <p class="small">When the forge is absent, the page refuses. It does not offer a run it cannot finish.</p>
+  </section>
+
+  <section>
+    <h2>The proof</h2>
+    <p>The compile that this bridge drove, on the hornet stage, through the CSDK compiler:</p>
+    <pre>returncode 0
+1 compiled, 0 failed, 0 skipped, 0m:01s
+hornet.vmdl_c  1194655 bytes  blake3:73e8e2d6...</pre>
+    <p class="small">Mesh 'hornet_body' still references a missing material 'vindicta_headv2.vmat'. The compiler reports it and does not fail.</p>
+  </section>
+</main>
+<script type="module">
+import { decide } from './forge-gate.js';
+const panel = document.getElementById('verdict');
+const title = document.getElementById('verdict-title');
+const reason = document.getElementById('verdict-reason');
+const list = document.getElementById('verdict-missing');
+const run = document.getElementById('run');
+try {
+  const response = await fetch('forge-status.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('status ' + response.status);
+  const verdict = decide(await response.json());
+  panel.dataset.state = verdict.run ? 'ready' : 'refused';
+  title.textContent = verdict.run ? 'The forge is present' : 'Refused: ' + verdict.code;
+  reason.textContent = verdict.reason;
+  for (const name of verdict.missing) {
+    const item = document.createElement('li');
+    item.textContent = 'absent: ' + name;
+    list.append(item);
+  }
+  run.disabled = !verdict.run;
+  run.title = verdict.run ? '' : verdict.code;
+} catch (error) {
+  panel.dataset.state = 'refused';
+  title.textContent = 'Refused: forge-status-unreadable';
+  reason.textContent = String(error && error.message ? error.message : error);
+  run.disabled = true;
+}
+</script>
+</body>
+</html>
