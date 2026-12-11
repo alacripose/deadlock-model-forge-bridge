@@ -1,81 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Model Forge Bridge</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  :root { color-scheme: dark; }
-  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #12141a; color: #e8e6e1; }
-  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
-  h1 { font-size: 2rem; margin: 0 0 .25rem; }
-  p.lead { color: #a9a6a0; margin-top: 0; }
-  section { border: 1px solid #2a2e38; border-radius: .75rem; padding: 1.25rem; margin: 1.5rem 0; }
-  code, pre { font-family: ui-monospace, monospace; }
-  pre { background: #0b0d12; padding: .75rem; border-radius: .5rem; overflow-x: auto; }
-  #verdict[data-state="refused"] { border-color: #7a2c2c; background: #1c1113; }
-  #verdict[data-state="ready"] { border-color: #2c5f3a; background: #101a13; }
-  ul { margin: .5rem 0 0; padding-left: 1.25rem; }
-  button { font: inherit; padding: .5rem 1rem; border-radius: .5rem; border: 1px solid #3a404e; background: #1b2029; color: inherit; }
-  button[disabled] { opacity: .45; cursor: not-allowed; }
-  .small { color: #8b8880; font-size: .875rem; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0e11">
+  <title>Model Forge Bridge</title>
+  <link rel="stylesheet" href="./controls.css">
+  <link rel="stylesheet" href="./bridge.css">
 </head>
 <body>
-<main>
-  <h1>Model Forge Bridge</h1>
-  <p class="lead">A companion page for the model forge. It ports a hero and a mod body through extract, import, map, solve and compile. It does no work of its own.</p>
+  <header class="bar surface" data-contour="card">
+    <div class="mark surface" data-contour="card" aria-hidden="true"></div>
+    <div class="title">
+      <h1>Model Forge Bridge</h1>
+      <p id="state" class="state">reading the forge status</p>
+    </div>
+    <button id="run" class="popit-button surface" data-contour="card" type="button" title="The forge must be installed in the Blender instance before this page offers a port">Start a port</button>
+  </header>
 
-  <section id="verdict" data-state="unknown">
-    <h2 id="verdict-title">Checking the forge</h2>
-    <p id="verdict-reason">Reading the status the bridge wrote.</p>
-    <ul id="verdict-missing"></ul>
-    <p><button id="run" disabled>Start a port</button></p>
-  </section>
+  <main class="steps surface" data-contour="card">
+    <h2>A porter that names its cost</h2>
+    <p>This page is the companion to the model forge. It ports a hero and a mod body through extract, import, map, solve and compile. It does no work of its own. Every step runs headless through the family dev kit, and every write carries a ticket.</p>
+    <p>The page refuses when the forge is not installed in the Blender instance this bridge names. It reads the status the bridge writes with --forge-probe. It does not offer a run it cannot finish.</p>
+    <h2>What the last run measured</h2>
+    <div class="scroll surface" data-contour="card">
+      <table>
+        <thead><tr><th>stage</th><th>result</th><th>identity</th></tr></thead>
+        <tbody>
+          <tr><td>content views</td><td>56 projects 56/56, 223 models 223/223, 223 material rows 42/223, 223 clip rows 3/223</td><td>blake3:6ad8d10172b7490694e0febf6d02f8f677c135b5ac14672d3be3edeb10860ece</td></tr>
+          <tr><td>hero chain</td><td>63 bones, body dmx 9081294 bytes, Blender 5.4.0 Alpha</td><td>blake3:36a66b6a576bd50e34adac9141ff2637babc2d7d47fd0076690db791a76d82fd</td></tr>
+          <tr><td>mod bind</td><td>42 of 209 mod bones mapped, 192097 vertices weighted, 0 unweighted</td><td>blake3:7bd01bd6ac1099da09a65388ef0f1e0afe544ac4ac52beca015eb1962331245e</td></tr>
+          <tr><td>rule set</td><td>174 rows, 7 offers, 1 decision kept</td><td>blake3:63e9f0733e3eb2acc0bc3d5dbbd005ba35dae9f96c403b52f5239065446cec84</td></tr>
+          <tr><td>stage compile</td><td>returncode 0, 1 compiled, 0 failed, 0 skipped, 0m:01s</td><td>blake3:73e8e2d6162261c4dae58b3d7a6bf465933c00d2084f71fbe85ecab98b7e717e</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>One refusal still stands</h2>
+    <p>The compiled stage still asks for a material that is absent: vindicta_headv2.vmat. The compiler reports it and does not fail. A mesh without its material is a visible fault, so it is written here rather than left out.</p>
+    <div class="act">
+      <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-model-forge"><span>The forge this page ports for</span></a>
+      <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-model-forge-bridge"><span>This bridge</span></a>
+    </div>
+    <noscript>
+      This page reads forge-status.json with a script. Without a script it cannot learn whether the forge is installed, so it does not offer a port.
+    </noscript>
+  </main>
 
-  <section>
-    <h2>What it needs</h2>
-    <p>The forge must be installed in the Blender instance this bridge names. The page reads <code>forge-status.json</code>, which the bridge writes with <code>--forge-probe</code>.</p>
-    <pre>cargo run --release -- --forge-probe</pre>
-    <p class="small">When the forge is absent, the page refuses. It does not offer a run it cannot finish.</p>
-  </section>
-
-  <section>
-    <h2>The proof</h2>
-    <p>The compile that this bridge drove, on the hornet stage, through the CSDK compiler:</p>
-    <pre>returncode 0
-1 compiled, 0 failed, 0 skipped, 0m:01s
-hornet.vmdl_c  1194655 bytes  blake3:73e8e2d6...</pre>
-    <p class="small">Mesh 'hornet_body' still references a missing material 'vindicta_headv2.vmat'. The compiler reports it and does not fail.</p>
-  </section>
-</main>
-<script type="module">
-import { decide } from './forge-gate.js';
-const panel = document.getElementById('verdict');
-const title = document.getElementById('verdict-title');
-const reason = document.getElementById('verdict-reason');
-const list = document.getElementById('verdict-missing');
-const run = document.getElementById('run');
-try {
-  const response = await fetch('forge-status.json', { cache: 'no-store' });
-  if (!response.ok) throw new Error('status ' + response.status);
-  const verdict = decide(await response.json());
-  panel.dataset.state = verdict.run ? 'ready' : 'refused';
-  title.textContent = verdict.run ? 'The forge is present' : 'Refused: ' + verdict.code;
-  reason.textContent = verdict.reason;
-  for (const name of verdict.missing) {
-    const item = document.createElement('li');
-    item.textContent = 'absent: ' + name;
-    list.append(item);
-  }
-  run.disabled = !verdict.run;
-  run.title = verdict.run ? '' : verdict.code;
-} catch (error) {
-  panel.dataset.state = 'refused';
-  title.textContent = 'Refused: forge-status-unreadable';
-  reason.textContent = String(error && error.message ? error.message : error);
-  run.disabled = true;
-}
-</script>
+  <script src="./contour.js"></script>
+  <script type="module" src="./contour-boot.js"></script>
+  <script type="module" src="./contour-audit.js"></script>
+  <script type="module" src="./forge-gate.js"></script>
 </body>
 </html>

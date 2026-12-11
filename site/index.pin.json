@@ -1,0 +1,7 @@
+{
+  "schema": "deadlock-model-forge-bridge.page-pin/1",
+  "page": "blake3:abf7dc41a5bdc72fb7bc159924423dd76e8bd5e846e226eb140145b7a4dbe124",
+  "pins": "blake3:ddd3a829a7e08bf6b6fa28dacf5cff51538342af84713c95d18e747453c623dd",
+  "generated_by": "devkit-example page --pins site/index.pins.json --out site/index.html",
+  "audited_by": "devkit-example page --audit site/index.html"
+}

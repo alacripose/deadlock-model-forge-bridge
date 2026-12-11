@@ -1,0 +1,36 @@
+/* The page-local sheet. The family look comes from controls.css; this file only sets the two things a
+   status page needs: a wide enough table and a disabled button that still reads. */
+body {
+  margin: 0;
+}
+
+main.steps {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+td:last-child {
+  font-family: ui-monospace, "IBM Plex Mono", monospace;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

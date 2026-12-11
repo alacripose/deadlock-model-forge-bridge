@@ -15,6 +15,12 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 blake3 = "1"
 
+# **The pages pin check, as its own executable.** The page is rendered by the family dev kit; this binary only
+# refuses a page that is not the one its pins file names, so the workflow has no renderer of its own to drift from.
+[[bin]]
+name = "page-pin"
+path = "src/bin/page_pin.rs"
+
 [profile.release]
 opt-level = 2
 strip = true

@@ -1,8 +1,16 @@
 name: pages
 
+# The page is not authored here. It is rendered by the family dev kit from site/index.pins.json:
+#
+#     devkit-example page --pins site/index.pins.json --out site/index.html
+#     devkit-example page --audit site/index.html
+#
+# This workflow does not render. It refuses a page that is not the one the pins file names, then deploys.
+
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -15,7 +23,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: the page is the one its pins file names
+        run: cargo run --release --bin page-pin -- site/index.html site/index.pin.json
+      - name: the page carries the family contour and the forge gate
+        run: |
+          grep -q 'controls.css' site/index.html
+          grep -q 'contour-boot.js' site/index.html
+          grep -q 'forge-gate.js' site/index.html
+          grep -q 'forge-status.json' site/forge-gate.js
+
   deploy:
+    needs: pin
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
