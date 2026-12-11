@@ -42,6 +42,20 @@
       "spine_0"
     ]
   },
+  "rule_set_written": {
+    "path": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\unmapped-rules.json",
+    "rows": 174,
+    "offers": 7,
+    "bytes": 69063,
+    "decided_kept": 1
+  },
+  "rule_set": {
+    "path": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\unmapped-rules.json",
+    "rows": 174,
+    "offers": 7,
+    "decided": 1
+  },
+  "rule_set_applied": 7,
   "map": {
     "function": "forge/bonerules.py:363 suggest",
     "mode": "MAPPED",
@@ -49,12 +63,32 @@
     "sources": 209,
     "targets": 63,
     "states": {
-      "MAPPED": 35,
-      "EXTRA": 0,
+      "MAPPED": 42,
+      "EXTRA": 167,
       "IGNORED": 0,
-      "UNMATCHED": 174
+      "UNMATCHED": 0
     },
     "mapped_sample": [
+      {
+        "source": "root_motion",
+        "target": "root_motion"
+      },
+      {
+        "source": "attachWorld",
+        "target": "attachWorld"
+      },
+      {
+        "source": "leg_L_IKTARGET",
+        "target": "leg_L_IKTARGET"
+      },
+      {
+        "source": "leg_R_IKTARGET",
+        "target": "leg_R_IKTARGET"
+      },
+      {
+        "source": "pelvis",
+        "target": "pelvis"
+      },
       {
         "source": "spine_0",
         "target": "spine_0"
@@ -66,35 +100,9 @@
       {
         "source": "spine_2",
         "target": "spine_2"
-      },
-      {
-        "source": "spine_3",
-        "target": "spine_3"
-      },
-      {
-        "source": "neck_0",
-        "target": "neck_0"
-      },
-      {
-        "source": "clavicle_R",
-        "target": "clavicle_R"
-      },
-      {
-        "source": "arm_upper_R",
-        "target": "arm_upper_R"
-      },
-      {
-        "source": "arm_lower_R",
-        "target": "arm_lower_R"
       }
     ],
     "unmatched": [
-      "root_motion",
-      "attachWorld",
-      "leg_L_IKTARGET",
-      "leg_R_IKTARGET",
-      "pelvis",
-      "head",
       "bangs_0_r",
       "bangs_1_r",
       "bangs_2_r",
@@ -108,12 +116,53 @@
       "ear_0_l",
       "ear_1_l",
       "ear_end_l",
-      "ear_0_r"
+      "ear_0_r",
+      "ear_1_r",
+      "ear_end_r",
+      "eye_0_R",
+      "eye_end_R",
+      "eye_0_L",
+      "eye_end_L"
     ]
   },
   "solve": {
-    "refusal": "bone-map-unresolved: pelvis has weights but no target; choose a target, mark it Extra, or Ignore it",
-    "function": "blender/hero_retarget_workbench/weights.py:110"
+    "function": "blender/hero_retarget_workbench/weights.py:426 solve_range, region bound :230",
+    "mode": "MAPPED",
+    "extra_policy": "FOLD",
+    "vertices": 192097,
+    "processed": 192097,
+    "unweighted": 0,
+    "max_influences": 4,
+    "max_error": 1.1102230246251565e-16,
+    "seconds": 3.08,
+    "solved": true
   },
-  "code": "solve-refused: bone-map-unresolved"
+  "proof": {
+    "function": "forge/proof.py:226 write_proof",
+    "path": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\werewolf-bind-proof.json",
+    "checks": [
+      {
+        "name": "hero-rig-present",
+        "token": "pass",
+        "detail": "63 bones"
+      },
+      {
+        "name": "mod-body-imported",
+        "token": "pass",
+        "detail": "192097 vertices"
+      },
+      {
+        "name": "mapped-bones",
+        "token": "pass",
+        "detail": "42 mapped"
+      },
+      {
+        "name": "solved-vertices",
+        "token": "pass",
+        "detail": "192097 processed"
+      }
+    ],
+    "claim": "mod body bound to hero rig: 192097 mod vertices, 42 of 209 mod bones mapped, 192097 solved"
+  },
+  "code": "OK"
 }

@@ -1,885 +1,1235 @@
 {
-  "schema": "bridge.rule-set/2",
+  "schema": "bridge.rule-set/3",
   "hero": "hero_hornet",
   "mod": "weref_content/werewolf",
   "source": "reports/steps/chain/bind-facts.json",
-  "model": "F:/mods/weref_content/models/heroes_wip/werewolf/werewolf.vmdl",
+  "model": "F:\\mods\\weref_content\\models\\heroes_wip\\werewolf\\werewolf.vmdl",
   "rules": 20,
   "sources": 209,
   "targets": 63,
   "mapped": 35,
   "count": 174,
+  "offers": 7,
   "code": "OK",
   "rows": [
     {
       "bone": "root_motion",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "root_motion",
+      "offer_rule": "same-name",
+      "proposed_state": "MAPPED",
+      "evidence": "`root_motion` offers `root_motion` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
     },
     {
       "bone": "attachWorld",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "attachWorld",
+      "offer_rule": "same-name",
+      "proposed_state": "MAPPED",
+      "evidence": "`attachWorld` offers `attachWorld` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
     },
     {
       "bone": "leg_L_IKTARGET",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "leg_L_IKTARGET",
+      "offer_rule": "same-name",
+      "proposed_state": "MAPPED",
+      "evidence": "`leg_L_IKTARGET` offers `leg_L_IKTARGET` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
     },
     {
       "bone": "leg_R_IKTARGET",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "leg_R_IKTARGET",
+      "offer_rule": "same-name",
+      "proposed_state": "MAPPED",
+      "evidence": "`leg_R_IKTARGET` offers `leg_R_IKTARGET` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
     },
     {
       "bone": "pelvis",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "same-name",
+      "proposed_state": "MAPPED",
+      "evidence": "`pelvis` offers `pelvis` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not",
+      "decided": "MAPPED"
     },
     {
       "bone": "head",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "same-name",
+      "proposed_state": "MAPPED",
+      "evidence": "`head` offers `head` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_0_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bangs_1_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bangs_2_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bangs_end_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bangs_0_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bangs_1_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bangs_2_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bangs_end_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "backhair_vol_fix_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "backhair_vol_fix_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "ear_0_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "ear_1_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "ear_end_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "ear_0_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "ear_1_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "ear_end_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "eye_0_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "eye_end_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "eye_0_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "eye_end_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "head_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "neck_0_TWIST",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_d_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_d_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_d_2",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_d_3",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_d_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "pendant_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "pendant_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "pendant_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "attachHand_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_thumb_1_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_thumb_2_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_thumb_end_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_meta_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_0_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_1_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_2_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_end_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_meta_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_0_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_1_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_2_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_end_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_middle_end_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_index_0_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_index_1_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_index_2_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_index_end_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hand_end_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "weapon_target_hand_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "arm_lower_R_TWIST",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "arm_lower_R_TWIST1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_c_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_c_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_c_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "arm_upper_R_TWIST",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "arm_upper_R_TWIST1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "clavicle_NOTWIST_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_0_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_1_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_2_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_3_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_end_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_thumb_1_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_thumb_2_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_thumb_end_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_meta_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_0_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_1_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_2_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_ring_end_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_meta_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_0_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_1_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_2_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_pinky_end_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_middle_end_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_index_0_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_index_1_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_index_2_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "finger_index_end_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hand_end_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "weapon_target_hand_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "attachHand_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "arm_lower_L_TWIST",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "arm_lower_L_TWIST1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "arm_upper_L_TWIST",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "arm_upper_L_TWIST1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "clavicle_NOTWIST_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_0_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_1_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_2_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_3_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_front_end_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_a_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_a_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_a_2",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_a_3",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_a_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_b_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_b_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_b_2",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_b_3",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_b_4",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_b_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_c_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_c_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_c_2",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_c_3",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_c_4",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "hair_back_c_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "scapulaAimUp_JNT",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "jacket_flap_0_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "jacket_flap_end_l",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "jacket_flap_0_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "jacket_flap_end_r",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_b_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_b_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_b_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "scapulaAimAt_R_JNT",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "scapulaAimAt_L_JNT",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "carry_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "carry_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_a_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_a_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "zip_pull_a_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "ball_end_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "attachFoot_R",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "leg_upper_R_TWIST",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "cuffs_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "cuffs_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "cuffs_2",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "cuffs_3",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "cuffs_4",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "cuffs_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "old_cuffs_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "old_cuffs_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "old_cuffs_2",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "old_cuffs_3",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "old_cuffs_4",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "old_cuffs_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "leg_upper_R_TWIST1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "ball_end_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "attachFoot_L",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "leg_upper_L_TWIST",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "leg_upper_L_TWIST1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "tail_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "tail_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "tail_2",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "tail_3",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "tail_4",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "tail_5",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "tail_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bolas_0",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bolas_1",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bolas_2",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bolas_3",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bolas_4",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "bolas_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "weaponPivot",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "weapon",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "muzzle_fx",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "muzzle_fx",
+      "offer_rule": "same-name",
+      "proposed_state": "MAPPED",
+      "evidence": "`muzzle_fx` offers `muzzle_fx` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
     },
     {
       "bone": "reload_handle",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "reload_handle_end",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "weaponTip",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "weaponEnd",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     },
     {
       "bone": "weaponAimIntent",
+      "target": "",
+      "offer_rule": "none",
       "proposed_state": "EXTRA",
-      "evidence": "mod side (weref_content/werewolf, 209 bones) offered to the hero rig (63 bones): none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
     }
   ]
 }

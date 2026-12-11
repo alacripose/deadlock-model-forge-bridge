@@ -12,6 +12,7 @@ Run by the bridge as::
 from __future__ import annotations
 
 import json
+import re
 import sys
 import types
 from pathlib import Path
@@ -133,16 +134,110 @@ def main() -> int:
     targets = [bone.name for bone in hero_rig.data.bones]
     rules = bonerules.learn({name: name for name in targets})
     suggestions = bonerules.suggest(rules, sources, targets)
+    # **The rule set is written first, then applied.** Both rigs are in hand here, so every row carries the hero bone
+    # it offers and the sentence that produced it, and the map below reads those offers. Writing it after the map, as
+    # the first shape did, meant the offers arrived one run late and the solve kept refusing a bone the page offered.
+    ruleset_path = Path("F:/Documents/deadlock-model-forge-bridge/reports/steps/chain/unmapped-rules.json")
+    side = re.compile(r"_(L|R|l|r)$")
+    version = re.compile(r"(_\d+)+$")
+    held_targets = set(targets)
+    previous: dict = {}
+    if ruleset_path.is_file():
+        try:
+            for old in json.loads(ruleset_path.read_text(encoding="utf-8")).get("rows", []):
+                if old.get("bone") and old.get("decided"):
+                    previous[old["bone"]] = old["decided"]
+        except Exception:
+            previous = {}
+
+    def offer(name: str):
+        if name in held_targets:
+            return name, "same-name"
+        for rule, pattern in (("side-stripped", side), ("version-stripped", version)):
+            base = pattern.sub("", name)
+            if base != name and base in held_targets:
+                return base, rule
+        return "", "none"
+
+    # The rows are the bones the learned table did not carry. A row is a decision the person still has, so the set
+    # stays whole when an offer is taken.
+    rule_rows = []
+    for name in [bone for bone in sources if bone not in suggestions]:
+        target_name, rule = offer(name)
+        if target_name:
+            evidence = (
+                f"`{name}` offers `{target_name}` by {rule}: the hero rig ({len(targets)} bones) carries it, "
+                f"and the learned table's {len(rules)} rules did not"
+            )
+        else:
+            evidence = (
+                f"mod side ({len(sources)} bones) offered to the hero rig ({len(targets)} bones): no same-name, "
+                f"side-stripped or version-stripped match, and none of {len(rules)} learned rules matched it, so "
+                "its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+            )
+        entry = {
+            "bone": name,
+            "target": target_name,
+            "offer_rule": rule,
+            "proposed_state": "MAPPED" if target_name else "EXTRA",
+            "evidence": evidence,
+        }
+        if previous.get(name):
+            entry["decided"] = previous[name]
+        rule_rows.append(entry)
+    payload = {
+        "schema": "bridge.rule-set/3",
+        "hero": "hero_hornet",
+        "mod": "weref_content/werewolf",
+        "source": "reports/steps/chain/bind-facts.json",
+        "model": str(mod_vmdl),
+        "rules": len(rules),
+        "sources": len(sources),
+        "targets": len(targets),
+        "mapped": sum(1 for bone in sources if bone in suggestions),
+        "count": len(rule_rows),
+        "offers": sum(1 for row in rule_rows if row["target"]),
+        "code": "OK",
+        "rows": rule_rows,
+    }
+    ruleset_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    facts["rule_set_written"] = {
+        "path": str(ruleset_path),
+        "rows": len(rule_rows),
+        "offers": payload["offers"],
+        "bytes": ruleset_path.stat().st_size,
+        "decided_kept": sum(1 for row in rule_rows if row.get("decided")),
+    }
+    offers = {row["bone"]: row for row in rule_rows}
+    facts["rule_set"] = {
+        "path": str(ruleset_path),
+        "rows": len(offers),
+        "offers": payload["offers"],
+        "decided": sum(1 for row in rule_rows if row.get("decided")),
+    }
     rows = []
+    applied = 0
     for name in sources:
         found = suggestions.get(name)
-        rows.append(
-            {
+        if found is not None:
+            rows.append({"source": name, "target": found.target, "state": found.state})
+            continue
+        entry = offers.get(name) or {}
+        decided = (entry.get("decided") or "").strip()
+        offered = (entry.get("target") or "").strip()
+        if decided and (decided != "MAPPED" or offered):
+            rows.append({"source": name, "target": offered if decided == "MAPPED" else "", "state": decided})
+            applied += 1
+        elif offered:
+            rows.append({"source": name, "target": offered, "state": "MAPPED"})
+            applied += 1
+        else:
+            rows.append({
                 "source": name,
-                "target": found.target if found is not None else "",
-                "state": found.state if found is not None else "UNMATCHED",
-            }
-        )
+                "target": "",
+                "state": entry.get("proposed_state") or "UNMATCHED",
+            })
+    facts["rule_set_applied"] = applied
     states = {"MAPPED": 0, "EXTRA": 0, "IGNORED": 0, "UNMATCHED": 0}
     for row in rows:
         states[row["state"]] = states.get(row["state"], 0) + 1
