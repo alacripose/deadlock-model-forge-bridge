@@ -553,9 +553,8 @@ impl App {
                 );
             }
             // The bars: the row's own numbers, scaled against the largest in this view.
-            let bars = tile.bars.len().min(4);
-            for bar in 0..bars {
-                let value = (tile.bars[bar] / largest).clamp(0.0, 1.0);
+            for (bar, reading) in tile.bars.iter().take(4).enumerate() {
+                let value = (reading / largest).clamp(0.0, 1.0);
                 let bx = base_x + 16.0 + bar as f32 * 22.0;
                 painter.rect(bx, y + TILE_H - 40.0, 16.0, 1.0, render::LINE);
                 painter.rect(
