@@ -1,8 +1,10 @@
 mod app;
+mod content;
 mod font;
 mod forge;
 mod guide;
 mod measure;
+mod probe;
 mod render;
 mod roster;
 mod rules;
@@ -339,8 +341,91 @@ fn main() {
         let discovery = forge::Discovery::load();
         let roster = roster::Roster::load();
         let mut state = App::new(&discovery, &roster);
+        let _ = state.content.write(std::path::Path::new(content::PATH));
         match measure::run(&mut state, &output) {
             Ok(line) => println!("{line}"),
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    // `--content` measures the four content views and writes `reports/content.json`: the rows, their numbers and
+    // the cells of their pictures. The window paints from the same measure, so the file and the grid agree.
+    if std::env::args().any(|argument| argument == "--content") {
+        let discovery = forge::Discovery::load();
+        let roster = roster::Roster::load();
+        let content = content::Content::measure(&discovery, &roster);
+        match content.write(std::path::Path::new(content::PATH)) {
+            Ok(()) => {
+                for view in 0..content.views.len() {
+                    println!(
+                        "{} {} rows {}",
+                        content.views[view].name,
+                        content.rows(view),
+                        content.view_code(view)
+                    );
+                }
+                println!("digest {}", content.digest);
+            }
+            Err(error) => {
+                eprintln!("REFUSED content-write-failed: {error}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    // `--decide <row> <STATE>` sets one row through the page's own `set` and `save`, so a decision can be made
+    // headless by the same code the buttons call. The solve then reads the file; the caller decides nothing.
+    if let Some(index) = std::env::args().position(|argument| argument == "--decide") {
+        let row = std::env::args()
+            .nth(index + 1)
+            .and_then(|value| value.parse::<usize>().ok())
+            .unwrap_or(0);
+        let state = std::env::args()
+            .nth(index + 2)
+            .unwrap_or_else(|| "MAPPED".to_string());
+        let mut rules = rules::RuleSet::load();
+        match rules.set(row, &state).and_then(|()| rules.save()) {
+            Ok(()) => {
+                let bone = rules
+                    .rows
+                    .get(row)
+                    .map(|entry| entry.bone.clone())
+                    .unwrap_or_default();
+                let target = rules
+                    .rows
+                    .get(row)
+                    .map(|entry| entry.target.clone())
+                    .unwrap_or_default();
+                println!(
+                    "row {row} {bone} {state} {target} · {} of {} decided",
+                    rules.decided(),
+                    rules.rows.len()
+                );
+            }
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    // `--forge-probe <file.json> [--blender-home <dir>]` writes the status the landing page gates on.
+    if let Some(index) = std::env::args().position(|argument| argument == "--forge-probe") {
+        let out = std::env::args()
+            .nth(index + 1)
+            .unwrap_or_else(|| "site/forge-status.json".to_string());
+        let home = std::env::args()
+            .position(|argument| argument == "--blender-home")
+            .and_then(|at| std::env::args().nth(at + 1))
+            .unwrap_or_else(|| "tools/blender-home".to_string());
+        match probe::write(
+            std::path::Path::new(&out),
+            std::path::Path::new(&home),
+        ) {
+            Ok(code) => println!("{code} -> {out}"),
             Err(code) => {
                 eprintln!("REFUSED {code}");
                 std::process::exit(1);
@@ -375,6 +460,7 @@ fn main() {
         let discovery = forge::Discovery::load();
         let roster = roster::Roster::load();
         let mut state = App::new(&discovery, &roster);
+        let _ = state.content.write(std::path::Path::new(content::PATH));
         for _ in 0..40 {
             state.advance(0.02);
         }
@@ -404,6 +490,7 @@ fn main() {
         let discovery = forge::Discovery::load();
         let roster = roster::Roster::load();
         let mut state = App::new(&discovery, &roster);
+        let _ = state.content.write(std::path::Path::new(content::PATH));
         state.open_rules();
         if let Some(at) = std::env::args().position(|argument| argument == "--rule") {
             if let Some(row) = std::env::args().nth(at + 1).and_then(|value| value.parse::<usize>().ok()) {
@@ -431,7 +518,7 @@ fn main() {
                 println!("{}", roster.status());
                 println!("source {}", roster.source);
                 println!("digest {}", roster.digest);
-                println!("tiles {}", roster.tiles().len());
+                println!("tiles {}", roster.len());
             }
             Err(error) => {
                 eprintln!("REFUSED roster-write-failed: {error}");
@@ -447,6 +534,7 @@ fn main() {
     let roster = roster::Roster::load();
     let _ = roster.write(std::path::Path::new("reports/roster.json"));
     let state = App::new(&discovery, &roster);
+    let _ = state.content.write(std::path::Path::new(content::PATH));
     let event_loop = EventLoop::new().expect("event-loop");
     event_loop.set_control_flow(ControlFlow::Poll);
     let mut app = App2 {

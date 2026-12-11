@@ -9,8 +9,6 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-use crate::app::Tile;
-
 pub const FORGE_ROOT: &str = "C:/Users/ala/Documents/deadlock-model-forge";
 
 #[derive(Serialize, Deserialize, Clone)]
@@ -26,6 +24,12 @@ pub struct ProjectRow {
     pub kind: String,
     pub addon: String,
     pub hero: String,
+    /// The model files the forge scan counted in this package.
+    pub models: usize,
+    /// The bytes the scan measured under the package.
+    pub bytes: u64,
+    /// The cloth sections the scan found in this package's models.
+    pub cloth: usize,
     pub code: String,
 }
 
@@ -105,6 +109,17 @@ impl Discovery {
             }
             let present = Path::new(&path).exists();
             projects.push(ProjectRow {
+                models: row
+                    .get("models")
+                    .and_then(|value| value.as_array())
+                    .map(|models| models.len())
+                    .unwrap_or(0),
+                bytes: row.get("bytes").and_then(|value| value.as_u64()).unwrap_or(0),
+                cloth: row
+                    .get("cloth_sections")
+                    .and_then(|value| value.as_array())
+                    .map(|sections| sections.len())
+                    .unwrap_or(0),
                 kind: row
                     .get("kind")
                     .and_then(|value| value.as_str())
@@ -154,71 +169,6 @@ impl Discovery {
             self.absent_roots,
             self.present_projects().count()
         )
-    }
-
-    pub fn model_tiles(&self) -> Vec<Tile> {
-        let tiles: Vec<Tile> = self
-            .present_projects()
-            .filter(|row| !row.hero.is_empty())
-            .take(24)
-            .map(|row| Tile {
-                label: row.hero.clone(),
-                value: row.addon.clone(),
-                code: row.code.clone(),
-            })
-            .collect();
-        if tiles.is_empty() {
-            return vec![Tile {
-                label: "MODELS".into(),
-                value: "model-list-absent".into(),
-                code: "model-list-absent".into(),
-            }];
-        }
-        tiles
-    }
-
-    pub fn material_tiles(&self) -> Vec<Tile> {
-        let tiles: Vec<Tile> = self
-            .present_projects()
-            .filter(|row| row.kind == "vpk")
-            .take(24)
-            .map(|row| Tile {
-                label: row.addon.clone(),
-                value: "vpk".into(),
-                code: row.code.clone(),
-            })
-            .collect();
-        if tiles.is_empty() {
-            return vec![Tile {
-                label: "MATERIALS".into(),
-                value: "material-list-absent".into(),
-                code: "material-list-absent".into(),
-            }];
-        }
-        tiles
-    }
-
-    pub fn clip_tiles(&self) -> Vec<Tile> {
-        let count = self
-            .present_projects()
-            .filter(|row| row.kind == "blend")
-            .count();
-        if count == 0 {
-            return vec![Tile {
-                label: "CLIPS".into(),
-                value: "clip-list-absent".into(),
-                code: "clip-list-absent".into(),
-            }];
-        }
-        self.present_projects()
-            .filter(|row| row.kind == "blend")
-            .take(24)
-            .map(|row| Tile {
-                label: row.addon.clone(),
-                value: "blend".into(),
-                code: row.code.clone(),
-            })
-            .collect()
     }
 
     pub fn write(&self, path: &Path) -> std::io::Result<()> {

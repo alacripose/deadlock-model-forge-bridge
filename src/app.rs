@@ -1,8 +1,10 @@
-//! The bridge window: content tabs, a tile grid, and the 15-step guided spine.
+//! The bridge window: four content views, a tile grid, the 15-step spine, and the decision page.
 //!
-//! No prose on a screen. Every tile carries a value or a refusal code. The projects tab is the family roster,
-//! one tile per declared project (56), so the grid is the register rather than a hand-picked subset.
+//! The layout follows the family Settings baseline: a segmented tab row over the content, a section label with
+//! the view's own counts at its right, option tiles that carry a title, their numbers and their own picture, and
+//! a footer bar with the artifact digest. No prose on a screen: every value is a number, a name, or a code.
 
+use crate::content::Content;
 use crate::render::{self, Painter};
 use crate::roster::Roster;
 use crate::rules::RuleSet;
@@ -10,8 +12,11 @@ use crate::steps::Screen;
 
 pub const SIDEBAR: f32 = 300.0;
 pub const ROW: f32 = 22.0;
-/// A roster tile is shorter than the first grid's, so more than three rows fit before the rail is needed.
-pub const TILE_H: f32 = 104.0;
+pub const TILE_H: f32 = 132.0;
+/// The segmented tab row: the Settings baseline puts the page tabs over the page, not in a column.
+pub const TAB_Y: f32 = 24.0;
+pub const TAB_H: f32 = 32.0;
+pub const TAB_W: f32 = 128.0;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Tab {
@@ -23,23 +28,18 @@ pub enum Tab {
 
 impl Tab {
     pub const ALL: [Tab; 4] = [Tab::Projects, Tab::Models, Tab::Materials, Tab::Clips];
-
-    pub fn label(self) -> &'static str {
-        match self {
-            Tab::Projects => "PROJECTS",
-            Tab::Models => "MODELS",
-            Tab::Materials => "MATERIALS",
-            Tab::Clips => "CLIPS",
-        }
-    }
 }
 
-/// One content tile. `code` is `OK` or a refusal code; it is never a sentence.
+/// One content tile: a label, its numbers, its own picture, and `OK` or a refusal code.
 #[derive(Clone)]
 pub struct Tile {
     pub label: String,
     pub value: String,
     pub code: String,
+    /// Twenty-five cells of the row's identicon, 0..=255.
+    pub cells: [u8; 25],
+    /// The row's own numbers, scaled by the view before they are drawn.
+    pub bars: Vec<f32>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -69,6 +69,7 @@ pub struct Step {
 pub struct App {
     pub tab: Tab,
     pub steps: Vec<Step>,
+    pub content: Content,
     pub tiles: Vec<Vec<Tile>>,
     pub column: usize,
     pub hover_tab: Option<usize>,
@@ -98,25 +99,23 @@ pub struct App {
 
 impl App {
     pub fn new(discovery: &crate::forge::Discovery, roster: &Roster) -> Self {
-        let tiles = vec![
-            roster.tiles(),
-            discovery.model_tiles(),
-            discovery.material_tiles(),
-            discovery.clip_tiles(),
-        ];
+        let content = Content::measure(discovery, roster);
+        let tiles = content.tiles();
+        let status = if roster.is_empty() {
+            roster.status()
+        } else {
+            discovery.status()
+        };
         Self {
             tab: Tab::Projects,
             steps: crate::guide::steps(),
+            content,
             tiles,
             column: 0,
             hover_tab: None,
             hover_tile: None,
             selected: 0,
-            status: if roster.is_empty() {
-                roster.status()
-            } else {
-                discovery.status()
-            },
+            status,
             time: 0.0,
             tab_changed_at: 0.0,
             tab_indicator: 0.0,
@@ -160,19 +159,29 @@ impl App {
         self.move_rule(pages * crate::rules::VISIBLE as i32);
     }
 
-    /// Set the decision on the row the keyboard is on, and keep the file in step with the window.
+    /// Set the decision on the row the keyboard is on and write it into the file. The solve reads that file; the
+    /// app never decides a bone on the solve's behalf.
     pub fn mark_rule(&mut self, state: &str) {
-        self.rules.set(self.rule_row, state);
-        let undecided = self.rules.undecided();
-        self.status = match self.rules.save() {
-            Ok(()) => format!("{state} SAVED, {undecided} UNDECIDED"),
+        self.status = match self.rules.set(self.rule_row, state) {
+            Ok(()) => match self.rules.save() {
+                Ok(()) => format!(
+                    "{state} SAVED · {} OF {} DECIDED",
+                    self.rules.decided(),
+                    self.rules.rows.len()
+                ),
+                Err(code) => code,
+            },
             Err(code) => code,
         };
     }
 
     pub fn save_rules(&mut self) {
         self.status = match self.rules.save() {
-            Ok(()) => format!("RULE SET SAVED, {} UNDECIDED", self.rules.undecided()),
+            Ok(()) => format!(
+                "RULE SET SAVED · {} OF {} DECIDED",
+                self.rules.decided(),
+                self.rules.rows.len()
+            ),
             Err(code) => code,
         };
     }
@@ -193,7 +202,6 @@ impl App {
         self.rules.hover = self.rules.hit(x, y);
     }
 
-    /// Open the screen of the step the spine is on. A screen is the step's own page, over the grid.
     pub fn open_screen(&mut self) {
         self.screen = Some(self.current_step.min(self.screens.len().saturating_sub(1)));
         self.feature = 0;
@@ -214,13 +222,10 @@ impl App {
 
     pub fn advance(&mut self, delta: f32) {
         self.time += delta;
-        // The rail follows the wheel with the same ease the tab indicator uses, so a fast wheel is not a jump.
         let ease = (delta * 14.0).clamp(0.0, 1.0);
         self.scroll += (self.scroll_target - self.scroll) * ease;
     }
 
-    /// Move the grid. The target is clamped here; `paint` clamps again against the content it measured, because
-    /// a tab with fewer tiles has less to scroll and a stale target would leave the grid past its own end.
     pub fn scroll_by(&mut self, delta: f32) {
         self.scroll_target = (self.scroll_target + delta).max(0.0);
     }
@@ -243,6 +248,8 @@ impl App {
         self.tab = Tab::ALL[next];
         self.selected = 0;
         self.column = 0;
+        self.scroll = 0.0;
+        self.scroll_target = 0.0;
         self.tab_changed_at = self.time;
     }
 
@@ -258,7 +265,7 @@ impl App {
         let tile = self.current_tiles().get(self.selected).cloned();
         match tile {
             Some(tile) if tile.code == "OK" => {
-                self.status = format!("{} OK", tile.label.to_uppercase());
+                self.status = format!("{} OK", tile.label);
                 self.current_step = (self.current_step + 1).min(self.steps.len() - 1);
             }
             Some(tile) => self.status = tile.code,
@@ -266,61 +273,35 @@ impl App {
         }
     }
 
+    /// The tab strip's rectangles, shared by the painter and the pointer so a click lands where the button is.
+    pub fn tab_rect(index: usize) -> (f32, f32, f32, f32) {
+        let left = SIDEBAR + 28.0;
+        (
+            left + index as f32 * (TAB_W + 8.0),
+            TAB_Y,
+            TAB_W,
+            TAB_H,
+        )
+    }
+
     pub fn paint(&mut self, painter: &mut Painter, width: f32, height: f32) {
-        let tab_y = 32.0;
-        let tab_h = 40.0;
-        let indicator_target = Tab::ALL
+        let index = Tab::ALL
             .iter()
             .position(|tab| *tab == self.tab)
-            .unwrap_or(0) as f32
-            * tab_h;
+            .unwrap_or(0);
+        let indicator_target = index as f32 * (TAB_W + 8.0);
         self.tab_indicator += (indicator_target - self.tab_indicator) * 0.25;
 
+        painter.rect(0.0, 0.0, width, height, render::GROUND);
         painter.rect(0.0, 0.0, SIDEBAR, height, render::SURFACE);
         painter.rect(SIDEBAR - 1.0, 0.0, 1.0, height, render::LINE);
-        painter.text(24.0, tab_y - 18.0, 2.0, render::MUTED, "CONTENT");
+        painter.text(24.0, 24.0, 2.2, render::INK, "PORTER");
+        painter.text(24.0, 48.0, 1.0, render::MUTED, "T-FORGE-BRIDGE-0001");
 
-        painter.rect(
-            20.0,
-            tab_y + self.tab_indicator,
-            2.0,
-            tab_h - 8.0,
-            render::GOLD,
-        );
-        for (index, tab) in Tab::ALL.iter().enumerate() {
-            let y = tab_y + index as f32 * tab_h;
-            let active = *tab == self.tab;
-            let hovered = self.hover_tab == Some(index);
-            if hovered || active {
-                painter.rect(
-                    16.0,
-                    y + 4.0,
-                    SIDEBAR - 32.0,
-                    tab_h - 8.0,
-                    if active {
-                        render::SURFACE_LIFT
-                    } else {
-                        render::SURFACE
-                    },
-                );
-            }
-            let shift = if hovered { 6.0 } else { 0.0 };
-            painter.text(
-                34.0 + shift,
-                y + 14.0,
-                2.0,
-                if active { render::INK } else { render::MUTED },
-                tab.label(),
-            );
-            let count = self.tiles[index].len();
-            let value = format!("{count}");
-            let wide = crate::font::width(&value, 1.5);
-            painter.text(SIDEBAR - 34.0 - wide, y + 15.0, 1.5, render::MUTED, &value);
-        }
-
-        let spine_y = tab_y + 4.0 * tab_h + 26.0;
-        painter.text(24.0, spine_y - 18.0, 2.0, render::MUTED, "GUIDE");
-        let done = self.current_step as f32 / self.steps.len() as f32;
+        // The guide spine: one row per step, its code at the right, the progress bar above it.
+        let spine_y = 92.0;
+        painter.text(24.0, spine_y - 18.0, 1.6, render::MUTED, "GUIDE");
+        let done = self.current_step as f32 / self.steps.len().max(1) as f32;
         painter.rect(20.0, spine_y - 4.0, SIDEBAR - 40.0, 2.0, render::LINE);
         painter.rect(
             20.0,
@@ -329,16 +310,15 @@ impl App {
             2.0,
             render::GOLD,
         );
-
-        for (index, step) in self.steps.iter().enumerate() {
-            let y = spine_y + 12.0 + index as f32 * ROW;
-            if y > height - 60.0 {
+        for (row, step) in self.steps.iter().enumerate() {
+            let y = spine_y + 12.0 + row as f32 * ROW;
+            if y > height - 76.0 {
                 break;
             }
-            let active = index == self.current_step;
+            let active = row == self.current_step;
             if active {
                 let pulse = 0.5 + 0.5 * (self.time * 2.0).sin();
-                painter.rect(16.0, y - 4.0, SIDEBAR - 32.0, ROW - 2.0, render::SURFACE);
+                painter.rect(16.0, y - 4.0, SIDEBAR - 32.0, ROW - 2.0, render::SURFACE_LIFT);
                 painter.rect(
                     16.0,
                     y - 4.0,
@@ -366,64 +346,80 @@ impl App {
                 painter.text(SIDEBAR - 24.0 - wide, y + 1.0, 1.0, tone, code);
             }
         }
+        // The bottom of the sidebar carries the two facts the porter runs by, as the baseline's footer does.
+        painter.rect(20.0, height - 66.0, SIDEBAR - 40.0, 1.0, render::LINE);
+        painter.text(24.0, height - 56.0, 1.0, render::GOLD, "MAPPED");
+        painter.text(24.0, height - 40.0, 1.0, render::MUTED, "INFLUENCE CAP 4");
+        painter.text(24.0, height - 24.0, 0.9, render::MUTED, "READ ONLY");
 
+        // The segmented tab row, with the moving underline from the baseline's own tab control.
         let left = SIDEBAR + 28.0;
-        let top = 28.0;
-        painter.text(
-            left,
-            top,
-            2.4,
-            render::INK,
-            self.steps[self.current_step].name,
+        painter.rect(left, TAB_Y + self.tab_indicator, TAB_W, 2.0, render::GOLD);
+        for (at, tab) in Tab::ALL.iter().enumerate() {
+            let (x, y, w, h) = Self::tab_rect(at);
+            let active = *tab == self.tab;
+            let hovered = self.hover_tab == Some(at);
+            painter.rect(
+                x,
+                y,
+                w,
+                h,
+                if active {
+                    render::SURFACE_LIFT
+                } else if hovered {
+                    render::SURFACE
+                } else {
+                    render::GROUND
+                },
+            );
+            painter.border(x, y, w, h, if active { render::LINE } else { render::GROUND });
+            let label = format!("{} {}", tab_name(at), self.tiles[at].len());
+            let wide = crate::font::width(&label, 1.2);
+            painter.text(
+                x + (w - wide) / 2.0,
+                y + 11.0,
+                1.2,
+                if active { render::INK } else { render::MUTED },
+                &label,
+            );
+        }
+        let badge = format!(
+            "MAPPED · INFLUENCE 4 · {}",
+            self.steps[self.current_step].name
         );
-        let mode = "MAPPED";
-        let wide = crate::font::width(mode, 1.6);
-        painter.rect(
-            width - 28.0 - wide - 20.0,
-            top - 4.0,
-            wide + 20.0,
-            26.0,
-            render::SURFACE,
+        let wide = crate::font::width(&badge, 1.0);
+        painter.text(width - 28.0 - wide, TAB_Y + 11.0, 1.0, render::GOLD, &badge);
+
+        // The section label, with this view's own counts at its right.
+        let section_y = TAB_Y + TAB_H + 20.0;
+        painter.text(left, section_y, 1.6, render::INK, tab_name(index));
+        let counts = format!(
+            "{} ROWS · {} · {}",
+            self.content.rows(index),
+            self.content.view_code(index),
+            self.status
         );
+        let wide = crate::font::width(&counts, 1.0);
         painter.text(
-            width - 28.0 - wide - 10.0,
-            top + 4.0,
-            1.6,
-            render::GOLD,
-            mode,
-        );
-        let anchor = self.steps[self.current_step].anchor;
-        painter.text(left, top + 28.0, 1.2, render::MUTED, anchor);
-        let roster = if self.roster_rows == 0 {
-            "ROSTER ABSENT".to_string()
-        } else if self.roster_absent == 0 {
-            format!("ROSTER {:02}", self.roster_rows)
-        } else {
-            format!("ROSTER {:02}  NOT-HERE {:02}", self.roster_rows, self.roster_absent)
-        };
-        let features = format!("FEATURES {:02}", self.features);
-        let roster_width = painter.text(left, top + 46.0, 1.0, render::MUTED, &roster);
-        painter.text(
-            left + roster_width + 18.0,
-            top + 46.0,
+            width - 28.0 - wide,
+            section_y + 2.0,
             1.0,
             render::MUTED,
-            &features,
+            &counts,
         );
+        painter.text(left, section_y + 18.0, 1.0, render::MUTED, self.steps[self.current_step].anchor);
+        painter.rect(left, section_y + 32.0, width - left - 28.0, 1.0, render::LINE);
 
         let gap = 16.0;
         let columns = 3.0;
         let tile_w = ((width - left - 28.0) - gap * (columns - 1.0)) / columns;
-        let tile_h = TILE_H;
         let count = self.current_tiles().len();
         self.tile_rects.clear();
 
-        // The rail is measured from the content, not from a remembered height: a tab with 56 tiles scrolls and a
-        // tab with three does not, and the same code answers both.
-        let viewport_top = top + 64.0;
-        let viewport = ((height - 34.0) - viewport_top).max(0.0);
+        let viewport_top = section_y + 44.0;
+        let viewport = ((height - 56.0) - viewport_top).max(0.0);
         let rows = (count as f32 / columns).ceil();
-        let content = (rows * (tile_h + gap) - gap).max(0.0);
+        let content = (rows * (TILE_H + gap) - gap).max(0.0);
         self.max_scroll = (content - viewport).max(0.0);
         if self.scroll_target > self.max_scroll {
             self.scroll_target = self.max_scroll;
@@ -434,40 +430,42 @@ impl App {
         let grid_top = viewport_top - self.scroll;
 
         if count == 0 {
-            painter.rect(left, grid_top, width - left - 28.0, tile_h, render::SURFACE);
-            painter.text(
-                left + 18.0,
-                grid_top + 20.0,
-                1.6,
-                render::MUTED,
-                "TILE-ABSENT",
-            );
+            painter.rect(left, grid_top, width - left - 28.0, TILE_H, render::SURFACE);
+            painter.text(left + 18.0, grid_top + 20.0, 1.6, render::MUTED, "TILE-ABSENT");
             painter.text(
                 left + 18.0,
                 grid_top + 46.0,
                 1.2,
                 render::REFUSED,
-                &self.status,
+                self.content.view_code(index),
             );
             return;
         }
 
         let tiles = self.current_tiles().to_vec();
-        for (index, tile) in tiles.iter().enumerate() {
-            let column = index as f32 % columns;
-            let row = (index as f32 / columns).floor();
+        let largest = self
+            .tiles
+            .get(index)
+            .map(|rows| {
+                rows.iter()
+                    .flat_map(|tile| tile.bars.iter().copied())
+                    .fold(0.0f32, f32::max)
+            })
+            .unwrap_or(0.0)
+            .max(1.0);
+        for (at, tile) in tiles.iter().enumerate() {
+            let column = at as f32 % columns;
+            let row = (at as f32 / columns).floor();
             let base_x = left + column * (tile_w + gap);
-            let base_y = grid_top + row * (tile_h + gap);
-            // Cull rather than break: a scrolled grid draws its later rows above the fold, and `break` would stop
-            // the first row that left the top of the viewport.
-            if base_y + tile_h < viewport_top || base_y > height - 34.0 {
+            let base_y = grid_top + row * (TILE_H + gap);
+            if base_y + TILE_H < viewport_top || base_y > height - 56.0 {
                 continue;
             }
-            let age = self.time - self.tab_changed_at - index as f32 * 0.035;
+            let age = self.time - self.tab_changed_at - at as f32 * 0.035;
             let appear = (age / 0.22).clamp(0.0, 1.0);
             let ease = 1.0 - (1.0 - appear) * (1.0 - appear);
-            let hovered = self.hover_tile == Some(index);
-            let selected = index == self.selected;
+            let hovered = self.hover_tile == Some(at);
+            let selected = at == self.selected;
             let lift = if hovered { 7.0 } else { 0.0 };
             let y = base_y - lift + (1.0 - ease) * 14.0;
             let colour = if hovered || selected {
@@ -480,46 +478,77 @@ impl App {
                 base_x,
                 y,
                 tile_w,
-                tile_h,
+                TILE_H,
                 [colour[0], colour[1], colour[2], alpha],
             );
             if selected {
-                painter.border(base_x, y, tile_w, tile_h, render::GOLD);
+                painter.border(base_x, y, tile_w, TILE_H, render::GOLD);
             } else if hovered {
-                painter.border(base_x, y, tile_w, tile_h, render::LINE);
+                painter.border(base_x, y, tile_w, TILE_H, render::LINE);
             }
             painter.rect(
                 base_x,
                 y,
                 3.0,
-                tile_h,
+                TILE_H,
                 if tile.code == "OK" {
                     render::OK
                 } else {
                     render::REFUSED
                 },
             );
-            painter.text(
-                base_x + 16.0,
-                y + 16.0,
-                1.6,
-                render::INK,
-                &tile.label.to_uppercase(),
-            );
-            painter.text(base_x + 16.0, y + 44.0, 1.2, render::MUTED, &tile.value);
+            painter.text(base_x + 16.0, y + 14.0, 1.5, render::INK, &clip(&tile.label, 22));
+            painter.text(base_x + 16.0, y + 38.0, 1.0, render::MUTED, &clip(&tile.value, 30));
+
+            // The picture: the row's identicon, five cells by five, ten pixels each.
+            let plate_x = base_x + tile_w - 16.0 - 50.0;
+            let plate_y = y + 12.0;
+            painter.rect(plate_x - 4.0, plate_y - 4.0, 58.0, 58.0, render::GROUND);
+            for (cell, value) in tile.cells.iter().enumerate() {
+                let cx = plate_x + (cell % 5) as f32 * 10.0;
+                let cy = plate_y + (cell / 5) as f32 * 10.0;
+                let tone = 0.25 + 0.75 * (*value as f32 / 255.0);
+                painter.rect(
+                    cx,
+                    cy,
+                    9.0,
+                    9.0,
+                    [
+                        render::GOLD[0] * tone,
+                        render::GOLD[1] * tone,
+                        render::GOLD[2] * tone,
+                        1.0,
+                    ],
+                );
+            }
+            // The bars: the row's own numbers, scaled against the largest in this view.
+            let bars = tile.bars.len().min(4);
+            for bar in 0..bars {
+                let value = (tile.bars[bar] / largest).clamp(0.0, 1.0);
+                let bx = base_x + 16.0 + bar as f32 * 22.0;
+                painter.rect(bx, y + TILE_H - 40.0, 16.0, 1.0, render::LINE);
+                painter.rect(
+                    bx,
+                    y + TILE_H - 12.0 - 26.0 * value,
+                    16.0,
+                    26.0 * value,
+                    render::LINE,
+                );
+            }
             let code_colour = if tile.code == "OK" {
                 render::OK
             } else {
                 render::REFUSED
             };
+            let wide = crate::font::width(&tile.code, 1.0);
             painter.text(
-                base_x + 16.0,
-                y + tile_h - 24.0,
-                1.2,
+                base_x + tile_w - 16.0 - wide,
+                y + TILE_H - 26.0,
+                1.0,
                 code_colour,
                 &tile.code,
             );
-            self.tile_rects.push((base_x, y, tile_w, tile_h));
+            self.tile_rects.push((base_x, y, tile_w, TILE_H));
         }
 
         if self.max_scroll > 0.0 {
@@ -531,24 +560,37 @@ impl App {
             painter.rect(width - 13.0, position, 4.0, bar, render::GOLD);
         }
 
-        if let Some(index) = self.screen {
-            self.paint_screen(painter, width, height, index);
+        // The footer bar: the artifact this window was measured from, and its digest.
+        painter.rect(SIDEBAR + 1.0, height - 26.0, width - SIDEBAR - 1.0, 1.0, render::LINE);
+        painter.text(left, height - 18.0, 0.9, render::MUTED, &clip(&self.content.source, 84));
+        let digest = clipped(&self.content.digest, 30);
+        let wide = crate::font::width(&digest, 0.9);
+        painter.text(width - 28.0 - wide, height - 18.0, 0.9, render::GOLD, &digest);
+
+        if let Some(at) = self.screen {
+            self.paint_screen(painter, width, height, at);
         }
 
         if self.rules_open {
             let left = SIDEBAR + 28.0;
-            let top = 96.0;
+            let top = 88.0;
             self.rules.paint(
                 painter,
                 left,
                 top,
                 width - left - 28.0,
-                height - top - 40.0,
+                height - top - 34.0,
                 self.rule_row,
             );
             if self.rule_row < self.rules.rows.len() && self.rule_row >= self.rules.first {
-                let y = top + 70.0 + (self.rule_row - self.rules.first) as f32 * crate::rules::ROW;
-                painter.border(left + 12.0, y, width - left - 52.0, crate::rules::ROW - 6.0, render::GOLD);
+                let y = top + 84.0 + (self.rule_row - self.rules.first) as f32 * crate::rules::ROW;
+                painter.border(
+                    left + 12.0,
+                    y,
+                    width - left - 52.0,
+                    crate::rules::ROW - 6.0,
+                    render::GOLD,
+                );
             }
         }
     }
@@ -560,7 +602,6 @@ impl App {
         let top = 96.0;
         let w = width - left - 28.0;
         let h = height - top - 40.0;
-        // The grid stays under the page, dimmed, so the screen reads as a page over it and not a second column.
         painter.rect(
             SIDEBAR + 1.0,
             0.0,
@@ -652,18 +693,45 @@ impl App {
     }
 
     pub fn hit_tab(&mut self, x: f32, y: f32) -> bool {
-        if x > SIDEBAR {
-            self.hover_tab = None;
-            return false;
-        }
-        let tab_y = 32.0;
-        let tab_h = 40.0;
-        let index = ((y - tab_y) / tab_h).floor();
-        if (0.0..4.0).contains(&index) && (tab_y..tab_y + 4.0 * tab_h).contains(&y) {
-            self.hover_tab = Some(index as usize);
-            return true;
+        for index in 0..Tab::ALL.len() {
+            let (rx, ry, rw, rh) = Self::tab_rect(index);
+            if x >= rx && x <= rx + rw && y >= ry && y <= ry + rh {
+                self.hover_tab = Some(index);
+                return true;
+            }
         }
         self.hover_tab = None;
         false
     }
+}
+
+pub fn tab_name(index: usize) -> &'static str {
+    match index {
+        0 => "PROJECTS",
+        1 => "MODELS",
+        2 => "MATERIALS",
+        3 => "CLIPS",
+        _ => "VIEW",
+    }
+}
+
+/// A short cut of a long line, so a label stays one line.
+fn clip(text: &str, limit: usize) -> String {
+    if text.chars().count() <= limit {
+        return text.to_string();
+    }
+    let cut: String = text.chars().take(limit.saturating_sub(1)).collect();
+    format!("{cut}…")
+}
+
+/// A digest shortened from the left, so a reader still sees it ends the same way.
+fn clipped(text: &str, limit: usize) -> String {
+    if text.chars().count() <= limit {
+        return text.to_string();
+    }
+    let tail: String = text
+        .chars()
+        .skip(text.chars().count() - (limit - 1))
+        .collect();
+    format!("…{tail}")
 }

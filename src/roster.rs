@@ -7,8 +7,6 @@
 
 use std::path::Path;
 
-use crate::app::Tile;
-
 /// The roster, on this machine. `DMF_ROSTER` overrides it, so a test can point at a small file.
 pub const ROSTER: &str = "F:/Documents/civilian-restore/docs/family-projects.json";
 
@@ -155,18 +153,6 @@ impl Roster {
             self.rows.len(),
             self.absent()
         )
-    }
-
-    /// One tile per row. The value is the two facts a porter needs first: the revision and the probe count.
-    pub fn tiles(&self) -> Vec<Tile> {
-        self.rows
-            .iter()
-            .map(|row| Tile {
-                label: row.name.clone(),
-                value: format!("{} probes {}", row.revision, row.probes),
-                code: row.code.clone(),
-            })
-            .collect()
     }
 
     pub fn write(&self, path: &Path) -> std::io::Result<()> {

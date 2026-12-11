@@ -1,9 +1,10 @@
 """Stage one addon and compile it with the CSDK's `resourcecompiler`, through the forge's own `compile_stage`.
 
-The CSDK tree here is on F:, built from the family's `Reduced_CSDK_13`: its `game/bin` (the compiler and its dlls) and
-`game/citadel/gameinfo.gi`, so nothing is written to C:. `compile_stage` compiles from
-`<root>/content/citadel_addons/<addon>` and its receipt reads `<root>/game/citadel_addons/<addon>`, which is the tree
-`resourcecompiler` writes.
+The tree is the one the forge's own resolver names, which on this machine is Ala's CSDK13 on C:
+(`C:/Users/ala/Downloads/Reduced_CSDK_13`): the full tree, carrying `game/citadel/bin/win64/modtools.dll`, which the
+copy on F: did not have and could not load. `compile_stage` compiles from `<root>/content/citadel_addons/<addon>` and
+its receipt reads `<root>/game/citadel_addons/<addon>`, which is the tree `resourcecompiler` writes. That output
+directory is the only C: path this script lets the compiler write.
 
 Run by the bridge as::
 
@@ -20,7 +21,8 @@ from pathlib import Path
 FORGE = Path("C:/Users/ala/Documents/deadlock-model-forge")
 BRIDGE = Path("F:/Documents/deadlock-model-forge-bridge")
 CHAIN = BRIDGE / "reports/steps/chain"
-ROOT = CHAIN / "csdk13"
+# The fallback is the copy this bridge made for itself; the CSDK root is whichever tree `paths.detect` names.
+FALLBACK = CHAIN / "csdk13"
 STAGE = CHAIN / "stage"
 ADDON = "bridge_hornet"
 VMDL_RELATIVE = "models/heroes_staging/hornet_v3/hornet.vmdl"
@@ -32,9 +34,17 @@ def main() -> int:
     sys.path.insert(0, str(FORGE))
     from forge import compile as forge_compile, paths, stage as forge_stage
 
+    # The tree is the forge's own answer, not a path copied into this script. `paths.detect` resolved it from the
+    # Downloads walk, and the facts carry the rule and the digest of the compiler it named.
+    detected = paths.detect()
+    root = Path(detected.csdk_root) if detected.csdk_root else FALLBACK
+    modtools = root / "game/citadel/bin/win64/modtools.dll"
     facts: dict = {
         "schema": "bridge.stage-compile/1",
-        "csdk_root": str(ROOT),
+        "csdk_root": str(root),
+        "csdk_rule": "forge/paths.py detect, the same order steps 01 and 12 report",
+        "modtools": str(modtools) if modtools.is_file() else None,
+        "modtools_bytes": modtools.stat().st_size if modtools.is_file() else None,
         "addon": ADDON,
         "vmdl": VMDL_RELATIVE,
         "stage_root": str(STAGE),
@@ -46,11 +56,11 @@ def main() -> int:
         print("STAGE", code)
         return 0
 
-    if not (ROOT / "game/bin/win64/resourcecompiler.exe").is_file():
-        facts["missing"] = str(ROOT / "game/bin/win64/resourcecompiler.exe")
-        return finish("csdk-compiler-absent-on-f")
-    facts["compiler"] = str(ROOT / "game/bin/win64/resourcecompiler.exe")
-    facts["compiler_bytes"] = (ROOT / "game/bin/win64/resourcecompiler.exe").stat().st_size
+    if not (root / "game/bin/win64/resourcecompiler.exe").is_file():
+        facts["missing"] = str(root / "game/bin/win64/resourcecompiler.exe")
+        return finish("csdk-compiler-absent")
+    facts["compiler"] = str(root / "game/bin/win64/resourcecompiler.exe")
+    facts["compiler_bytes"] = (root / "game/bin/win64/resourcecompiler.exe").stat().st_size
 
     # The stage: the hero's own vmdl and body dmx, in the layout compile_stage expects.
     content_addon = STAGE / "content/citadel_addons" / ADDON
@@ -110,7 +120,7 @@ def main() -> int:
     facts["manifest_vmdl"] = manifest_facts.get("vmdl")
 
     # The compile, through the forge's own entry point, with its log on F:.
-    env = paths.detect(csdk_root=str(ROOT))
+    env = paths.detect(csdk_root=str(root))
     facts["environment"] = {
         "csdk_root": str(env.csdk_root) if env.csdk_root else None,
         "resourcecompiler": str(env.resourcecompiler) if env.resourcecompiler else None,
@@ -131,10 +141,11 @@ def main() -> int:
         "result": {key: str(value) for key, value in vars(result).items()},
     }
     # The receipt must look where the compiler writes.
-    game_addon = ROOT / "game/citadel_addons" / ADDON
+    game_addon = root / "game/citadel_addons" / ADDON
     compiled = sorted(path for path in game_addon.rglob("*_c") if path.is_file()) if game_addon.is_dir() else []
+    facts["c_written"] = [str(game_addon)]
     facts["compiled_files"] = [
-        {"file": str(path.relative_to(ROOT)), "bytes": path.stat().st_size} for path in compiled
+        {"file": str(path.relative_to(root)), "bytes": path.stat().st_size} for path in compiled
     ]
     primary = game_addon / Path(VMDL_RELATIVE).with_suffix(".vmdl_c")
     facts["compiled_vmdl"] = str(primary) if primary.is_file() else None

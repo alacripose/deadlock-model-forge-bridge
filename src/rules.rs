@@ -1,31 +1,41 @@
-//! The unmapped-bone page: every bone no rule answers, each shown as a row with two buttons.
+//! The unmapped-bone page: every bone no rule answers, each row carrying the mod bone, the hero bone it is
+//! offered, the evidence and its state, with three buttons.
 //!
 //! The file is `reports/steps/chain/unmapped-rules.json`, written by `tools/rule_rows.py` from the model's own
-//! `Skeleton` bone names and `forge.bonerules.suggest`. The page proposes a state; it decides nothing. A button sets
-//! the row's decision, and `S` writes the decisions back into the same file, so the choice is data the porter shows
-//! and not a policy hidden in the caller.
+//! `Skeleton` bone names and `forge.bonerules.suggest`. The page proposes a state; it decides nothing. A button
+//! sets the row's decision and `S` writes every decision back into the same file, so the choice is data the
+//! porter shows and not a policy hidden in the caller. The solve reads that file: a decided row becomes a map row
+//! in `chain/porter_bind.py`, and an undecided bone with weights stays a named refusal.
 
 use std::path::Path;
 
 use crate::render::{self, Painter};
 
 pub const PATH: &str = "reports/steps/chain/unmapped-rules.json";
-/// A row is 38 pixels: fourteen rows plus the header and the footer fit one 800-pixel frame, so no row is cut off.
-pub const ROW: f32 = 38.0;
-/// How many rows the viewport shows at once. The list is longer than this on a real bind (174 rows), so the page
-/// scrolls; a row is never dropped from the file to make it fit.
-pub const VISIBLE: usize = 14;
+/// The bind the page explains, read for its solve counts so the footer reports what the solve last answered.
+pub const BIND: &str = "reports/steps/chain/bind-facts.json";
+/// A row is 44 pixels: the bone and its state on one line, the offered hero bone and the evidence under it.
+pub const ROW: f32 = 44.0;
+/// How many rows the viewport shows at once. The list is longer than this (174 rows), so the page scrolls; a row
+/// is never dropped from the file to make it fit.
+pub const VISIBLE: usize = 12;
+
+/// What a decision can be. `MAPPED` needs the offered hero bone; the other two need none.
+pub const STATES: [&str; 3] = ["MAPPED", "EXTRA", "IGNORED"];
 
 pub struct Row {
     pub bone: String,
-    pub proposed_state: String,
+    /// The hero bone this row offers, from the rule set's own proposal.
+    pub target: String,
     pub evidence: String,
+    pub proposed_state: String,
     /// `Some(state)` once a person has chosen; `None` while it is only a proposal.
     pub decided: Option<String>,
 }
 
 pub struct RuleSet {
     pub hero: String,
+    pub mod_name: String,
     pub source: String,
     pub rules: usize,
     pub sources: usize,
@@ -33,7 +43,9 @@ pub struct RuleSet {
     pub code: String,
     /// The first row the viewport shows. Moved by the keyboard so the selected row stays on screen.
     pub first: usize,
-    /// Rectangles of the two buttons, per row, for the pointer.
+    /// What the solve last answered, read from `bind-facts.json`.
+    pub solve: String,
+    /// Rectangles of the three buttons, per row, for the pointer.
     buttons: Vec<(f32, f32, f32, f32, usize, &'static str)>,
     pub hover: Option<(usize, &'static str)>,
 }
@@ -42,30 +54,10 @@ impl RuleSet {
     pub fn load() -> Self {
         let path = Path::new(PATH);
         let Ok(text) = std::fs::read_to_string(path) else {
-            return Self {
-                hero: String::new(),
-                source: PATH.to_string(),
-                rules: 0,
-                sources: 0,
-                rows: Vec::new(),
-                code: "rule-set-absent".to_string(),
-                first: 0,
-                buttons: Vec::new(),
-                hover: None,
-            };
+            return Self::refused("rule-set-absent");
         };
         let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else {
-            return Self {
-                hero: String::new(),
-                source: PATH.to_string(),
-                rules: 0,
-                sources: 0,
-                rows: Vec::new(),
-                code: "rule-set-unreadable".to_string(),
-                first: 0,
-                buttons: Vec::new(),
-                hover: None,
-            };
+            return Self::refused("rule-set-unreadable");
         };
         let rows = value
             .get("rows")
@@ -75,6 +67,11 @@ impl RuleSet {
                     .map(|row| Row {
                         bone: row
                             .get("bone")
+                            .and_then(|value| value.as_str())
+                            .unwrap_or("")
+                            .to_string(),
+                        target: row
+                            .get("target")
                             .and_then(|value| value.as_str())
                             .unwrap_or("")
                             .to_string(),
@@ -96,9 +93,14 @@ impl RuleSet {
                     .collect()
             })
             .unwrap_or_default();
-        Self {
+        let mut rules = Self {
             hero: value
                 .get("hero")
+                .and_then(|value| value.as_str())
+                .unwrap_or("")
+                .to_string(),
+            mod_name: value
+                .get("mod")
                 .and_then(|value| value.as_str())
                 .unwrap_or("")
                 .to_string(),
@@ -112,6 +114,25 @@ impl RuleSet {
             rows,
             code: "OK".to_string(),
             first: 0,
+            solve: String::new(),
+            buttons: Vec::new(),
+            hover: None,
+        };
+        rules.solve = solve_line();
+        rules
+    }
+
+    fn refused(code: &str) -> Self {
+        Self {
+            hero: String::new(),
+            mod_name: String::new(),
+            source: PATH.to_string(),
+            rules: 0,
+            sources: 0,
+            rows: Vec::new(),
+            code: code.to_string(),
+            first: 0,
+            solve: solve_line(),
             buttons: Vec::new(),
             hover: None,
         }
@@ -121,10 +142,29 @@ impl RuleSet {
         self.rows.iter().filter(|row| row.decided.is_none()).count()
     }
 
-    pub fn set(&mut self, row: usize, state: &str) {
-        if let Some(entry) = self.rows.get_mut(row) {
-            entry.decided = Some(state.to_string());
+    pub fn decided(&self) -> usize {
+        self.rows.len() - self.undecided()
+    }
+
+    /// The state a row offers when nobody has decided it: the proposal, or the offer if the row can be mapped.
+    pub fn offered(&self, row: &Row) -> String {
+        if !row.target.is_empty() {
+            "MAPPED".to_string()
+        } else {
+            row.proposed_state.clone()
         }
+    }
+
+    /// Set one row, refusing a `MAPPED` decision that has no hero bone to point at.
+    pub fn set(&mut self, row: usize, state: &str) -> Result<(), String> {
+        let Some(entry) = self.rows.get_mut(row) else {
+            return Err("rule-row-absent".to_string());
+        };
+        if state == "MAPPED" && entry.target.is_empty() {
+            return Err("rule-set-row-has-no-offer".to_string());
+        }
+        entry.decided = Some(state.to_string());
+        Ok(())
     }
 
     /// A pointer hit on a button: `(row, state)`.
@@ -151,13 +191,14 @@ impl RuleSet {
                 row["decided"] = serde_json::Value::String(decided);
             }
         }
-        value["decided_count"] = serde_json::json!(self.rows.len() - self.undecided());
+        value["decided_count"] = serde_json::json!(self.decided());
+        value["undecided_count"] = serde_json::json!(self.undecided());
         let text = serde_json::to_string_pretty(&value).map_err(|error| format!("rule-set-encode: {error}"))?;
         std::fs::write(PATH, text + "\n").map_err(|error| format!("rule-set-write: {error}"))
     }
 
-    /// The page: one row per bone, the proposal, its evidence, and two buttons. The list scrolls under a fixed
-    /// viewport; `selected` is moved onto the screen before anything is drawn, so the box is never off-page.
+    /// The page: one row per bone, the hero bone it is offered, the evidence and three buttons. The list scrolls
+    /// under a fixed viewport; `selected` is moved onto the screen before anything is drawn.
     pub fn paint(
         &mut self,
         painter: &mut Painter,
@@ -186,12 +227,13 @@ impl RuleSet {
         };
         painter.text(left + 18.0, top + 16.0, 2.2, render::INK, &header);
         let sub = format!(
-            "{} · {} RULES · {} BONES · {} DECIDED · FROM {}",
+            "{}  ·  {}  ·  {} RULES  ·  {} BONES  ·  {} OF {} DECIDED",
             self.hero.to_uppercase(),
+            self.mod_name.to_uppercase(),
             self.rules,
             self.sources,
-            self.rows.len() - self.undecided(),
-            clip(&self.source, 40)
+            self.decided(),
+            self.rows.len()
         );
         painter.text(left + 18.0, top + 42.0, 1.1, render::MUTED, &sub);
         let code = self.code.as_str();
@@ -199,9 +241,12 @@ impl RuleSet {
         let wide = crate::font::width(code, 1.3);
         painter.text(left + width - 18.0 - wide, top + 18.0, 1.3, tone, code);
         painter.rect(left + 18.0, top + 62.0, width - 36.0, 1.0, render::LINE);
+        // Column names, so a row is read the same way every time.
+        painter.text(left + 30.0, top + 66.0, 0.9, render::MUTED, "MOD BONE");
+        painter.text(left + 250.0, top + 66.0, 0.9, render::MUTED, "OFFERED HERO BONE");
+        painter.text(left + width - 210.0, top + 66.0, 0.9, render::MUTED, "STATE · DECIDE");
 
-        // The viewport: as many whole rows as the frame holds, and the selection kept inside it.
-        let fit = (((height - 70.0 - 34.0) / ROW).floor() as usize).clamp(1, VISIBLE);
+        let fit = (((height - 96.0 - 34.0) / ROW).floor() as usize).clamp(1, VISIBLE);
         let count = self.rows.len();
         if selected < self.first {
             self.first = selected;
@@ -212,7 +257,7 @@ impl RuleSet {
         self.first = self.first.min(count.saturating_sub(fit));
 
         for (index, row) in self.rows.iter().enumerate().skip(self.first).take(fit) {
-            let y = top + 70.0 + (index - self.first) as f32 * ROW;
+            let y = top + 84.0 + (index - self.first) as f32 * ROW;
             if y + ROW > top + height - 34.0 {
                 break;
             }
@@ -227,15 +272,22 @@ impl RuleSet {
                 ROW - 6.0,
                 if decided.is_some() { render::OK } else { render::GOLD },
             );
-            painter.text(left + 30.0, y + 6.0, 1.4, render::INK, &row.bone);
+            painter.text(left + 30.0, y + 6.0, 1.3, render::INK, &clip(&row.bone, 26));
+            let offer = if row.target.is_empty() {
+                "no same-name hero bone".to_string()
+            } else {
+                row.target.clone()
+            };
             painter.text(
-                left + 30.0,
-                y + 24.0,
-                0.9,
-                render::MUTED,
-                &clip(&row.evidence, 96),
+                left + 250.0,
+                y + 6.0,
+                1.2,
+                if row.target.is_empty() { render::MUTED } else { render::INK },
+                &clip(&offer, 30),
             );
-            let state = decided.clone().unwrap_or_else(|| row.proposed_state.clone());
+            painter.text(left + 30.0, y + 24.0, 0.85, render::MUTED, &clip(&row.evidence, 108));
+
+            let state = decided.clone().unwrap_or_else(|| self.offered(row));
             let state_width = crate::font::width(&state, 1.0);
             let state_x = left + width - 18.0 - state_width;
             painter.text(
@@ -246,26 +298,39 @@ impl RuleSet {
                 &state,
             );
 
-            let buttons: [(&str, &'static str); 2] = [("MARK EXTRA", "EXTRA"), ("MARK IGNORED", "IGNORED")];
-            let mut x = state_x - 12.0;
-            for (label, target) in buttons.iter().rev() {
+            let labels: [(&str, &'static str); 3] = [
+                ("MAP", "MAPPED"),
+                ("EXTRA", "EXTRA"),
+                ("IGNORE", "IGNORED"),
+            ];
+            let mut x = left + width - 18.0;
+            for (label, target) in labels.iter().rev() {
                 let w = crate::font::width(label, 0.85) + 14.0;
                 x -= w;
                 let chosen = row.decided.as_deref() == Some(*target);
+                let open = *target != "MAPPED" || !row.target.is_empty();
                 if chosen {
-                    painter.rect(x, y + 17.0, w, 15.0, render::GOLD);
-                } else {
-                    painter.border(x, y + 17.0, w, 15.0, render::LINE);
+                    painter.rect(x, y + 18.0, w, 16.0, render::GOLD);
+                } else if open {
+                    painter.border(x, y + 18.0, w, 16.0, render::LINE);
                 }
                 painter.text(
                     x + 7.0,
-                    y + 21.0,
+                    y + 22.0,
                     0.85,
-                    if chosen { render::GROUND } else { render::MUTED },
+                    if chosen {
+                        render::GROUND
+                    } else if open {
+                        render::MUTED
+                    } else {
+                        render::LINE
+                    },
                     label,
                 );
-                self.buttons.push((x, y + 17.0, w, 15.0, index, target));
-                x -= 6.0;
+                if open {
+                    self.buttons.push((x, y + 18.0, w, 16.0, index, target));
+                }
+                x -= 5.0;
             }
         }
 
@@ -274,19 +339,58 @@ impl RuleSet {
             "NO ROWS · ESC CLOSES".to_string()
         } else {
             format!(
-                "{} OF {} DECIDED · ROWS {}-{} OF {} · S SAVES · UP/DOWN MOVE · PGUP/PGDN PAGE · ESC CLOSES",
-                count - self.undecided(),
+                "{} OF {} DECIDED · ROWS {}-{} OF {} · S SAVES · UP/DOWN · PGUP/PGDN · ESC CLOSES",
+                self.decided(),
                 count,
                 self.first + 1,
                 last,
                 count
             )
         };
-        painter.text(left + 18.0, top + height - 22.0, 1.0, render::MUTED, &footer);
+        painter.text(left + 18.0, top + height - 24.0, 1.0, render::MUTED, &footer);
+        painter.text(
+            left + 18.0,
+            top + height - 12.0,
+            0.85,
+            render::MUTED,
+            &clip(&self.solve, 150),
+        );
     }
 }
 
-/// A short cut of a long evidence line, so a row stays one row.
+/// The solve's last answer, from `bind-facts.json`: its code, its mapped count and its refusal.
+fn solve_line() -> String {
+    let Ok(text) = std::fs::read_to_string(BIND) else {
+        return "SOLVE bind-facts-absent".to_string();
+    };
+    let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else {
+        return "SOLVE bind-facts-unreadable".to_string();
+    };
+    let code = value
+        .get("code")
+        .and_then(|value| value.as_str())
+        .unwrap_or("bind-code-absent");
+    let states = value.get("map").and_then(|map| map.get("states"));
+    let mapped = states
+        .and_then(|states| states.get("MAPPED"))
+        .and_then(|value| value.as_u64())
+        .unwrap_or(0);
+    let unmatched = states
+        .and_then(|states| states.get("UNMATCHED"))
+        .and_then(|value| value.as_u64())
+        .unwrap_or(0);
+    let processed = value
+        .get("solve")
+        .and_then(|solve| solve.get("processed"))
+        .and_then(|value| value.as_u64())
+        .unwrap_or(0);
+    format!(
+        "SOLVE {} · MAPPED {} · UNMATCHED {} · SOLVED {}",
+        code, mapped, unmatched, processed
+    )
+}
+
+/// A short cut of a long line, so a row stays one row.
 fn clip(text: &str, limit: usize) -> String {
     if text.chars().count() <= limit {
         return text.to_string();
