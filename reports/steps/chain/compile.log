@@ -1,0 +1,38 @@
+$ F:\Documents\deadlock-model-forge-bridge\reports\steps\chain\csdk13\game\bin\win64\resourcecompiler.exe -nop4 -f -game F:\Documents\deadlock-model-forge-bridge\reports\steps\chain\csdk13\game\citadel -i citadel_addons\bridge_hornet\models\heroes_staging\hornet_v3\hornet.vmdl
+
+ILocalize::AddFile() failed to load file "resource/valve_english.txt".
+ILocalize::AddFile() failed to load file "resource/countries_english.txt".
+Creating render device for graphics adapter 0 'NVIDIA GeForce RTX 2070 SUPER' [VendorId 0x10DE / DeviceId 0x1E84]: 32.0.16.1742
+Failed loading resource "materials/error.vmat_c" (ERROR_FILEOPEN: File not found)
+Unable to find fgd file models_gamedata.fgd!
+WARNING: Unable to load the FGD file 'models_gamedata.fgd'.
+WARNING: File might be corrupt or missing - 'soundstacks/sosstrings.txt'
+Failed loading resource "soundstacks/beatpattern_manager.vdata_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "soundstacks/soundeventgroups.vdata_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "scripts/collision_detail_layers.vdata_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "surfaceproperties/surfaceproperties.vsurf_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/effects/lightcookies/flashlight.vtex_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/effects/lightcookies/blank.vtex_c" (ERROR_FILEOPEN: File not found)
+C:\buildworker\citadel_rel_win64\build\src\rendersystem\texturebase.cpp(3761):ResourceHandleToData( materials/effects/lightcookies/blank.vtex ) failed! Falling back to error texture!
+Unable to AddTextureToSet( materials/effects/lightcookies/blank.vtex ): materials/effects/lightcookies/blank.vtex is wrong format RGBA8888 - expected BGRA8888!
+
+C:\buildworker\citadel_rel_win64\build\src\rendersystem\texturebase.cpp(3761):ResourceHandleToData( materials/effects/lightcookies/flashlight.vtex ) failed! Falling back to error texture!
+Unable to AddTextureToSet( materials/effects/lightcookies/flashlight.vtex ): materials/effects/lightcookies/flashlight.vtex is wrong format RGBA8888 - expected BGRA8888!
+
+Failed loading resource "materials/dev/visualize_depth.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/visualize_implicit_wireframe.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/visualize_implicit.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/implicit_surface.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/hair_noise_lut.vtex_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/hair_composite.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/hair_sim_cs.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/deferred_hair_shadowtile_compute.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/hair_render_ao_volume.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/hair_render_volume.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/hair_shading_cs.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/hair_processing_cs.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/compute_depthbin_cullbits.vmat_c" (ERROR_FILEOPEN: File not found)
+Failed loading resource "materials/dev/compute_tile_cullbits.vmat_c" (ERROR_FILEOPEN: File not found)
+Unable to find fgd file models_gamedata.fgd!
+WARNING: Unable to load the FGD file 'models_gamedata.fgd'.
+FATAL ERROR: CAppSystemDict:Unable to load module modtools (Dependency of application), error 126

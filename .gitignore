@@ -14,3 +14,10 @@ reports/steps/heroes-read/
 # The extracted hero is game data, 86 MB of dmx, vmat and clips. The artifact names the vmdl digest; --steps rebuilds it.
 reports/steps/chain/hornet/
 reports/steps/chain/blender-config/
+# The extension tree Blender needs, copied from the machine-wide user config so it can live on F:.
+tools/blender-home/
+# The CSDK root built on F: from Reduced_CSDK_13 game/bin; it is a tool copy, pinned by digest in the artifact.
+reports/steps/chain/csdk13/
+reports/steps/chain/stage/
+reports/rules*.bmp
+reports/rules*.png

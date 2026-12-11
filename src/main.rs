@@ -5,6 +5,7 @@ mod guide;
 mod measure;
 mod render;
 mod roster;
+mod rules;
 mod steps;
 mod steps_run;
 mod still;
@@ -152,9 +153,13 @@ impl ApplicationHandler for App2 {
             }
             WindowEvent::CursorMoved { position, .. } => {
                 self.pointer = (position.x as f32, position.y as f32);
-                let tab = self.state.hit_tab(self.pointer.0, self.pointer.1);
-                if !tab {
-                    self.state.hit_tile(self.pointer.0, self.pointer.1);
+                if self.state.rules_open {
+                    self.state.hover_rules(self.pointer.0, self.pointer.1);
+                } else {
+                    let tab = self.state.hit_tab(self.pointer.0, self.pointer.1);
+                    if !tab {
+                        self.state.hit_tile(self.pointer.0, self.pointer.1);
+                    }
                 }
                 if let Some(gpu) = self.gpu.as_ref() {
                     gpu.window.request_redraw();
@@ -165,7 +170,9 @@ impl ApplicationHandler for App2 {
                 button: MouseButton::Left,
                 ..
             } => {
-                if self.state.hit_tab(self.pointer.0, self.pointer.1) {
+                if self.state.rules_open {
+                    self.state.click_rules(self.pointer.0, self.pointer.1);
+                } else if self.state.hit_tab(self.pointer.0, self.pointer.1) {
                     let index = self.state.hover_tab.map(|index| index as i32).unwrap_or(0);
                     let current = app::Tab::ALL
                         .iter()
@@ -198,24 +205,60 @@ impl ApplicationHandler for App2 {
                     // Escape closes the step screen first, and only quits from the grid. Enter opens the screen
                     // of the step the spine is on, and closes it again, so one key walks in and out.
                     Key::Named(NamedKey::Escape) => {
-                        if self.state.screen.is_some() {
+                        if self.state.rules_open {
+                            self.state.close_rules();
+                        } else if self.state.screen.is_some() {
                             self.state.close_screen();
                         } else {
                             event_loop.exit();
                         }
                     }
+                    // `R` opens the unmapped-bone page and closes it again. On the page, `E` and `I` decide the row
+                    // the keyboard is on and `S` writes the decisions back, so the page is usable without a mouse.
+                    Key::Character(letter) if letter.eq_ignore_ascii_case("r") => {
+                        if self.state.rules_open {
+                            self.state.close_rules();
+                        } else {
+                            self.state.open_rules();
+                        }
+                    }
+                    Key::Character(letter) if self.state.rules_open && letter.eq_ignore_ascii_case("e") => {
+                        self.state.mark_rule("EXTRA");
+                    }
+                    Key::Character(letter) if self.state.rules_open && letter.eq_ignore_ascii_case("i") => {
+                        self.state.mark_rule("IGNORED");
+                    }
+                    Key::Character(letter) if self.state.rules_open && letter.eq_ignore_ascii_case("s") => {
+                        self.state.save_rules();
+                    }
                     Key::Named(NamedKey::ArrowDown) => {
-                        if self.state.screen.is_some() {
+                        if self.state.rules_open {
+                            self.state.move_rule(1);
+                        } else if self.state.screen.is_some() {
                             self.state.move_feature(1);
                         } else {
                             self.state.move_selection(1);
                         }
                     }
                     Key::Named(NamedKey::ArrowUp) => {
-                        if self.state.screen.is_some() {
+                        if self.state.rules_open {
+                            self.state.move_rule(-1);
+                        } else if self.state.screen.is_some() {
                             self.state.move_feature(-1);
                         } else {
                             self.state.move_selection(-1);
+                        }
+                    }
+                    // A page at a time on the decision page: the list is longer than a frame, so PgDn and PgUp move
+                    // the viewport with the cursor instead of the cursor off the page.
+                    Key::Named(NamedKey::PageDown) => {
+                        if self.state.rules_open {
+                            self.state.move_rule_page(1);
+                        }
+                    }
+                    Key::Named(NamedKey::PageUp) => {
+                        if self.state.rules_open {
+                            self.state.move_rule_page(-1);
                         }
                     }
                     Key::Named(NamedKey::ArrowRight) => self.state.next_tab(1),
@@ -342,6 +385,33 @@ fn main() {
                 state.current_step = number.saturating_sub(1).min(state.screens.len().saturating_sub(1));
                 state.open_screen();
             }
+        }
+        match still::render(&mut state, &output) {
+            Ok(line) => println!("{line}"),
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    // `--rules-still <file.bmp>` draws the unmapped-bone page offscreen, in the same shape as `--still`, so a page of
+    // decisions can be checked without a window or a click.
+    if let Some(index) = std::env::args().position(|argument| argument == "--rules-still") {
+        let output = std::env::args()
+            .nth(index + 1)
+            .unwrap_or_else(|| "reports/rules.bmp".to_string());
+        let discovery = forge::Discovery::load();
+        let roster = roster::Roster::load();
+        let mut state = App::new(&discovery, &roster);
+        state.open_rules();
+        if let Some(at) = std::env::args().position(|argument| argument == "--rule") {
+            if let Some(row) = std::env::args().nth(at + 1).and_then(|value| value.parse::<usize>().ok()) {
+                state.rule_row = row.min(state.rules.rows.len().saturating_sub(1));
+            }
+        }
+        for _ in 0..12 {
+            state.advance(0.02);
         }
         match still::render(&mut state, &output) {
             Ok(line) => println!("{line}"),

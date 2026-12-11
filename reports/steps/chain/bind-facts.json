@@ -1,0 +1,119 @@
+{
+  "schema": "bridge.mod-bind/1",
+  "blender": "5.4.0 Alpha",
+  "hero_vmdl": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet.vmdl",
+  "hero_vmdl_digest": "blake3:240decb377e4017c2445e6860f7811fff1a4cabc61b513200efee49c5c3f84da",
+  "mod_vmdl": "F:\\mods\\weref_content\\models\\heroes_wip\\werewolf\\werewolf.vmdl",
+  "user_dirs": {
+    "BLENDER_USER_CONFIG": "F:\\Documents\\deadlock-model-forge-bridge\\tools\\blender-home\\config",
+    "BLENDER_USER_SCRIPTS": "F:\\Documents\\deadlock-model-forge-bridge\\tools\\blender-home\\scripts",
+    "BLENDER_USER_EXTENSIONS": "F:\\Documents\\deadlock-model-forge-bridge\\tools\\blender-home\\extensions"
+  },
+  "extensions_enabled": [
+    "bl_ext.user_default.pulse_src_ops",
+    "hero_retarget_workbench"
+  ],
+  "dmx_operator": true,
+  "hero": {
+    "body_dmx": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_body.dmx",
+    "mesh": "hornet_body.001",
+    "armature": "hornet_body",
+    "vertices": 56915,
+    "bones": 63,
+    "materials": 4
+  },
+  "mod_body_dmx": "F:\\mods\\weref_content\\models\\heroes_wip\\werewolf\\werewolf_werewolf_model.dmx",
+  "mod_body_bytes": 23180124,
+  "mod": {
+    "body_dmx": "F:\\mods\\weref_content\\models\\heroes_wip\\werewolf\\werewolf_werewolf_model.dmx",
+    "mesh": "werewolf_werewolf_model.001",
+    "armature": "werewolf_werewolf_model",
+    "vertices": 192097,
+    "polygons": 293830,
+    "bones": 209,
+    "materials": 28,
+    "vertex_groups": 122,
+    "bone_names_sample": [
+      "root_motion",
+      "attachWorld",
+      "leg_L_IKTARGET",
+      "leg_R_IKTARGET",
+      "pelvis",
+      "spine_0"
+    ]
+  },
+  "map": {
+    "function": "forge/bonerules.py:363 suggest",
+    "mode": "MAPPED",
+    "rules": 20,
+    "sources": 209,
+    "targets": 63,
+    "states": {
+      "MAPPED": 35,
+      "EXTRA": 0,
+      "IGNORED": 0,
+      "UNMATCHED": 174
+    },
+    "mapped_sample": [
+      {
+        "source": "spine_0",
+        "target": "spine_0"
+      },
+      {
+        "source": "spine_1",
+        "target": "spine_1"
+      },
+      {
+        "source": "spine_2",
+        "target": "spine_2"
+      },
+      {
+        "source": "spine_3",
+        "target": "spine_3"
+      },
+      {
+        "source": "neck_0",
+        "target": "neck_0"
+      },
+      {
+        "source": "clavicle_R",
+        "target": "clavicle_R"
+      },
+      {
+        "source": "arm_upper_R",
+        "target": "arm_upper_R"
+      },
+      {
+        "source": "arm_lower_R",
+        "target": "arm_lower_R"
+      }
+    ],
+    "unmatched": [
+      "root_motion",
+      "attachWorld",
+      "leg_L_IKTARGET",
+      "leg_R_IKTARGET",
+      "pelvis",
+      "head",
+      "bangs_0_r",
+      "bangs_1_r",
+      "bangs_2_r",
+      "bangs_end_r",
+      "bangs_0_l",
+      "bangs_1_l",
+      "bangs_2_l",
+      "bangs_end_l",
+      "backhair_vol_fix_0",
+      "backhair_vol_fix_end",
+      "ear_0_l",
+      "ear_1_l",
+      "ear_end_l",
+      "ear_0_r"
+    ]
+  },
+  "solve": {
+    "refusal": "bone-map-unresolved: pelvis has weights but no target; choose a target, mark it Extra, or Ignore it",
+    "function": "blender/hero_retarget_workbench/weights.py:110"
+  },
+  "code": "solve-refused: bone-map-unresolved"
+}

@@ -5,6 +5,7 @@
 
 use crate::render::{self, Painter};
 use crate::roster::Roster;
+use crate::rules::RuleSet;
 use crate::steps::Screen;
 
 pub const SIDEBAR: f32 = 300.0;
@@ -89,6 +90,10 @@ pub struct App {
     pub screen: Option<usize>,
     pub feature: usize,
     pub screens: Vec<Screen>,
+    /// The unmapped-bone page, opened with `R`. Its rows are a decision to make, not a policy to read.
+    pub rules: RuleSet,
+    pub rules_open: bool,
+    pub rule_row: usize,
 }
 
 impl App {
@@ -126,7 +131,66 @@ impl App {
             screen: None,
             feature: 0,
             screens: crate::steps::screens(),
+            rules: RuleSet::load(),
+            rules_open: false,
+            rule_row: 0,
         }
+    }
+
+    pub fn open_rules(&mut self) {
+        self.rules = RuleSet::load();
+        self.rules_open = true;
+        self.rule_row = 0;
+    }
+
+    pub fn close_rules(&mut self) {
+        self.rules_open = false;
+    }
+
+    pub fn move_rule(&mut self, step: i32) {
+        let count = self.rules.rows.len() as i32;
+        if count == 0 {
+            return;
+        }
+        self.rule_row = (self.rule_row as i32 + step).rem_euclid(count) as usize;
+    }
+
+    /// A page at a time. The viewport follows the cursor, so PgDn moves a screen and keeps the row under it.
+    pub fn move_rule_page(&mut self, pages: i32) {
+        self.move_rule(pages * crate::rules::VISIBLE as i32);
+    }
+
+    /// Set the decision on the row the keyboard is on, and keep the file in step with the window.
+    pub fn mark_rule(&mut self, state: &str) {
+        self.rules.set(self.rule_row, state);
+        let undecided = self.rules.undecided();
+        self.status = match self.rules.save() {
+            Ok(()) => format!("{state} SAVED, {undecided} UNDECIDED"),
+            Err(code) => code,
+        };
+    }
+
+    pub fn save_rules(&mut self) {
+        self.status = match self.rules.save() {
+            Ok(()) => format!("RULE SET SAVED, {} UNDECIDED", self.rules.undecided()),
+            Err(code) => code,
+        };
+    }
+
+    /// A pointer press on the rules page: a button decides its row, and nothing else on the page reacts.
+    pub fn click_rules(&mut self, x: f32, y: f32) -> bool {
+        match self.rules.hit(x, y) {
+            Some((row, state)) => {
+                self.rule_row = row;
+                self.mark_rule(state);
+                true
+            }
+            None => false,
+        }
+    }
+
+    pub fn hover_rules(&mut self, x: f32, y: f32) {
+        self.rules.hover = self.rules.hit(x, y);
     }
 
     /// Open the screen of the step the spine is on. A screen is the step's own page, over the grid.
@@ -469,6 +533,23 @@ impl App {
 
         if let Some(index) = self.screen {
             self.paint_screen(painter, width, height, index);
+        }
+
+        if self.rules_open {
+            let left = SIDEBAR + 28.0;
+            let top = 96.0;
+            self.rules.paint(
+                painter,
+                left,
+                top,
+                width - left - 28.0,
+                height - top - 40.0,
+                self.rule_row,
+            );
+            if self.rule_row < self.rules.rows.len() && self.rule_row >= self.rules.first {
+                let y = top + 70.0 + (self.rule_row - self.rules.first) as f32 * crate::rules::ROW;
+                painter.border(left + 12.0, y, width - left - 52.0, crate::rules::ROW - 6.0, render::GOLD);
+            }
         }
     }
 

@@ -397,6 +397,126 @@ print('MODELDOC_OK',m.__file__,len([n for n in dir(m) if not n.startswith('_')])
     )
 }
 
+/// Blender's own user directories, pointed at F:, so no run writes its config, scripts or extensions to C:.
+fn point_blender_home(command: &mut Command) {
+    let home = "F:/Documents/deadlock-model-forge-bridge/tools/blender-home";
+    command
+        .env("BLENDER_USER_CONFIG", format!("{home}/config"))
+        .env("BLENDER_USER_SCRIPTS", format!("{home}/scripts"))
+        .env("BLENDER_USER_EXTENSIONS", format!("{home}/extensions"));
+}
+
+fn read_facts(path: &Path) -> Option<serde_json::Value> {
+    let text = std::fs::read_to_string(path).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+fn run_chain_script(script: &str, args: &[&str]) -> Result<(Option<i32>, String, String), String> {
+    let blender = tools::blender();
+    let Some(exe) = blender.path.clone() else {
+        return Err("blender-absent".to_string());
+    };
+    let mut command = Command::new(&exe);
+    command
+        .arg("-b")
+        .arg("--factory-startup")
+        .arg("--python")
+        .arg(script)
+        .arg("--");
+    for arg in args {
+        command.arg(arg);
+    }
+    point_blender_home(&mut command);
+    let output = command.output().map_err(|error| format!("blender-run-failed: {error}"))?;
+    Ok((
+        output.status.code(),
+        String::from_utf8_lossy(&output.stdout).to_string(),
+        String::from_utf8_lossy(&output.stderr).to_string(),
+    ))
+}
+
+/// A mod body bound to a hero rig: the two sides are different, so every refusal is a real one.
+fn mod_bind() -> (String, serde_json::Value) {
+    let facts_path = Path::new("reports/steps/chain/bind-facts.json");
+    let _ = std::fs::remove_file(facts_path);
+    let hero = Path::new(CHAIN_VMDL);
+    let hero_digest = std::fs::read(hero).map(|bytes| digest(&bytes)).unwrap_or_default();
+    let mod_vmdl = "F:/mods/weref_content/models/heroes_wip/werewolf/werewolf.vmdl";
+    if !Path::new(mod_vmdl).is_file() {
+        return (
+            "mod-body-absent".to_string(),
+            serde_json::json!({ "missing": mod_vmdl, "function": "chain/porter_bind.py" }),
+        );
+    }
+    let run = run_chain_script(
+        "chain/porter_bind.py",
+        &[CHAIN_VMDL, mod_vmdl, &facts_path.display().to_string(), &hero_digest],
+    );
+    let (exit, stdout, stderr) = match run {
+        Ok(values) => values,
+        Err(code) => return (code.clone(), serde_json::json!({ "missing": "blender.exe through the forge's resolver" })),
+    };
+    let Some(mut facts) = read_facts(facts_path) else {
+        return (
+            "bind-script-wrote-nothing".to_string(),
+            serde_json::json!({
+                "missing": "bind-facts.json from the bind script",
+                "exit": exit,
+                "stderr_tail": stderr.lines().rev().take(6).collect::<Vec<_>>(),
+                "stdout_tail": stdout.lines().rev().take(4).collect::<Vec<_>>(),
+            }),
+        );
+    };
+    if let Some(path) = facts
+        .get("proof")
+        .and_then(|value| value.get("path"))
+        .and_then(|value| value.as_str())
+    {
+        let proof_digest = std::fs::read(path).map(|bytes| digest(&bytes)).unwrap_or_default();
+        facts["proof"]["digest"] = serde_json::Value::String(proof_digest);
+    }
+    if let Some(body) = facts.get("mod_body_dmx").and_then(|value| value.as_str()) {
+        let body_digest = std::fs::read(body).map(|bytes| digest(&bytes)).unwrap_or_default();
+        facts["mod_body_digest"] = serde_json::Value::String(body_digest);
+    }
+    let code = facts
+        .get("code")
+        .and_then(|value| value.as_str())
+        .unwrap_or("bind-code-absent")
+        .to_string();
+    (code, facts)
+}
+
+/// The stage and the compile, through the forge's `compile_stage`, on an F: CSDK root.
+fn stage_compile() -> (String, serde_json::Value) {
+    let facts_path = Path::new("reports/steps/chain/compile-facts.json");
+    let _ = std::fs::remove_file(facts_path);
+    let run = run_chain_script(
+        "chain/stage_compile.py",
+        &[&facts_path.display().to_string()],
+    );
+    let (exit, _stdout, stderr) = match run {
+        Ok(values) => values,
+        Err(code) => return (code.clone(), serde_json::json!({ "missing": "blender.exe" })),
+    };
+    let Some(facts) = read_facts(facts_path) else {
+        return (
+            "compile-script-wrote-nothing".to_string(),
+            serde_json::json!({
+                "missing": "compile-facts.json from the stage script",
+                "exit": exit,
+                "stderr_tail": stderr.lines().rev().take(6).collect::<Vec<_>>(),
+            }),
+        );
+    };
+    let code = facts
+        .get("code")
+        .and_then(|value| value.as_str())
+        .unwrap_or("compile-code-absent")
+        .to_string();
+    (code, facts)
+}
+
 /// The hero this chain ports, the VPK it comes out of, the extracted vmdl, and the chain script.
 pub const CHAIN_VMDL: &str =
     "reports/steps/chain/hornet/models/heroes_staging/hornet_v3/hornet.vmdl";
@@ -504,7 +624,9 @@ fn hero_chain() -> (String, serde_json::Value) {
     };
     let vmdl_digest = std::fs::read(vmdl).map(|bytes| digest(&bytes)).unwrap_or_default();
     let _ = std::fs::remove_file(facts_path);
-    let run = Command::new(&exe)
+    let mut command = Command::new(&exe);
+    point_blender_home(&mut command);
+    let run = command
         .arg("-b")
         .arg("--factory-startup")
         .arg("--python")
@@ -588,5 +710,9 @@ pub fn run() -> Result<Vec<StepResult>, String> {
     push(0, "EXTRACT HERO", code, facts)?;
     let (code, facts) = hero_chain();
     push(4, "HERO CHAIN", code, facts)?;
+    let (code, facts) = mod_bind();
+    push(5, "MOD BIND", code, facts)?;
+    let (code, facts) = stage_compile();
+    push(6, "STAGE COMPILE", code, facts)?;
     Ok(results)
 }
