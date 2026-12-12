@@ -1,0 +1,4 @@
+# The page is pinned by bytes: `page-pin` compares the file on disk to `site/index.pin.json`, and the
+# pages workflow refuses a page that is not the one its pins file names. A checkout that rewrites line
+# endings changes those bytes, so the site tree is kept byte-for-byte and git does no text conversion here.
+site/** -text
