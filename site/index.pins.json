@@ -5,16 +5,7 @@
   "styles": ["controls.css", "bridge.css"],
   "header": {
     "title": "Model Forge Bridge",
-    "state": "forge status not read",
-    "actions": [
-      {
-        "kind": "button",
-        "id": "run",
-        "class": "popit-button surface",
-        "title": "Start a port",
-        "label": "Start a port"
-      }
-    ]
+    "state": "port not started"
   },
   "blocks": [
     { "type": "identity", "heading": "Last run", "ids": ["rows"] },
@@ -31,7 +22,8 @@
     { "src": "contour.js" },
     { "src": "contour-boot.js", "module": true },
     { "src": "contour-audit.js", "module": true },
-    { "src": "forge-gate.js", "module": true }
+    { "src": "forge-gate.js", "module": true },
+    { "src": "app.js", "module": true }
   ],
   "footer": {
     "spans": [

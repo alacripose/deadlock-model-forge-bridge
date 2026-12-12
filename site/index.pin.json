@@ -1,7 +1,7 @@
 {
   "schema": "deadlock-model-forge-bridge.page-pin/1",
-  "page": "blake3:d9b7222218562618489393a2fe52cc946dd96263e584e7cf710d6bba18be9377",
-  "pins": "blake3:cd8081466ba382658b39472ae2cf74eb61aea094eb78b0aab99fd8d3525dc678",
+  "page": "blake3:9b8f908657901d9fbd3503247792cd448fc9985c96d0832ac249c80137c9c4c3",
+  "pins": "blake3:761eea9202d38c7a0342e93c468aa352b493a4fd6acf70cd3324bfaae0cd9ec8",
   "generated_by": "devkit-example page --pins site/index.pins.json --out site/index.html",
   "audited_by": "devkit-example page --audit site/index.html",
   "prose_gate": "prose-fundamentals@3de8be73c521526792cc28bd4ebb726b8dbbe13e tools/family_prose_gate.py blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a, state pass, 0 findings over site/"
