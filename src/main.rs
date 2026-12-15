@@ -4,6 +4,7 @@ mod font;
 mod forge;
 mod guide;
 mod measure;
+mod page_content;
 mod probe;
 mod render;
 mod roster;
@@ -109,7 +110,7 @@ impl ApplicationHandler for App2 {
             event_loop
                 .create_window(
                     Window::default_attributes()
-                        .with_title("Deadlock Model Forge Bridge - T-FORGE-BRIDGE-0001")
+                        .with_title(page_content::WINDOW_TITLE)
                         .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0)),
                 )
                 .expect("window"),
@@ -391,7 +392,7 @@ fn main() {
             .unwrap_or(0);
         let state = std::env::args()
             .nth(index + 2)
-            .unwrap_or_else(|| "MAPPED".to_string());
+            .unwrap_or_else(|| page_content::STATE_MAPPED.to_string());
         let mut rules = rules::RuleSet::load();
         match rules.set(row, &state).and_then(|()| rules.save()) {
             Ok(()) => {

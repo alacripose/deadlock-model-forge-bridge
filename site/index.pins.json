@@ -1,34 +1,76 @@
 {
-  "schema": "deadlock-model-forge-bridge.page/1",
-  "title": "Model Forge Bridge",
-  "theme": "#0c0e11",
-  "styles": ["controls.css", "bridge.css"],
-  "header": {
-    "title": "Model Forge Bridge",
-    "state": "port not started"
-  },
   "blocks": [
-    { "type": "identity", "heading": "Last run", "ids": ["rows"] },
     {
-      "type": "actions",
-      "items": [
-        { "label": "forge", "href": "https://github.com/alacripose/deadlock-model-forge" },
-        { "label": "bridge", "href": "https://github.com/alacripose/deadlock-model-forge-bridge" }
-      ]
+      "heading": "Last run",
+      "ids": [
+        "rows"
+      ],
+      "type": "identity"
     },
-    { "type": "noscript", "text": "no status read without a script" }
-  ],
-  "scripts": [
-    { "src": "contour.js" },
-    { "src": "contour-boot.js", "module": true },
-    { "src": "contour-audit.js", "module": true },
-    { "src": "forge-gate.js", "module": true },
-    { "src": "app.js", "module": true }
+    {
+      "items": [
+        {
+          "href": "https://github.com/alacripose/deadlock-model-forge",
+          "label": "forge"
+        },
+        {
+          "href": "https://github.com/alacripose/deadlock-model-forge-bridge",
+          "label": "bridge"
+        }
+      ],
+      "type": "actions"
+    },
+    {
+      "text": "no status read without a script",
+      "type": "noscript"
+    }
   ],
   "footer": {
     "spans": [
-      { "id": "forge", "class": "mono", "title": "forge probe", "text": "forge status not read" },
-      { "id": "digest", "class": "mono", "title": "digest source", "text": "digests in data" }
+      {
+        "class": "mono",
+        "id": "forge",
+        "text": "forge status not read",
+        "title": "forge probe"
+      },
+      {
+        "class": "mono",
+        "id": "digest",
+        "text": "digests in data",
+        "title": "digest source"
+      }
     ]
-  }
+  },
+  "header": {
+    "state": "port not started",
+    "title": "Model Forge Bridge"
+  },
+  "schema": "deadlock-model-forge-bridge.page/1",
+  "scripts": [
+    {
+      "src": "contour.js"
+    },
+    {
+      "module": true,
+      "src": "contour-boot.js"
+    },
+    {
+      "module": true,
+      "src": "contour-audit.js"
+    },
+    {
+      "module": true,
+      "src": "forge-gate.js"
+    },
+    {
+      "module": true,
+      "src": "app.js"
+    }
+  ],
+  "styles": [
+    "controls.css",
+    "bridge.css"
+  ],
+  "theme": "#0c0e11",
+  "title": "Model Forge Bridge"
 }

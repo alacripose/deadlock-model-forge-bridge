@@ -21,6 +21,10 @@ blake3 = "1"
 name = "page-pin"
 path = "src/bin/page_pin.rs"
 
+[[bin]]
+name = "page-pins"
+path = "src/bin/page_pins.rs"
+
 [profile.release]
 opt-level = 2
 strip = true

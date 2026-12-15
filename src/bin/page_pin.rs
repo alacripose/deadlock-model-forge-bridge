@@ -9,6 +9,9 @@
 
 use std::path::Path;
 
+#[path = "../page_content.rs"]
+mod page_content;
+
 fn digest(path: &str) -> Result<String, String> {
     let bytes =
         std::fs::read(path).map_err(|error| format!("page-pin-unreadable: {path} ({error})"))?;
@@ -55,13 +58,18 @@ fn main() {
             std::process::exit(1);
         }
     };
-    let pins_found = match digest("site/index.pins.json") {
-        Ok(found) => found,
-        Err(refusal) => {
-            eprintln!("REFUSED {refusal}");
+    let pins_text = match std::fs::read_to_string("site/index.pins.json") {
+        Ok(text) => text,
+        Err(error) => {
+            eprintln!("REFUSED page-pin-unreadable: site/index.pins.json ({error})");
             std::process::exit(1);
         }
     };
+    if pins_text.replace("\r\n", "\n") != page_content::pins_json() {
+        eprintln!("REFUSED page-pins-not-from-writer: site/index.pins.json differs from src/page_content.rs");
+        std::process::exit(1);
+    }
+    let pins_found = format!("blake3:{}", blake3::hash(pins_text.as_bytes()).to_hex());
     if found != wanted {
         eprintln!("REFUSED page-pin-mismatch: {page} is {found}, and the pin names {wanted}");
         std::process::exit(1);

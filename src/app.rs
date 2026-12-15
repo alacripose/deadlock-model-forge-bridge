@@ -5,6 +5,7 @@
 //! a footer bar with the artifact digest. No prose on a screen: every value is a number, a name, or a code.
 
 use crate::content::Content;
+use crate::page_content as pages;
 use crate::render::{self, Painter};
 use crate::roster::Roster;
 use crate::rules::RuleSet;
@@ -158,11 +159,9 @@ impl App {
     pub fn mark_rule(&mut self, state: &str) {
         self.status = match self.rules.set(self.rule_row, state) {
             Ok(()) => match self.rules.save() {
-                Ok(()) => format!(
-                    "{state} SAVED · {} OF {} DECIDED",
-                    self.rules.decided(),
-                    self.rules.rows.len()
-                ),
+                Ok(()) => {
+                    pages::saved_rule_line(state, self.rules.decided(), self.rules.rows.len())
+                }
                 Err(code) => code,
             },
             Err(code) => code,
@@ -171,11 +170,7 @@ impl App {
 
     pub fn save_rules(&mut self) {
         self.status = match self.rules.save() {
-            Ok(()) => format!(
-                "RULE SET SAVED · {} OF {} DECIDED",
-                self.rules.decided(),
-                self.rules.rows.len()
-            ),
+            Ok(()) => pages::saved_rules_line(self.rules.decided(), self.rules.rows.len()),
             Err(code) => code,
         };
     }
@@ -284,12 +279,18 @@ impl App {
         painter.rect(0.0, 0.0, width, height, render::GROUND);
         painter.rect(0.0, 0.0, SIDEBAR, height, render::SURFACE);
         painter.rect(SIDEBAR - 1.0, 0.0, 1.0, height, render::LINE);
-        painter.text(24.0, 24.0, 2.2, render::INK, "PORTER");
-        painter.text(24.0, 48.0, 1.0, render::MUTED, "T-FORGE-BRIDGE-0001");
+        painter.text(24.0, 24.0, 2.2, render::INK, pages::EYEBROW);
+        painter.text(24.0, 48.0, 1.0, render::MUTED, pages::ID);
 
         // The guide spine: one row per step, its code at the right, the progress bar above it.
         let spine_y = 92.0;
-        painter.text(24.0, spine_y - 18.0, 1.6, render::MUTED, "GUIDE");
+        painter.text(
+            24.0,
+            spine_y - 18.0,
+            1.6,
+            render::MUTED,
+            pages::GUIDE_HEADING,
+        );
         let done = self.current_step as f32 / self.steps.len().max(1) as f32;
         painter.rect(20.0, spine_y - 4.0, SIDEBAR - 40.0, 2.0, render::LINE);
         painter.rect(
@@ -343,9 +344,15 @@ impl App {
         }
         // The bottom of the sidebar carries the two facts the porter runs by, as the baseline's footer does.
         painter.rect(20.0, height - 66.0, SIDEBAR - 40.0, 1.0, render::LINE);
-        painter.text(24.0, height - 56.0, 1.0, render::GOLD, "MAPPED");
-        painter.text(24.0, height - 40.0, 1.0, render::MUTED, "INFLUENCE CAP 4");
-        painter.text(24.0, height - 24.0, 0.9, render::MUTED, "READ ONLY");
+        painter.text(24.0, height - 56.0, 1.0, render::GOLD, pages::MODE);
+        painter.text(24.0, height - 40.0, 1.0, render::MUTED, pages::MODE_CAP);
+        painter.text(
+            24.0,
+            height - 24.0,
+            0.9,
+            render::MUTED,
+            pages::MODE_READ_ONLY,
+        );
 
         // The segmented tab row, with the moving underline from the baseline's own tab control.
         let left = SIDEBAR + 28.0;
@@ -384,21 +391,17 @@ impl App {
                 &label,
             );
         }
-        let badge = format!(
-            "MAPPED · INFLUENCE 4 · {}",
-            self.steps[self.current_step].name
-        );
+        let badge = pages::mode_line(self.steps[self.current_step].name);
         let wide = crate::font::width(&badge, 1.0);
         painter.text(width - 28.0 - wide, TAB_Y + 11.0, 1.0, render::GOLD, &badge);
 
         // The section label, with this view's own counts at its right.
         let section_y = TAB_Y + TAB_H + 20.0;
         painter.text(left, section_y, 1.6, render::INK, tab_name(index));
-        let counts = format!(
-            "{} ROWS · {} · {}",
+        let counts = pages::rows_line(
             self.content.rows(index),
             self.content.view_code(index),
-            self.status
+            &self.status,
         );
         let wide = crate::font::width(&counts, 1.0);
         painter.text(
@@ -449,7 +452,7 @@ impl App {
                 grid_top + 20.0,
                 1.6,
                 render::MUTED,
-                "TILE-ABSENT",
+                pages::TILE_ABSENT,
             );
             painter.text(
                 left + 18.0,
@@ -688,7 +691,7 @@ impl App {
                 top + 80.0,
                 1.2,
                 render::REFUSED,
-                "feature-absent",
+                pages::FEATURE_ABSENT,
             );
         }
         for (row, feature) in screen.features.iter().enumerate() {
@@ -728,7 +731,7 @@ impl App {
             top + h - 24.0,
             1.0,
             render::MUTED,
-            "ENTER CLOSES · UP/DOWN MOVE · ESC CLOSES OR QUITS",
+            pages::GUIDE_CLOSE_HINT,
         );
     }
 
@@ -760,13 +763,7 @@ impl App {
 }
 
 pub fn tab_name(index: usize) -> &'static str {
-    match index {
-        0 => "PROJECTS",
-        1 => "MODELS",
-        2 => "MATERIALS",
-        3 => "CLIPS",
-        _ => "VIEW",
-    }
+    pages::tab_label(index)
 }
 
 /// A short cut of a long line, so a label stays one line.

@@ -13,6 +13,7 @@ use std::path::Path;
 
 use crate::app::Tile;
 use crate::forge::Discovery;
+use crate::page_content as pages;
 use crate::roster::Roster;
 
 /// The artifact the porter writes at every start.
@@ -304,22 +305,22 @@ impl Content {
             digest: String::new(),
             views: vec![
                 View {
-                    name: "PROJECTS",
+                    name: pages::tab_label(0),
                     code: code_of("projects", &projects),
                     rows: projects,
                 },
                 View {
-                    name: "MODELS",
+                    name: pages::tab_label(1),
                     code: code_of("models", &models),
                     rows: models,
                 },
                 View {
-                    name: "MATERIALS",
+                    name: pages::tab_label(2),
                     code: code_of("materials", &materials),
                     rows: materials,
                 },
                 View {
-                    name: "CLIPS",
+                    name: pages::tab_label(3),
                     code: code_of("clips", &clips),
                     rows: clips,
                 },

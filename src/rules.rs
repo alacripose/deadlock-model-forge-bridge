@@ -9,6 +9,7 @@
 
 use std::path::Path;
 
+use crate::page_content;
 use crate::render::{self, Painter};
 
 pub const PATH: &str = "reports/steps/chain/unmapped-rules.json";
@@ -21,7 +22,11 @@ pub const ROW: f32 = 44.0;
 pub const VISIBLE: usize = 12;
 
 /// What a decision can be. `MAPPED` needs the offered hero bone; the other two need none.
-pub const STATES: [&str; 3] = ["MAPPED", "EXTRA", "IGNORED"];
+pub const STATES: [&str; 3] = [
+    page_content::STATE_MAPPED,
+    page_content::STATE_EXTRA,
+    page_content::STATE_IGNORED,
+];
 
 pub struct Row {
     pub bone: String,
@@ -78,7 +83,7 @@ impl RuleSet {
                         proposed_state: row
                             .get("proposed_state")
                             .and_then(|value| value.as_str())
-                            .unwrap_or("EXTRA")
+                            .unwrap_or(page_content::STATE_EXTRA)
                             .to_string(),
                         evidence: row
                             .get("evidence")
@@ -155,7 +160,7 @@ impl RuleSet {
     /// The state a row offers when nobody has decided it: the proposal, or the offer if the row can be mapped.
     pub fn offered(&self, row: &Row) -> String {
         if !row.target.is_empty() {
-            "MAPPED".to_string()
+            page_content::STATE_MAPPED.to_string()
         } else {
             row.proposed_state.clone()
         }
@@ -171,7 +176,7 @@ impl RuleSet {
         if !STATES.contains(&state) {
             return Err(format!("rule-state-unknown: {state}"));
         }
-        if state == "MAPPED" && entry.target.is_empty() {
+        if state == page_content::STATE_MAPPED && entry.target.is_empty() {
             return Err("rule-set-row-has-no-offer".to_string());
         }
         entry.decided = Some(state.to_string());
@@ -236,20 +241,15 @@ impl RuleSet {
         painter.border(left, top, width, height, render::LINE);
         painter.rect(left, top, width, 2.0, render::GOLD);
 
-        let header = if self.rows.is_empty() {
-            "NO BONES NEED A DECISION".to_string()
-        } else {
-            format!("{} BONES NEED A DECISION", self.rows.len())
-        };
+        let header = page_content::bones_line(self.rows.len());
         painter.text(left + 18.0, top + 16.0, 2.2, render::INK, &header);
-        let sub = format!(
-            "{}  ·  {}  ·  {} RULES  ·  {} BONES  ·  {} OF {} DECIDED",
-            self.hero.to_uppercase(),
-            self.mod_name.to_uppercase(),
+        let sub = page_content::rules_sub_line(
+            &self.hero.to_uppercase(),
+            &self.mod_name.to_uppercase(),
             self.rules,
             self.sources,
             self.decided(),
-            self.rows.len()
+            self.rows.len(),
         );
         painter.text(left + 18.0, top + 42.0, 1.1, render::MUTED, &sub);
         let code = self.code.as_str();
@@ -262,20 +262,26 @@ impl RuleSet {
         painter.text(left + width - 18.0 - wide, top + 18.0, 1.3, tone, code);
         painter.rect(left + 18.0, top + 62.0, width - 36.0, 1.0, render::LINE);
         // Column names, so a row is read the same way every time.
-        painter.text(left + 30.0, top + 66.0, 0.9, render::MUTED, "MOD BONE");
+        painter.text(
+            left + 30.0,
+            top + 66.0,
+            0.9,
+            render::MUTED,
+            page_content::COLUMN_MOD_BONE,
+        );
         painter.text(
             left + 250.0,
             top + 66.0,
             0.9,
             render::MUTED,
-            "OFFERED HERO BONE",
+            page_content::COLUMN_OFFERED,
         );
         painter.text(
             left + width - 210.0,
             top + 66.0,
             0.9,
             render::MUTED,
-            "STATE · DECIDE",
+            page_content::COLUMN_STATE,
         );
 
         let fit = (((height - 96.0 - 34.0) / ROW).floor() as usize).clamp(1, VISIBLE);
@@ -316,7 +322,7 @@ impl RuleSet {
             );
             painter.text(left + 30.0, y + 6.0, 1.3, render::INK, &clip(&row.bone, 26));
             let offer = if row.target.is_empty() {
-                "no same-name hero bone".to_string()
+                page_content::NO_OFFER.to_string()
             } else {
                 row.target.clone()
             };
@@ -354,14 +360,13 @@ impl RuleSet {
                 &state,
             );
 
-            let labels: [(&str, &'static str); 3] =
-                [("MAP", "MAPPED"), ("EXTRA", "EXTRA"), ("IGNORE", "IGNORED")];
+            let labels: [(&str, &'static str); 3] = page_content::DECISION_LABELS;
             let mut x = left + width - 18.0;
             for (label, target) in labels.iter().rev() {
                 let w = crate::font::width(label, 0.85) + 14.0;
                 x -= w;
                 let chosen = row.decided.as_deref() == Some(*target);
-                let open = *target != "MAPPED" || !row.target.is_empty();
+                let open = *target != page_content::STATE_MAPPED || !row.target.is_empty();
                 if chosen {
                     painter.rect(x, y + 18.0, w, 16.0, render::GOLD);
                 } else if open {
@@ -388,18 +393,7 @@ impl RuleSet {
         }
 
         let last = (self.first + fit).min(count);
-        let footer = if count == 0 {
-            "NO ROWS · ESC CLOSES".to_string()
-        } else {
-            format!(
-                "{} OF {} DECIDED · ROWS {}-{} OF {} · S SAVES · UP/DOWN · PGUP/PGDN · ESC CLOSES",
-                self.decided(),
-                count,
-                self.first + 1,
-                last,
-                count
-            )
-        };
+        let footer = page_content::rules_footer(self.decided(), count, self.first, last);
         painter.text(
             left + 18.0,
             top + height - 24.0,
@@ -420,10 +414,10 @@ impl RuleSet {
 /// The solve's last answer, from `bind-facts.json`: its code, its mapped count and its refusal.
 fn solve_line() -> String {
     let Ok(text) = std::fs::read_to_string(BIND) else {
-        return "SOLVE bind-facts-absent".to_string();
+        return page_content::solve_absent_line();
     };
     let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else {
-        return "SOLVE bind-facts-unreadable".to_string();
+        return page_content::solve_unreadable_line();
     };
     let code = value
         .get("code")
@@ -431,11 +425,11 @@ fn solve_line() -> String {
         .unwrap_or("bind-code-absent");
     let states = value.get("map").and_then(|map| map.get("states"));
     let mapped = states
-        .and_then(|states| states.get("MAPPED"))
+        .and_then(|states| states.get(page_content::STATE_MAPPED))
         .and_then(|value| value.as_u64())
         .unwrap_or(0);
     let unmatched = states
-        .and_then(|states| states.get("UNMATCHED"))
+        .and_then(|states| states.get(page_content::STATE_UNMATCHED))
         .and_then(|value| value.as_u64())
         .unwrap_or(0);
     let processed = value
@@ -443,10 +437,7 @@ fn solve_line() -> String {
         .and_then(|solve| solve.get("processed"))
         .and_then(|value| value.as_u64())
         .unwrap_or(0);
-    format!(
-        "SOLVE {} · MAPPED {} · UNMATCHED {} · SOLVED {}",
-        code, mapped, unmatched, processed
-    )
+    page_content::solve_line(code, mapped, unmatched, processed)
 }
 
 /// A short cut of a long line, so a row stays one row.
