@@ -26,7 +26,7 @@ concurrency:
 env:
   # The family prose gate of record, at its pin. It carries its own BLAKE3, so nothing is installed
   # and no token is read: the tarball is public and the gate runs from the checkout it makes.
-  PROSE_PIN: 3de8be73c521526792cc28bd4ebb726b8dbbe13e
+  PROSE_PIN: 3dc3ae0b5bb1da5a71da1271f092dbda640a4cd4
 
 jobs:
   pin:
