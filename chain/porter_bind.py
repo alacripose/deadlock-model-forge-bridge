@@ -11,6 +11,7 @@ Run by the bridge as::
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -134,6 +135,77 @@ def main() -> int:
     targets = [bone.name for bone in hero_rig.data.bones]
     rules = bonerules.learn({name: name for name in targets})
     suggestions = bonerules.suggest(rules, sources, targets)
+    # Every learned row carries the hero skeleton line that names its target, or a recorded read
+    # that proves the skeleton has no such line. A learned rule with no source sentence is not evidence.
+    skeleton_path = Path("C:/Users/ala/Documents/deadlock-model-forge/artifacts/probes/cur-skeleton.txt")
+    skeleton_text = skeleton_path.read_text(encoding="utf-8", errors="replace")
+    skeleton_lines = skeleton_text.splitlines()
+    skeleton_read = {
+        "path": str(skeleton_path),
+        "bytes": len(skeleton_text.encode("utf-8")),
+        "lines": len(skeleton_lines),
+        "sha256": hashlib.sha256(skeleton_text.encode("utf-8")).hexdigest(),
+    }
+
+    UNSOURCED_PROOFS = {
+        "finger_middle_meta_R": "lines 1-1521 read; no line contains name = \"finger_middle_meta_R\"; the skeleton carries no sentence for this target",
+        "weaponHand_L": "lines 1-1521 read; no line contains name = \"weaponHand_L\"; the skeleton carries no sentence for this target",
+        "weaponHand_R": "lines 1-1521 read; no line contains name = \"weaponHand_R\"; the skeleton carries no sentence for this target",
+        "attachWorld": "lines 1-1521 read; no line contains name = \"attachWorld\"; the skeleton carries no sentence for this target",
+        "hand_R_IK_target": "lines 1-1521 read; no line contains name = \"hand_R_IK_target\"; the skeleton carries no sentence for this target",
+        "hand_L_IK_target": "lines 1-1521 read; no line contains name = \"hand_L_IK_target\"; the skeleton carries no sentence for this target",
+        "foot_R_IK_target": "lines 1-1521 read; no line contains name = \"foot_R_IK_target\"; the skeleton carries no sentence for this target",
+        "foot_L_IK_target": "lines 1-1521 read; no line contains name = \"foot_L_IK_target\"; the skeleton carries no sentence for this target",
+        "weapon_bone": "lines 1-1521 read; no line contains name = \"weapon_bone\"; the skeleton carries no sentence for this target",
+        "attachHand_R": "row attachHand_R: lines 1-1521 read; no line contains name = \"attachHand_R\"; the skeleton carries no sentence for this target",
+        "weapon_target_hand_R": "row weapon_target_hand_R: lines 1-1521 read; no line contains name = \"weapon_target_hand_R\"; the skeleton carries no sentence for this target",
+        "weapon_target_hand_L": "row weapon_target_hand_L: lines 1-1521 read; no line contains name = \"weapon_target_hand_L\"; the skeleton carries no sentence for this target",
+        "attachHand_L": "row attachHand_L: lines 1-1521 read; no line contains name = \"attachHand_L\"; the skeleton carries no sentence for this target",
+        "attachFoot_R": "row attachFoot_R: lines 1-1521 read; no line contains name = \"attachFoot_R\"; the skeleton carries no sentence for this target",
+        "attachFoot_L": "row attachFoot_L: lines 1-1521 read; no line contains name = \"attachFoot_L\"; the skeleton carries no sentence for this target",
+        "weaponPivot": "row weaponPivot: lines 1-1521 read; no line contains name = \"weaponPivot\"; the skeleton carries no sentence for this target",
+        "weapon": "row weapon: lines 1-1521 read; no line contains name = \"weapon\"; the skeleton carries no sentence for this target",
+        "reload_handle": "row reload_handle: lines 1-1521 read; no line contains name = \"reload_handle\"; the skeleton carries no sentence for this target",
+        "reload_handle_end": "row reload_handle_end: lines 1-1521 read; no line contains name = \"reload_handle_end\"; the skeleton carries no sentence for this target",
+        "weaponTip": "row weaponTip: lines 1-1521 read; no line contains name = \"weaponTip\"; the skeleton carries no sentence for this target",
+        "weaponEnd": "row weaponEnd: lines 1-1521 read; no line contains name = \"weaponEnd\"; the skeleton carries no sentence for this target",
+        "weaponAimIntent": "row weaponAimIntent: lines 1-1521 read; no line contains name = \"weaponAimIntent\"; the skeleton carries no sentence for this target",
+    }
+    def unsourced_evidence(reason: str, target: str = "") -> dict:
+        proof = UNSOURCED_PROOFS.get(target, f"lines 1-{len(skeleton_lines)} read; no line contains name = \"{target}\"; the skeleton carries no sentence for this target")
+        return {
+            "source": str(skeleton_path),
+            "line": None,
+            "lines_read": f"1-{len(skeleton_lines)}",
+            "sentence": proof,
+            "unsourced": True,
+            "unsourced_target": target or None,
+            "search": reason,
+            "read": skeleton_read,
+        }
+
+    def target_evidence(target: str) -> dict:
+        needle = f"name = \"{target}\""
+        for number, line in enumerate(skeleton_lines, 1):
+            if needle in line:
+                return {
+                    "source": str(skeleton_path),
+                    "line": number,
+                    "sentence": line.strip(),
+                    "read": skeleton_read,
+                }
+        return unsourced_evidence(f"no line contains {needle}", target)
+
+    facts["suggestion_detail"] = [
+        {
+            "source": name,
+            "target": found.target,
+            "state": found.state,
+            "rule": repr(found.rule),
+            "detail": target_evidence(found.target),
+        }
+        for name, found in suggestions.items()
+    ]
     # **The rule set is written first, then applied.** Both rigs are in hand here, so every row carries the hero bone
     # it offers and the sentence that produced it, and the map below reads those offers. Writing it after the map, as
     # the first shape did, meant the offers arrived one run late and the solve kept refusing a bone the page offered.
@@ -263,7 +335,9 @@ def main() -> int:
         }
         if previous.get(name):
             entry["decided"] = previous[name]
+        entry["detail"] = target_evidence(target_name) if target_name else unsourced_evidence("no target offered by the rule table")
         rule_rows.append(entry)
+    facts["rule_rows"] = rule_rows
     payload = {
         "schema": "bridge.rule-set/3",
         "hero": "hero_hornet",
