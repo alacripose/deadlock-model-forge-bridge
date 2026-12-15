@@ -1,4 +1,5 @@
 //! Family look writers: contour, design tokens, layout and motion.
+use crate::palette;
 use crate::render::Painter;
 pub const CONTOUR_JS: &str = "blake3:d0e3218f58c7f6d773f25c9d387e8374e7584154d02356023629eaa1ccbdd3c9";
 pub const CONTOUR_JSON: &str = "blake3:7fbbf2621774c2f05e7bf364e3555ec48495c3925808fe2986e0c3a8d889352b";
@@ -56,14 +57,15 @@ impl Material {
         }
     }
     pub fn wash(self) -> [f32; 3] {
-        match self {
-            Material::Paper | Material::Card => [0.165, 0.125, 0.071],
-            Material::Glass => [0.043, 0.051, 0.059],
-            Material::Tint => [0.690, 0.553, 0.341],
-            Material::Ink => [0.902, 0.859, 0.761],
-            Material::Accent => [0.851, 0.788, 0.651],
-            Material::Bare => [0.0, 0.0, 0.0],
-        }
+        let color = match self {
+            Material::Paper | Material::Card => palette::color("window"),
+            Material::Glass => palette::color("panel"),
+            Material::Tint => palette::color("accent"),
+            Material::Ink => palette::color("text"),
+            Material::Accent => palette::color("hazard_light"),
+            Material::Bare => [0.0, 0.0, 0.0, 0.0],
+        };
+        [color[0], color[1], color[2]]
     }
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -155,7 +157,8 @@ pub fn mix(a: [f32; 4], b: [f32; 4], t: f32) -> [f32; 4] {
 /// Paint one family contour surface: clipped body, material wash, frame stroke.
 pub fn surface(painter: &mut Painter, x: f32, y: f32, w: f32, h: f32, material: Material, active: bool, hovered: bool, alpha: f32) {
     if w < 2.0 || h < 2.0 || alpha <= 0.0 { return; }
-    let base = if active { [0.165, 0.125, 0.071, alpha] } else if hovered { [0.118, 0.094, 0.055, alpha] } else { [0.078, 0.063, 0.043, alpha] };
+    let base = if active { palette::color("title_active") } else if hovered { palette::color("button_hover") } else { palette::color("window") };
+    let base = [base[0], base[1], base[2], alpha];
     let fill = points_at(x, y, w, h, CLIP_PAD);
     painter.polygon(&fill, base);
     let (opacity, rim) = material.layer();
@@ -166,9 +169,9 @@ pub fn surface(painter: &mut Painter, x: f32, y: f32, w: f32, h: f32, material: 
         painter.rect(x + 10.0, y + CLIP_PAD + 1.0, (w - 20.0).max(1.0), 1.0, [wash[0], wash[1], wash[2], rim * 0.55 * alpha]);
     }
     let frame = points_at(x, y, w, h, FRAME_PAD);
-    let primary = [0.690, 0.553, 0.341, 1.0];
-    let edge = [0.953, 0.804, 0.529, 1.0];
-    let ink = [0.902, 0.859, 0.761, 1.0];
+    let primary = palette::color("accent");
+    let edge = palette::color("hazard_light");
+    let ink = palette::color("text");
     let stroke = if active { mix(primary, edge, 0.85) } else if hovered { mix(primary, ink, 0.45) } else { mix(primary, ink, 0.18) };
     let (_, width) = (0.62f32, 1.5f32);
     let tone = [stroke[0], stroke[1], stroke[2], (if active || hovered { 0.95 } else { 0.62 }) * alpha];
@@ -177,7 +180,9 @@ pub fn surface(painter: &mut Painter, x: f32, y: f32, w: f32, h: f32, material: 
 
 pub fn window_frame(painter: &mut Painter, width: f32, height: f32) {
     let frame = contour_points(width, height, FRAME_PAD);
-    painter.stroke(&frame, 1.5, [0.690, 0.553, 0.341, 0.85], true);
+    let mut color = palette::color("accent");
+    color[3] = 0.85;
+    painter.stroke(&frame, 1.5, color, true);
 }
 
 /// Moving contour sheen inside a bar or tile; the phase comes from family motion time.
@@ -186,7 +191,8 @@ pub fn sheen(painter: &mut Painter, x: f32, y: f32, w: f32, _h: f32, time: f32, 
     let travel = (time * 0.22).fract();
     let band_w = 54.0;
     let px = x + 12.0 + (w - 24.0 - band_w) * travel;
-    let tone = [0.902, 0.859, 0.761, 0.12 * alpha];
+    let mut tone = palette::color("text");
+    tone[3] = 0.12 * alpha;
     painter.rect(px, y + 8.0, band_w, 1.5, tone);
     painter.rect(px + 12.0, y + 11.0, band_w * 0.55, 1.0, tone);
 }
@@ -198,7 +204,8 @@ pub fn write_register_report(path: &str) -> std::io::Result<()> {
             "contour": {"source": "F:/Documents/popit-shell/ui/contour.js", "digest": CONTOUR_JS, "register": "F:/Documents/popit-shell/ui/contour.json", "register_digest": CONTOUR_JSON},
             "design": {"source": "F:/Documents/popit-shell/tools/landing_project_style.py", "digest": DESIGN_WRITER, "tokens": "F:/Documents/popit-shell/ui/contour-theme.css", "tokens_digest": CONTOUR_THEME_CSS, "controls": "F:/Documents/popit-shell/ui/controls.css", "controls_digest": CONTROLS_CSS, "app_base": "F:/Documents/popit-shell/app_base.py", "app_base_digest": APP_BASE},
             "layout": {"source": "F:/Documents/popit-shell/tools/landing_project_render.py", "digest": LAYOUT_WRITER, "family_look": "F:/Documents/popit-shell/tools/family_look.json", "family_look_digest": FAMILY_LOOK_JSON, "family_look_doc": "F:/Documents/popit-shell/docs/family-look.md", "family_look_doc_digest": FAMILY_LOOK_MD},
-            "motion": {"source": "F:/Documents/popit-shell/ui/contour-theme.css", "digest": CONTOUR_THEME_CSS, "devkit": "orchestration-devkit/src/contour.rs", "devkit_digest": DEVKIT_CONTOUR, "profiles": ["reveal", "pop", "fold", "snap", "sweep"], "millis": [220, 220, 220, 140, 220], "bezier": [0.22, 0.68, 0.28, 1.0]}
+            "motion": {"source": "F:/Documents/popit-shell/ui/contour-theme.css", "digest": CONTOUR_THEME_CSS, "devkit": "orchestration-devkit/src/contour.rs", "devkit_digest": DEVKIT_CONTOUR, "profiles": ["reveal", "pop", "fold", "snap", "sweep"], "millis": [220, 220, 220, 140, 220], "bezier": [0.22, 0.68, 0.28, 1.0]},
+            "palette": {"register": palette::loaded().source, "revision": palette::loaded().revision, "digest": palette::loaded().digest}
         },
         "contour": {
             "corner_px": [7.67, 11.0], "corner_units": CORNER_UNITS, "bar_height": BAR_HEIGHT, "clip_pad": CLIP_PAD, "frame_pad": FRAME_PAD, "stroke_width": 1.5, "frame": "popit", "stroke_mix": 0.62,

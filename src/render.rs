@@ -2,17 +2,18 @@
 use std::sync::Arc;
 use wgpu::util::DeviceExt;
 use crate::font;
+use crate::palette;
 
-/// Family palette from devkit contour.rs and popit-shell contour-theme.css.
-pub const GROUND: [f32; 4] = [0.047, 0.055, 0.067, 1.0];
-pub const SURFACE: [f32; 4] = [0.078, 0.063, 0.043, 1.0];
-pub const SURFACE_LIFT: [f32; 4] = [0.165, 0.125, 0.071, 1.0];
-pub const LINE: [f32; 4] = [0.690, 0.553, 0.341, 0.36];
-pub const INK: [f32; 4] = [0.902, 0.859, 0.761, 1.0];
-pub const MUTED: [f32; 4] = [0.612, 0.702, 0.678, 1.0];
-pub const GOLD: [f32; 4] = [0.953, 0.804, 0.529, 1.0];
-pub const OK: [f32; 4] = [0.325, 0.839, 0.780, 1.0];
-pub const REFUSED: [f32; 4] = [0.886, 0.400, 0.310, 1.0];
+/// Every colour is a named token from the family palette register.
+pub fn ground() -> [f32; 4] { palette::color("desktop") }
+pub fn surface() -> [f32; 4] { palette::color("window") }
+pub fn surface_lift() -> [f32; 4] { palette::color("title_active") }
+pub fn line() -> [f32; 4] { let mut color = palette::color("window_border"); color[3] = 0.36; color }
+pub fn ink() -> [f32; 4] { palette::color("text") }
+pub fn muted() -> [f32; 4] { palette::color("secondary_text") }
+pub fn gold() -> [f32; 4] { palette::color("accent") }
+pub fn ok() -> [f32; 4] { palette::color("accent") }
+pub fn refused() -> [f32; 4] { palette::color("hazard_light") }
 
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
@@ -64,10 +65,34 @@ impl Painter {
     }
 
     pub fn text(&mut self, x: f32, y: f32, scale: f32, color: [f32; 4], text: &str) -> f32 {
-        let mut cells = Vec::new();
-        font::rects(text, x, y, scale, &mut cells);
-        for (cx, cy, cw, ch) in cells { self.rect(cx, cy, cw, ch, color); }
-        font::width(text, scale)
+        let size = font::size_for(scale);
+        let metrics = font::metrics(size);
+        let baseline = y + metrics.ascent;
+        let mut cursor = x;
+        for character in text.chars() {
+            if let Some(image) = font::rasterize(character, size) {
+                let left = cursor + image.placement.left as f32;
+                let top = baseline - image.placement.top as f32;
+                let width = image.placement.width as usize;
+                let height = image.placement.height as usize;
+                for row in 0..height {
+                    for column in 0..width {
+                        let alpha = image.data[row * width + column] as f32 / 255.0;
+                        if alpha > 0.0 {
+                            self.rect(
+                                left + column as f32,
+                                top + row as f32,
+                                1.0,
+                                1.0,
+                                [color[0], color[1], color[2], color[3] * alpha],
+                            );
+                        }
+                    }
+                }
+            }
+            cursor += font::advance(character, size);
+        }
+        cursor - x
     }
 
     pub fn polygon(&mut self, points: &[[f32; 2]], color: [f32; 4]) {
@@ -221,7 +246,7 @@ impl Renderer {
                     resolve_target: None,
                     ops: wgpu::Operations {
                         load: wgpu::LoadOp::Clear(wgpu::Color {
-                            r: GROUND[0] as f64, g: GROUND[1] as f64, b: GROUND[2] as f64, a: 1.0,
+                            r: ground()[0] as f64, g: ground()[1] as f64, b: ground()[2] as f64, a: 1.0,
                         }),
                         store: wgpu::StoreOp::Store,
                     },

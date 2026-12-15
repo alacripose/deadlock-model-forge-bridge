@@ -292,13 +292,13 @@ impl App {
         let indicator_target = index as f32 * (TAB_W + 8.0);
         self.tab_indicator += (indicator_target - self.tab_indicator) * 0.25;
 
-        painter.rect(0.0, 0.0, width, height, render::GROUND);
+        painter.rect(0.0, 0.0, width, height, render::ground());
         family::surface(painter, 4.0, 4.0, width - 8.0, BAR_H, Material::Paper, false, false, 1.0);
-        painter.text(24.0, 18.0, 2.2, render::INK, "PORTER");
-        painter.text(132.0, 24.0, 1.0, render::MUTED, "T-FORGE-BRIDGE-0001 · DEADLOCK MODEL FORGE BRIDGE");
+        painter.text(24.0, 18.0, 2.2, render::ink(), "PORTER");
+        painter.text(132.0, 24.0, 1.0, render::muted(), "T-FORGE-BRIDGE-0001 · DEADLOCK MODEL FORGE BRIDGE");
         let top_badge = format!("{} · INFLUENCE CAP {} · {}", self.status, self.influence_cap, self.steps[self.current_step].name);
         let top_wide = crate::font::width(&top_badge, 0.9);
-        painter.text(width - 26.0 - top_wide, 24.0, 0.9, render::GOLD, &clip(&top_badge, 70));
+        painter.text(width - 26.0 - top_wide, 24.0, 0.9, render::gold(), &clip(&top_badge, 70));
         family::sheen(painter, 8.0, 4.0, width - 16.0, BAR_H, self.time, 1.0);
 
         family::surface(painter, 6.0, 56.0, SIDEBAR - 12.0, height - 62.0, Material::Glass, false, false, 0.98);
@@ -313,17 +313,17 @@ impl App {
             let shift = if active { pop.dy * 0.4 } else { 0.0 };
             family::surface(painter, x, y + shift, w, h, if active { Material::Card } else { Material::Glass }, active, false, if active { pop.alpha.max(0.65) } else { 1.0 });
             let wide = crate::font::width(label, 1.1);
-            painter.text(x + (w - wide) / 2.0, y + shift + 8.0, 1.1, if active { render::INK } else { render::MUTED }, label);
+            painter.text(x + (w - wide) / 2.0, y + shift + 8.0, 1.1, if active { render::ink() } else { render::muted() }, label);
         }
-        painter.rect(16.0 + self.sidebar_indicator, 88.0, tab_w, 2.0, render::GOLD);
+        painter.rect(16.0 + self.sidebar_indicator, 88.0, tab_w, 2.0, render::gold());
 
         if !self.rules_open {
             let spine_y = 112.0;
-            painter.text(24.0, spine_y - 18.0, 1.2, render::MUTED, "STEPS");
+            painter.text(24.0, spine_y - 18.0, 1.2, render::muted(), "STEPS");
             let done = self.current_step as f32 / self.steps.len().max(1) as f32;
             family::surface(painter, 16.0, spine_y - 8.0, SIDEBAR - 32.0, 10.0, Material::Tint, false, false, 1.0);
-            painter.rect(22.0, spine_y - 4.0, SIDEBAR - 44.0, 2.0, render::LINE);
-            painter.rect(22.0, spine_y - 4.0, (SIDEBAR - 44.0) * done, 2.0, render::GOLD);
+            painter.rect(22.0, spine_y - 4.0, SIDEBAR - 44.0, 2.0, render::line());
+            painter.rect(22.0, spine_y - 4.0, (SIDEBAR - 44.0) * done, 2.0, render::gold());
             for (row, step) in self.steps.iter().enumerate() {
                 let y = spine_y + 10.0 + row as f32 * ROW;
                 if y > height - 76.0 { break; }
@@ -332,50 +332,50 @@ impl App {
                     let pulse = 0.5 + 0.5 * (self.time * 2.0).sin();
                     family::surface(painter, 16.0, y - 4.0, SIDEBAR - 32.0, ROW - 2.0, Material::Tint, true, false, 0.45 + 0.55 * pulse);
                 }
-                let colour = if active { render::INK } else { render::MUTED };
+                let colour = if active { render::ink() } else { render::muted() };
                 painter.text(24.0, y, 1.3, colour, &format!("{:02}", step.number));
                 painter.text(48.0, y, 1.3, colour, step.name);
                 let code = step.state.code();
                 let wide = crate::font::width(code, 0.95);
                 let tone = match step.state {
-                    StepState::Ready => render::OK, StepState::NeedsBlender => render::MUTED,
-                    StepState::Refused(_) => render::REFUSED,
+                    StepState::Ready => render::ok(), StepState::NeedsBlender => render::muted(),
+                    StepState::Refused(_) => render::refused(),
                 };
                 if (SIDEBAR - 24.0 - wide) > 48.0 + crate::font::width(step.name, 1.3) + 6.0 {
                     painter.text(SIDEBAR - 24.0 - wide, y + 1.0, 0.95, tone, code);
                 }
             }
         } else {
-            painter.text(24.0, 104.0, 1.2, render::MUTED, "SOLVE");
+            painter.text(24.0, 104.0, 1.2, render::muted(), "SOLVE");
             let decided = self.rules.decided();
             let total = self.rules.rows.len();
-            painter.text(24.0, 122.0, 1.4, render::INK, &format!("{} / {} DECIDED", decided, total));
-            painter.text(24.0, 144.0, 1.0, render::GOLD, &self.rules.solve);
-            if self.rules.rows.is_empty() { painter.text(24.0, 168.0, 1.1, render::REFUSED, &self.rules.code); }
+            painter.text(24.0, 122.0, 1.4, render::ink(), &format!("{} / {} DECIDED", decided, total));
+            painter.text(24.0, 144.0, 1.0, render::gold(), &self.rules.solve);
+            if self.rules.rows.is_empty() { painter.text(24.0, 168.0, 1.1, render::refused(), &self.rules.code); }
             for (row, entry) in self.rules.rows.iter().enumerate().take(15) {
                 let y = 170.0 + row as f32 * ROW;
                 if y > height - 86.0 { break; }
                 let state = entry.decided.clone().unwrap_or_else(|| self.rules.offered(entry));
                 let active = row == self.rule_row && self.rules_open;
                 if active { family::surface(painter, 16.0, y - 4.0, SIDEBAR - 32.0, ROW - 2.0, Material::Tint, true, false, 0.9); }
-                painter.text(24.0, y, 1.15, if active { render::INK } else { render::MUTED }, &clip(&entry.bone, 18));
-                let tone = if state == "MAPPED" { render::OK } else if state == "IGNORED" { render::MUTED } else { render::GOLD };
+                painter.text(24.0, y, 1.15, if active { render::ink() } else { render::muted() }, &clip(&entry.bone, 18));
+                let tone = if state == "MAPPED" { render::ok() } else if state == "IGNORED" { render::muted() } else { render::gold() };
                 let wide = crate::font::width(&state, 0.95);
                 painter.text(SIDEBAR - 22.0 - wide, y + 1.0, 0.95, tone, &state);
             }
         }
-        painter.rect(20.0, height - 66.0, SIDEBAR - 40.0, 1.0, render::LINE);
-        painter.text(24.0, height - 54.0, 1.0, render::GOLD, "MAPPED");
+        painter.rect(20.0, height - 66.0, SIDEBAR - 40.0, 1.0, render::line());
+        painter.text(24.0, height - 54.0, 1.0, render::gold(), "MAPPED");
         let cap = format!("INFLUENCE CAP {} · C", self.influence_cap);
-        painter.text(24.0, height - 38.0, 1.0, if self.influence_cap == 8 { render::OK } else { render::MUTED }, &cap);
-        painter.text(24.0, height - 22.0, 0.9, render::MUTED, if self.modeldoc_node_ready() { "MODELDOC NODE READY" } else { "MODELDOC NODE REQUIRED FOR 8" });
+        painter.text(24.0, height - 38.0, 1.0, if self.influence_cap == 8 { render::ok() } else { render::muted() }, &cap);
+        painter.text(24.0, height - 22.0, 0.9, render::muted(), if self.modeldoc_node_ready() { "MODELDOC NODE READY" } else { "MODELDOC NODE REQUIRED FOR 8" });
 
         let left = Self::main_left();
         let right = Self::main_right(width);
         let main_w = right - left;
         let tab_age = (self.time - self.tab_changed_at) * 1000.0;
         let fold = family::sample(Motion::Fold, tab_age, false);
-        painter.rect(left + self.tab_indicator, TAB_Y + TAB_H + 2.0, TAB_W, 2.0, render::GOLD);
+        painter.rect(left + self.tab_indicator, TAB_Y + TAB_H + 2.0, TAB_W, 2.0, render::gold());
         for (at, tab) in Tab::ALL.iter().enumerate() {
             let (x, y, w, h) = Self::tab_rect(at);
             let active = *tab == self.tab;
@@ -384,7 +384,7 @@ impl App {
             family::surface(painter, x, y + shift, w, h, if active { Material::Card } else { Material::Glass }, active, hovered, if active { fold.alpha.max(0.7) } else { 1.0 });
             let label = format!("{} {}", tab_name(at), self.tiles[at].len());
             let wide = crate::font::width(&label, 1.1);
-            painter.text(x + (w - wide) / 2.0, y + shift + 9.0, 1.1, if active { render::INK } else { render::MUTED }, &label);
+            painter.text(x + (w - wide) / 2.0, y + shift + 9.0, 1.1, if active { render::ink() } else { render::muted() }, &label);
         }
         let snap = family::sample(Motion::Snap, self.time * 1000.0, false);
         let actions = Self::actions();
@@ -404,23 +404,23 @@ impl App {
             family::surface(painter, ax, ay, aw, ACTION_H, material, matches!(action, Action::OpenMaterial) && hovered, hovered, if allowed { (0.6 + 0.4 * snap.alpha).min(1.0) } else { 0.78 });
             let label = clip(&action.label(), 24);
             let wide = crate::font::width(&label, 0.95);
-            painter.text(ax + ((aw - wide) / 2.0).max(4.0), ay + 10.0, 0.95, if allowed { render::INK } else { render::MUTED }, &label);
+            painter.text(ax + ((aw - wide) / 2.0).max(4.0), ay + 10.0, 0.95, if allowed { render::ink() } else { render::muted() }, &label);
             self.action_rects.push((ax, ay, aw, ACTION_H, action));
         }
 
         let section_y = SECTION_Y;
-        painter.text(left, section_y, 1.6, render::INK, tab_name(index));
+        painter.text(left, section_y, 1.6, render::ink(), tab_name(index));
         let counts = format!("{} ROWS · {} · {}", self.content.rows(index), self.content.view_code(index), clip(&self.status, 42));
         let wide = crate::font::width(&counts, 0.95);
-        painter.text(right - wide, section_y + 2.0, 0.95, render::MUTED, &counts);
+        painter.text(right - wide, section_y + 2.0, 0.95, render::muted(), &counts);
         let anchor_line = if index == 2 {
             let dropped = crate::guide::value().get("render_paths").and_then(|paths| paths.get("dropped_names")).and_then(|value| value.as_u64()).unwrap_or(0);
             format!("{} · PBR CSDK13 DROPPED {} · CSDK12 CARRY", self.steps[self.current_step].anchor, dropped)
         } else {
             self.steps[self.current_step].anchor.to_string()
         };
-        painter.text(left, section_y + 18.0, 0.95, render::MUTED, &clip(&anchor_line, 80));
-        painter.rect(left, section_y + 32.0, main_w, 1.0, render::LINE);
+        painter.text(left, section_y + 18.0, 0.95, render::muted(), &clip(&anchor_line, 80));
+        painter.rect(left, section_y + 32.0, main_w, 1.0, render::line());
 
         let gap = 16.0;
         let columns = 2.0;
@@ -437,8 +437,8 @@ impl App {
         let grid_top = viewport_top - self.scroll;
         if count == 0 {
             family::surface(painter, left, grid_top, main_w, TILE_H, Material::Glass, false, false, 1.0);
-            painter.text(left + 18.0, grid_top + 20.0, 1.6, render::MUTED, "TILE-ABSENT");
-            painter.text(left + 18.0, grid_top + 46.0, 1.2, render::REFUSED, self.content.view_code(index));
+            painter.text(left + 18.0, grid_top + 20.0, 1.6, render::muted(), "TILE-ABSENT");
+            painter.text(left + 18.0, grid_top + 46.0, 1.2, render::refused(), self.content.view_code(index));
         } else {
             let tiles = self.current_tiles().to_vec();
             let largest = self.tiles.get(index).map(|list| list.iter().flat_map(|tile| tile.bars.iter().copied()).fold(0.0f32, f32::max)).unwrap_or(0.0).max(1.0);
@@ -458,25 +458,25 @@ impl App {
                 let y = base_y - lift + sel_dy + (1.0 - reveal.alpha) * 10.0;
                 let alpha = 0.25 + 0.75 * reveal.alpha;
                 family::surface(painter, base_x, y, tile_w, TILE_H, if selected { Material::Paper } else { Material::Card }, selected, hovered, alpha);
-                painter.rect(base_x + 10.0, y + 10.0, 2.0, TILE_H - 20.0, if tile.code == "OK" { render::OK } else { render::REFUSED });
-                painter.text(base_x + 20.0, y + 14.0, 1.5, render::INK, &clip(&tile.label, 24));
-                painter.text(base_x + 20.0, y + 38.0, 1.0, render::MUTED, &clip(&tile.value, 32));
+                painter.rect(base_x + 10.0, y + 10.0, 2.0, TILE_H - 20.0, if tile.code == "OK" { render::ok() } else { render::refused() });
+                painter.text(base_x + 20.0, y + 14.0, 1.5, render::ink(), &clip(&tile.label, 24));
+                painter.text(base_x + 20.0, y + 38.0, 1.0, render::muted(), &clip(&tile.value, 32));
                 let plate_x = base_x + tile_w - 16.0 - 50.0;
                 let plate_y = y + 12.0;
-                painter.rect(plate_x - 4.0, plate_y - 4.0, 58.0, 58.0, render::GROUND);
+                painter.rect(plate_x - 4.0, plate_y - 4.0, 58.0, 58.0, render::ground());
                 for (cell, value) in tile.cells.iter().enumerate() {
                     let cx = plate_x + (cell % 5) as f32 * 10.0;
                     let cy = plate_y + (cell / 5) as f32 * 10.0;
                     let tone = 0.25 + 0.75 * (*value as f32 / 255.0);
-                    painter.rect(cx, cy, 9.0, 9.0, [render::GOLD[0] * tone, render::GOLD[1] * tone, render::GOLD[2] * tone, 1.0]);
+                    painter.rect(cx, cy, 9.0, 9.0, [render::gold()[0] * tone, render::gold()[1] * tone, render::gold()[2] * tone, 1.0]);
                 }
                 for (bar, reading) in tile.bars.iter().take(4).enumerate() {
                     let value = (reading / largest).clamp(0.0, 1.0);
                     let bx = base_x + 20.0 + bar as f32 * 22.0;
-                    painter.rect(bx, y + TILE_H - 40.0, 16.0, 1.0, render::LINE);
-                    painter.rect(bx, y + TILE_H - 12.0 - 26.0 * value, 16.0, 26.0 * value, render::LINE);
+                    painter.rect(bx, y + TILE_H - 40.0, 16.0, 1.0, render::line());
+                    painter.rect(bx, y + TILE_H - 12.0 - 26.0 * value, 16.0, 26.0 * value, render::line());
                 }
-                let code_colour = if tile.code == "OK" { render::OK } else { render::REFUSED };
+                let code_colour = if tile.code == "OK" { render::ok() } else { render::refused() };
                 let code_wide = crate::font::width(&tile.code, 1.0);
                 painter.text(base_x + tile_w - 16.0 - code_wide, y + TILE_H - 26.0, 1.0, code_colour, &tile.code);
                 if selected { family::sheen(painter, base_x + 12.0, y + 6.0, tile_w - 24.0, 26.0, self.time, 1.0); }
@@ -489,15 +489,15 @@ impl App {
             let bar = (track * (viewport / content_h.max(1.0))).max(28.0);
             let travel = (track - bar).max(0.0);
             let position = viewport_top + travel * (self.scroll / self.max_scroll);
-            painter.rect(right - 4.0, viewport_top, 2.0, track, render::LINE);
-            painter.rect(right - 5.0, position, 4.0, bar, render::GOLD);
+            painter.rect(right - 4.0, viewport_top, 2.0, track, render::line());
+            painter.rect(right - 5.0, position, 4.0, bar, render::gold());
         }
-        painter.text(left, height - 46.0, 0.95, render::GOLD, &clip(&format!("ACTION · {}", self.status), 86));
+        painter.text(left, height - 46.0, 0.95, render::gold(), &clip(&format!("ACTION · {}", self.status), 86));
         family::surface(painter, 4.0, height - FOOT - 4.0, width - 8.0, FOOT, Material::Glass, false, false, 1.0);
-        painter.text(left, height - 18.0, 0.9, render::MUTED, &clip(&self.content.source, 70));
+        painter.text(left, height - 18.0, 0.9, render::muted(), &clip(&self.content.source, 70));
         let digest = clipped(&self.content.digest, 28);
         let wide = crate::font::width(&digest, 0.9);
-        painter.text(width - 24.0 - wide, height - 18.0, 0.9, render::GOLD, &digest);
+        painter.text(width - 24.0 - wide, height - 18.0, 0.9, render::gold(), &digest);
 
         self.paint_addon(painter, width, height);
         if let Some(at) = self.screen { self.paint_screen(painter, width, height, at); }
@@ -506,7 +506,7 @@ impl App {
             self.rules.paint(painter, left, top, main_w, height - top - 40.0, self.rule_row);
             if self.rule_row < self.rules.rows.len() && self.rule_row >= self.rules.first {
                 let y = top + 84.0 + (self.rule_row - self.rules.first) as f32 * crate::rules::ROW;
-                painter.border(left + 12.0, y, main_w - 24.0, crate::rules::ROW - 6.0, render::GOLD);
+                painter.border(left + 12.0, y, main_w - 24.0, crate::rules::ROW - 6.0, render::gold());
             }
         }
         family::window_frame(painter, width, height);
@@ -518,11 +518,11 @@ impl App {
         let w = ADDON_W - 12.0;
         let h = height - 64.0;
         family::surface(painter, x, y, w, h, Material::Glass, false, false, 0.98);
-        painter.text(x + 14.0, y + 12.0, 1.4, render::INK, "ADDON CONTROLS");
-        painter.text(x + 14.0, y + 30.0, 0.9, render::MUTED, &clip(&format!("{} · {} PANELS · {} CONTROLS", self.addon.addon.to_uppercase(), self.addon.panel_count, self.addon.control_count), 44));
+        painter.text(x + 14.0, y + 12.0, 1.4, render::ink(), "ADDON CONTROLS");
+        painter.text(x + 14.0, y + 30.0, 0.9, render::muted(), &clip(&format!("{} · {} PANELS · {} CONTROLS", self.addon.addon.to_uppercase(), self.addon.panel_count, self.addon.control_count), 44));
         let digest = self.addon.files.iter().find(|row| row.0 == "ui.py").map(|row| row.2.clone()).unwrap_or_default();
-        painter.text(x + 14.0, y + 44.0, 0.8, render::GOLD, &clip(&format!("ui.py {}", digest), 52));
-        painter.rect(x + 12.0, y + 58.0, w - 24.0, 1.0, render::LINE);
+        painter.text(x + 14.0, y + 44.0, 0.8, render::gold(), &clip(&format!("ui.py {}", digest), 52));
+        painter.rect(x + 12.0, y + 58.0, w - 24.0, 1.0, render::line());
         let view_top = y + 66.0;
         let view_bottom = height - 16.0;
         let view_h = (view_bottom - view_top).max(1.0);
@@ -532,12 +532,12 @@ impl App {
         for panel in panel_list.iter() {
             let header_h = 20.0;
             if cursor + header_h >= view_top && cursor <= view_bottom {
-                painter.text(x + 14.0, cursor + 4.0, 1.05, render::GOLD, &clip(&format!("{} · {}", panel.label, panel.idname), 42));
+                painter.text(x + 14.0, cursor + 4.0, 1.05, render::gold(), &clip(&format!("{} · {}", panel.label, panel.idname), 42));
             }
             cursor += header_h;
             if panel.controls.is_empty() {
                 if cursor >= view_top && cursor <= view_bottom {
-                    painter.text(x + 20.0, cursor + 2.0, 0.85, render::MUTED, &format!("properties mirror · {}:{}", panel.source, panel.line));
+                    painter.text(x + 20.0, cursor + 2.0, 0.85, render::muted(), &format!("properties mirror · {}:{}", panel.source, panel.line));
                 }
                 cursor += 18.0;
             }
@@ -550,10 +550,10 @@ impl App {
                     let hovered = self.addon_hover == Some(rect_index);
                     let sweep = family::sample(Motion::Sweep, self.time * 1000.0, false);
                     family::surface(painter, x + 12.0, ry, w - 24.0, row_h, Material::Card, hovered, hovered, (0.55 + 0.45 * sweep.alpha).min(1.0));
-                    painter.text(x + 18.0, ry + 6.0, 0.9, render::INK, &clip(&control.text, 16));
+                    painter.text(x + 18.0, ry + 6.0, 0.9, render::ink(), &clip(&control.text, 16));
                     let op = clip(&control.operator, 17);
                     let wide = crate::font::width(&op, 0.75);
-                    painter.text(x + w - 16.0 - wide, ry + 7.0, 0.75, render::GOLD, &op);
+                    painter.text(x + w - 16.0 - wide, ry + 7.0, 0.75, render::gold(), &op);
                     self.addon_rects.push((x + 12.0, ry, w - 24.0, row_h, control.operator.clone(), control.text.clone()));
                 }
                 cursor += row_h + 2.0;
@@ -567,8 +567,8 @@ impl App {
             let bar = (view_h * (view_h / self.addon_content_h.max(1.0))).max(26.0);
             let travel = (view_h - bar).max(0.0);
             let pos = view_top + travel * (self.addon_scroll / self.addon_max_scroll);
-            painter.rect(x + w - 6.0, view_top, 2.0, view_h, render::LINE);
-            painter.rect(x + w - 7.0, pos, 4.0, bar, render::GOLD);
+            painter.rect(x + w - 6.0, view_top, 2.0, view_h, render::line());
+            painter.rect(x + w - 7.0, pos, 4.0, bar, render::gold());
         }
     }
 
@@ -583,16 +583,16 @@ impl App {
         let ph = (height - top - 40.0).max(120.0);
         let fold = family::sample(Motion::Fold, (self.time - self.tab_changed_at) * 1000.0, false);
         family::surface(painter, px, py + fold.dy, pw, ph, Material::Paper, true, false, fold.alpha.max(0.75));
-        painter.text(px + 18.0, py + 16.0, 2.0, render::INK, &format!("{:02}  {}", screen.number, screen.name));
+        painter.text(px + 18.0, py + 16.0, 2.0, render::ink(), &format!("{:02}  {}", screen.number, screen.name));
         let code = screen.step_code();
-        let tone = if code == "OK" { render::OK } else if code.starts_with("blender") { render::MUTED } else { render::REFUSED };
+        let tone = if code == "OK" { render::ok() } else if code.starts_with("blender") { render::muted() } else { render::refused() };
         let wide = crate::font::width(code, 1.3);
         painter.text(px + pw - 18.0 - wide, py + 20.0, 1.3, tone, code);
         let under = format!("{}  ·  {}", screen.anchor, screen.summary());
-        painter.text(px + 18.0, py + 44.0, 1.0, render::MUTED, &clip(&under, 96));
-        painter.rect(px + 18.0, py + 64.0, pw - 36.0, 1.0, render::LINE);
+        painter.text(px + 18.0, py + 44.0, 1.0, render::muted(), &clip(&under, 96));
+        painter.rect(px + 18.0, py + 64.0, pw - 36.0, 1.0, render::line());
         if screen.features.is_empty() {
-            painter.text(px + 18.0, py + 80.0, 1.2, render::REFUSED, "feature-absent");
+            painter.text(px + 18.0, py + 80.0, 1.2, render::refused(), "feature-absent");
         }
         for (row, feature) in screen.features.iter().enumerate() {
             let y = py + 78.0 + row as f32 * 24.0;
@@ -602,14 +602,14 @@ impl App {
                 let sweep = family::sample(Motion::Sweep, self.time * 1000.0, false);
                 family::surface(painter, px + 10.0, y - 5.0, pw - 20.0, 22.0, Material::Tint, true, false, (0.55 + 0.45 * sweep.alpha).min(1.0));
             }
-            painter.text(px + 18.0, y, 1.2, if active { render::INK } else { render::MUTED }, &clip(&feature.id, 24));
+            painter.text(px + 18.0, y, 1.2, if active { render::ink() } else { render::muted() }, &clip(&feature.id, 24));
             let anchor = crate::font::width(&feature.anchor, 0.95);
-            painter.text(px + (pw - anchor) / 2.0, y + 2.0, 0.95, render::MUTED, &feature.anchor);
+            painter.text(px + (pw - anchor) / 2.0, y + 2.0, 0.95, render::muted(), &feature.anchor);
             let code = crate::font::width(&feature.code, 0.95);
-            let tone = if feature.code == "OK" { render::OK } else { render::REFUSED };
+            let tone = if feature.code == "OK" { render::ok() } else { render::refused() };
             painter.text(px + pw - 18.0 - code, y + 1.0, 0.95, tone, &feature.code);
         }
-        painter.text(px + 18.0, py + ph - 24.0, 0.95, render::MUTED, "ENTER CLOSES · UP/DOWN MOVE · ESC CLOSES OR QUITS");
+        painter.text(px + 18.0, py + ph - 24.0, 0.95, render::muted(), "ENTER CLOSES · UP/DOWN MOVE · ESC CLOSES OR QUITS");
     }
 
     pub fn hit_tile(&mut self, x: f32, y: f32) {

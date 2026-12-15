@@ -139,15 +139,111 @@ fn write_bmp(path: &str, rgba: &[u8]) -> Result<(), String> {
     std::fs::write(path, out).map_err(|error| format!("still-write-failed: {error}"))
 }
 
+/// Downscale a 24/32-bit BMP window capture to a viewable PNG.
+pub fn preview_bmp(input: &str, output: &str, max_width: u32) -> Result<String, String> {
+    let bytes = std::fs::read(input).map_err(|error| format!("preview-read-failed: {input}: {error}"))?;
+    if bytes.len() < 54 || &bytes[0..2] != b"BM" {
+        return Err("preview-not-bmp".to_string());
+    }
+    let offset = u32::from_le_bytes(bytes[10..14].try_into().unwrap()) as usize;
+    let width = i32::from_le_bytes(bytes[18..22].try_into().unwrap());
+    let height_raw = i32::from_le_bytes(bytes[22..26].try_into().unwrap());
+    let bpp = u16::from_le_bytes(bytes[28..30].try_into().unwrap());
+    if width <= 0 || height_raw == 0 || (bpp != 24 && bpp != 32) {
+        return Err("preview-bmp-format".to_string());
+    }
+    let width = width as usize;
+    let height = height_raw.unsigned_abs() as usize;
+    let top_down = true;
+    let channels = (bpp / 8) as usize;
+    let stride = ((width * channels + 3) / 4) * 4;
+    let scale = ((width as u32 + max_width - 1) / max_width).max(1) as usize;
+    let out_w = (width / scale).max(1);
+    let out_h = (height / scale).max(1);
+    let mut rgba = vec![0u8; out_w * out_h * 4];
+    for y in 0..out_h {
+        for x in 0..out_w {
+            let sx = (x * scale).min(width - 1);
+            let sy = (y * scale).min(height - 1);
+            let row = if top_down { sy } else { height - 1 - sy };
+            let index = offset + row * stride + sx * channels;
+            if index + 2 >= bytes.len() {
+                return Err("preview-bmp-truncated".to_string());
+            }
+            let out = (y * out_w + x) * 4;
+            rgba[out] = bytes[index + 2];
+            rgba[out + 1] = bytes[index + 1];
+            rgba[out + 2] = bytes[index];
+            rgba[out + 3] = 255;
+        }
+    }
+    write_png_size(output, &rgba, out_w as u32, out_h as u32)?;
+    Ok(format!("preview {out_w}x{out_h} -> {output}"))
+}
+
+/// Crop and downscale a BMP window capture to a viewable PNG.
+pub fn preview_bmp_crop(input: &str, output: &str, x: u32, y: u32, w: u32, h: u32, max_width: u32) -> Result<String, String> {
+    let bytes = std::fs::read(input).map_err(|error| format!("preview-read-failed: {input}: {error}"))?;
+    if bytes.len() < 54 || &bytes[0..2] != b"BM" {
+        return Err("preview-not-bmp".to_string());
+    }
+    let offset = u32::from_le_bytes(bytes[10..14].try_into().unwrap()) as usize;
+    let width = i32::from_le_bytes(bytes[18..22].try_into().unwrap());
+    let height_raw = i32::from_le_bytes(bytes[22..26].try_into().unwrap());
+    let bpp = u16::from_le_bytes(bytes[28..30].try_into().unwrap());
+    if width <= 0 || height_raw == 0 || (bpp != 24 && bpp != 32) {
+        return Err("preview-bmp-format".to_string());
+    }
+    let width = width as usize;
+    let height = height_raw.unsigned_abs() as usize;
+    let top_down = true;
+    let channels = (bpp / 8) as usize;
+    let stride = ((width * channels + 3) / 4) * 4;
+    let crop_x = (x as usize).min(width.saturating_sub(1));
+    let crop_y = (y as usize).min(height.saturating_sub(1));
+    let crop_w = (w as usize).min(width - crop_x).max(1);
+    let crop_h = (h as usize).min(height - crop_y).max(1);
+    let scale = ((crop_w as u32 + max_width - 1) / max_width).max(1) as usize;
+    let out_w = (crop_w / scale).max(1);
+    let out_h = (crop_h / scale).max(1);
+    let mut rgba = vec![0u8; out_w * out_h * 4];
+    for row_out in 0..out_h {
+        for column_out in 0..out_w {
+            let sx = crop_x + (column_out * scale).min(crop_w - 1);
+            let row = if top_down {
+                crop_y + (row_out * scale).min(crop_h - 1)
+            } else {
+                height - crop_y - crop_h + (row_out * scale).min(crop_h - 1)
+            };
+            let index = offset + row * stride + sx * channels;
+            if index + 2 >= bytes.len() {
+                return Err("preview-bmp-truncated".to_string());
+            }
+            let out = (row_out * out_w + column_out) * 4;
+            rgba[out] = bytes[index + 2];
+            rgba[out + 1] = bytes[index + 1];
+            rgba[out + 2] = bytes[index];
+            rgba[out + 3] = 255;
+        }
+    }
+    write_png_size(output, &rgba, out_w as u32, out_h as u32)?;
+    Ok(format!("preview {out_w}x{out_h} -> {output}"))
+}
+
 /// A PNG with uncompressed deflate blocks, so a still is viewable without a new dependency.
 fn write_png(path: &str, rgba: &[u8]) -> Result<(), String> {
-    const W: usize = WIDTH as usize;
-    const H: usize = HEIGHT as usize;
-    let mut raw: Vec<u8> = Vec::with_capacity((W * 3 + 1) * H);
-    for y in 0..H {
+    write_png_size(path, rgba, WIDTH, HEIGHT)
+}
+
+/// A PNG at an arbitrary size, for a downscaled window capture.
+fn write_png_size(path: &str, rgba: &[u8], width: u32, height: u32) -> Result<(), String> {
+    let w = width as usize;
+    let h = height as usize;
+    let mut raw: Vec<u8> = Vec::with_capacity((w * 3 + 1) * h);
+    for y in 0..h {
         raw.push(0);
-        for x in 0..W {
-            let index = (y * W + x) * 4;
+        for x in 0..w {
+            let index = (y * w + x) * 4;
             raw.push(rgba[index]);
             raw.push(rgba[index + 1]);
             raw.push(rgba[index + 2]);
@@ -190,8 +286,8 @@ fn write_png(path: &str, rgba: &[u8]) -> Result<(), String> {
     }
     let mut out: Vec<u8> = vec![137, 80, 78, 71, 13, 10, 26, 10];
     let mut ihdr: Vec<u8> = Vec::with_capacity(13);
-    ihdr.extend_from_slice(&WIDTH.to_be_bytes());
-    ihdr.extend_from_slice(&HEIGHT.to_be_bytes());
+    ihdr.extend_from_slice(&width.to_be_bytes());
+    ihdr.extend_from_slice(&height.to_be_bytes());
     ihdr.extend_from_slice(&[8, 2, 0, 0, 0]);
     chunk(&mut out, b"IHDR", &ihdr);
     chunk(&mut out, b"IDAT", &zlib);

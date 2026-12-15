@@ -123,3 +123,55 @@ Release build through door: held true, exit 0, refusal null. `--content` unchang
 - Clauses followed: 9 lines 201-207 required authorization chain; 10 lines 211-228 prohibited bypasses; 11 lines 234-251 reads through devkit with record; 20 lines 429-448 Git delivery controls (branch, reviewable diffs, PR by Ala); 42 lines 895-917 execution record; 50 lines 1043-1057 ordinary ticket actions; 61 lines 1260-1278 valid delivery conditions.
 - Bridge AGENTS.md read whole through the door at worktree path: bytes 28310, 239 lines, digest blake3:e2ff96b4cf992c3ad97bd5bd8d3d2c7a53340f4b71c82f10715d614e13072ce3, family-permanent-fixture:begin line 1 through fixture:end line 139.
 - AGENT-language.md read whole through the door: bytes 2952, 113 lines, digest blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a; final and user-visible text English, machine output preserved.
+
+## 2026-12-15 - palette, font, design skill, step 12
+
+Ala words, verbatim: "why this color scheme and font when the family uses palletes from the planetary palletoids and what is up with this garish font" and "and no impeccable or other design skills used despite family writers being able to use them?"
+Issue: alacripose/deadlock-model-forge-bridge#18.
+
+### Palette
+
+Register: F:/planet-shploingus/crates/planet-shell/src/tokens.rs
+Revision: 0681998281e1e45607899ab6f097ee31b1aa3766
+Digest: blake3:0cbe16cb24600f1fe99da67057f741d3c1b8c7a4077465f5645539c114cfe7dc
+The register declares 18 DARK tokens in OKLCH. src/palette.rs parses each oklch(...) entry by name, converts to sRGB, and panics with palette-entry-missing: <name> when an entry is absent. reports/family-palette.json records the path, revision and digest beside the run.
+
+No hardcoded colour remains. Door searches over src: Color::new 0 hits; rgb( 0 hits; 0x only the deflate and CRC constants in still.rs; the old family.rs values 0.165, 0.690, 0.953, 0.902, 0.071, 0.529 and 0.761 all 0 hits; 0.341 is one OKLCH conversion coefficient in palette.rs, not a colour.
+
+### Font
+
+Path: C:/Windows/Fonts/segoeui.ttf
+Font: Microsoft Segoe UI
+Licence: Microsoft Software License Terms, licensed with Windows
+Digest: blake3:f0215d5f6bfcc916038c987a6dff051f80109f472021130ca049d050026ff665
+
+The family design register F:/planet-shploingus/docs/DESIGN.md (blake3:3b701c484c83543d8cc8982bb06a4c139bc1e40c9e0e9c145864dc70e7316c62) declares no font file; F:/planet-shploingus/crates/planet-shell/src/text.rs uses glyphon system sans/mono with LINE_BOX 1.35 and names no file. I chose Segoe UI because it is a real licensed text font already on this machine.
+
+Measured at size 7.0 (reports/font-metrics.json): ascent 7.5537109375, descent 1.7568359375, leading 0.0, line_height 9.310546875, advance_M 6.28564453125, advance_i 1.6953125. Line height 9.31 is greater than the 7.0 size, and advance_M 6.29 is greater than advance_i 1.70. No overlap was seen in the window crops.
+
+### Design skill
+
+Found: F:/Documents/ala-system/.agents/skills/impeccable/SKILL.md, 11666 bytes, blake3:68110ef19932d822babc575fbc26ff33cfdbdbf388e1c1e3a30820bf5faa78cc, Apache 2.0, version 4.3.1. It applies to frontend and UI design; its token, OKLCH and material discipline is what the palette and surface work follows.
+
+Places searched:
+- F:/planet-shploingus/docs/DESIGN.md: Impeccable owns tokens, OKLCH and materials; no font file declared.
+- F:/planet-shploingus/crates/planet-shell/src/tokens.rs: 18 DARK tokens, the palette register used.
+- F:/planet-shploingus/crates/planet-shell/src/text.rs: glyphon system sans/mono, LINE_BOX 1.35; no named font file.
+- C:/Users/ala/.agents/skills: door refusal scope-out: C:Usersala.agentsskills is outside the office root and every declared project.
+- F:/Documents/deadlock-model-forge with @deadlock-model-forge: door refusal scope-out; run there refused run-script-arg-outside-office.
+
+### Step 12
+
+One true state: refused:vmdl-changed-during-stage.
+Receipt: reports/steps/12-compile-csdk13.json, 18814 bytes, blake3:85f8ab6968b3ab03b8f5b573f32af7080f6ba0178c4d02221a5236563b389742.
+facts.stage = {"function": "forge/stage.py:194 stage", "refusal": "StageError: vmdl-changed-during-stage"}.
+facts.manifest_source = "written by the bridge after the stage refusal".
+facts.compiled_vmdl = C:UsersalaDownloadsReduced_CSDK_13gamecitadel_addonsridge_hornetmodelsheroes_staginghornet_v3hornet.vmdl_c, 1194655 bytes.
+Step 12 no longer says OK. Step 15 is untouched: signer-unreachable, reports/steps/15-sign-receipt.json blake3:68f9430e3a97c51d22f4215d17c584a531fe98a4580cc8e43a215605dd415b17.
+
+### Window
+
+Release build through the door: held true, exit 0, refusal null.
+Launch through the door: --frames 100000 --launch-report lives/t-mira-0002-launch-5.json.
+Capture: cua --act shot --out F:/Documents/systems_orchestration_manager/lives/t-mira-0002-window-5.bmp --ticket <office ticket>; 1920x1080, 6220854 bytes, blake3:fcd05a8bc1a7377ea609253be0dd3f20631dcab25361ac191f83f49c7ab10015.
+Looked at reports/window-preview-5.png (640x360), reports/window-crop-5.png (640x400) and reports/window-crop-title-5.png (640x220). Text is real Segoe UI glyphs; title bar, tabs, tiles and footer rows are separated and do not overlap. The palette is the dark blue-grey-gold family set, not the old brown.

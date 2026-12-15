@@ -232,16 +232,16 @@ impl RuleSet {
             top + height + 40.0,
             [0.0, 0.0, 0.0, 0.55],
         );
-        painter.rect(left, top, width, height, render::SURFACE);
-        painter.border(left, top, width, height, render::LINE);
-        painter.rect(left, top, width, 2.0, render::GOLD);
+        painter.rect(left, top, width, height, render::surface());
+        painter.border(left, top, width, height, render::line());
+        painter.rect(left, top, width, 2.0, render::gold());
 
         let header = if self.rows.is_empty() {
             "NO BONES NEED A DECISION".to_string()
         } else {
             format!("{} BONES NEED A DECISION", self.rows.len())
         };
-        painter.text(left + 18.0, top + 16.0, 2.2, render::INK, &header);
+        painter.text(left + 18.0, top + 16.0, 2.2, render::ink(), &header);
         let sub = format!(
             "{}  ·  {}  ·  {} RULES  ·  {} BONES  ·  {} OF {} DECIDED",
             self.hero.to_uppercase(),
@@ -251,30 +251,30 @@ impl RuleSet {
             self.decided(),
             self.rows.len()
         );
-        painter.text(left + 18.0, top + 42.0, 1.1, render::MUTED, &sub);
+        painter.text(left + 18.0, top + 42.0, 1.1, render::muted(), &sub);
         let code = self.code.as_str();
         let tone = if code == "OK" {
-            render::OK
+            render::ok()
         } else {
-            render::REFUSED
+            render::refused()
         };
         let wide = crate::font::width(code, 1.3);
         painter.text(left + width - 18.0 - wide, top + 18.0, 1.3, tone, code);
-        painter.rect(left + 18.0, top + 62.0, width - 36.0, 1.0, render::LINE);
+        painter.rect(left + 18.0, top + 62.0, width - 36.0, 1.0, render::line());
         // Column names, so a row is read the same way every time.
-        painter.text(left + 30.0, top + 66.0, 0.9, render::MUTED, "MOD BONE");
+        painter.text(left + 30.0, top + 66.0, 0.9, render::muted(), "MOD BONE");
         painter.text(
             left + 250.0,
             top + 66.0,
             0.9,
-            render::MUTED,
+            render::muted(),
             "OFFERED HERO BONE",
         );
         painter.text(
             left + width - 210.0,
             top + 66.0,
             0.9,
-            render::MUTED,
+            render::muted(),
             "STATE · DECIDE",
         );
 
@@ -300,7 +300,7 @@ impl RuleSet {
                     y,
                     width - 24.0,
                     ROW - 6.0,
-                    render::SURFACE_LIFT,
+                    render::surface_lift(),
                 );
             }
             painter.rect(
@@ -309,12 +309,12 @@ impl RuleSet {
                 2.0,
                 ROW - 6.0,
                 if decided.is_some() {
-                    render::OK
+                    render::ok()
                 } else {
-                    render::GOLD
+                    render::gold()
                 },
             );
-            painter.text(left + 30.0, y + 6.0, 1.3, render::INK, &clip(&row.bone, 26));
+            painter.text(left + 30.0, y + 6.0, 1.3, render::ink(), &clip(&row.bone, 26));
             let offer = if row.target.is_empty() {
                 "no same-name hero bone".to_string()
             } else {
@@ -325,9 +325,9 @@ impl RuleSet {
                 y + 6.0,
                 1.2,
                 if row.target.is_empty() {
-                    render::MUTED
+                    render::muted()
                 } else {
-                    render::INK
+                    render::ink()
                 },
                 &clip(&offer, 30),
             );
@@ -335,7 +335,7 @@ impl RuleSet {
                 left + 30.0,
                 y + 24.0,
                 0.85,
-                render::MUTED,
+                render::muted(),
                 &clip(&row.evidence, 108),
             );
 
@@ -347,9 +347,9 @@ impl RuleSet {
                 y + 6.0,
                 1.0,
                 if decided.is_some() {
-                    render::OK
+                    render::ok()
                 } else {
-                    render::MUTED
+                    render::muted()
                 },
                 &state,
             );
@@ -363,20 +363,20 @@ impl RuleSet {
                 let chosen = row.decided.as_deref() == Some(*target);
                 let open = *target != "MAPPED" || !row.target.is_empty();
                 if chosen {
-                    painter.rect(x, y + 18.0, w, 16.0, render::GOLD);
+                    painter.rect(x, y + 18.0, w, 16.0, render::gold());
                 } else if open {
-                    painter.border(x, y + 18.0, w, 16.0, render::LINE);
+                    painter.border(x, y + 18.0, w, 16.0, render::line());
                 }
                 painter.text(
                     x + 7.0,
                     y + 22.0,
                     0.85,
                     if chosen {
-                        render::GROUND
+                        render::ground()
                     } else if open {
-                        render::MUTED
+                        render::muted()
                     } else {
-                        render::LINE
+                        render::line()
                     },
                     label,
                 );
@@ -404,14 +404,14 @@ impl RuleSet {
             left + 18.0,
             top + height - 24.0,
             1.0,
-            render::MUTED,
+            render::muted(),
             &footer,
         );
         painter.text(
             left + 18.0,
             top + height - 12.0,
             0.85,
-            render::MUTED,
+            render::muted(),
             &clip(&self.solve, 150),
         );
     }

@@ -15,7 +15,7 @@
     { "number": 9, "name": "RENDER CSDK12", "state": "blender-run-required" },
     { "number": 10, "name": "RENDER CSDK13", "state": "blender-run-required" },
     { "number": 11, "name": "MATERIAL DIFF", "state": "ok" },
-    { "number": 12, "name": "COMPILE CSDK13", "state": "ok" },
+    { "number": 12, "name": "COMPILE CSDK13", "state": "refused:vmdl-changed-during-stage" },
     { "number": 13, "name": "MODELDOC NODE", "state": "ok" },
     { "number": 14, "name": "PACKAGE", "state": "ok" },
     { "number": 15, "name": "SIGN RECEIPT", "state": "refused:signer-unreachable" }

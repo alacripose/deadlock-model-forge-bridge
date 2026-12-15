@@ -7,6 +7,7 @@ mod font;
 mod forge;
 mod guide;
 mod measure;
+mod palette;
 mod probe;
 mod render;
 mod rules;
@@ -371,6 +372,16 @@ impl ApplicationHandler for App2 {
 
 fn main() {
     let _ = std::env::set_current_dir(env!("CARGO_MANIFEST_DIR"));
+    if let Err(error) = palette::init(palette::REGISTER, palette::REVISION) {
+        eprintln!("REFUSED {error}");
+        std::process::exit(1);
+    }
+    if let Err(error) = font::init(font::FONT_PATH, font::FONT_LICENCE) {
+        eprintln!("REFUSED {error}");
+        std::process::exit(1);
+    }
+    let _ = palette::write_report("reports/family-palette.json");
+    let _ = font::write_metrics("reports/font-metrics.json");
     let launch_report = std::env::args().position(|arg| arg == "--launch-report").and_then(|at| std::env::args().nth(at + 1));
     let limit = std::env::args()
         .position(|arg| arg == "--frames")
@@ -551,6 +562,38 @@ fn main() {
             state.advance(0.02);
         }
         match still::render(&mut state, &output) {
+            Ok(line) => println!("{line}"),
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    if let Some(index) = std::env::args().position(|argument| argument == "--bmp-crop") {
+        let input = std::env::args().nth(index + 1).unwrap_or_default();
+        let output = std::env::args().nth(index + 2).unwrap_or_default();
+        let x = std::env::args().nth(index + 3).and_then(|value| value.parse::<u32>().ok()).unwrap_or(0);
+        let y = std::env::args().nth(index + 4).and_then(|value| value.parse::<u32>().ok()).unwrap_or(0);
+        let w = std::env::args().nth(index + 5).and_then(|value| value.parse::<u32>().ok()).unwrap_or(640);
+        let h = std::env::args().nth(index + 6).and_then(|value| value.parse::<u32>().ok()).unwrap_or(400);
+        match still::preview_bmp_crop(&input, &output, x, y, w, h, 640) {
+            Ok(line) => println!("{line}"),
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    if let Some(index) = std::env::args().position(|argument| argument == "--bmp-preview") {
+        let input = std::env::args()
+            .nth(index + 1)
+            .unwrap_or_else(|| "lives/window.bmp".to_string());
+        let output = std::env::args()
+            .nth(index + 2)
+            .unwrap_or_else(|| "reports/window-preview.png".to_string());
+        match still::preview_bmp(&input, &output, 640) {
             Ok(line) => println!("{line}"),
             Err(code) => {
                 eprintln!("REFUSED {code}");

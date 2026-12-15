@@ -78,6 +78,7 @@ def main() -> int:
     facts["stage_files"] = sorted(path.name for path in target.parent.iterdir())
 
     # The forge's own stage writer, tried first and reported whether it answers or refuses.
+    stage_refused = False
     try:
         staged = forge_stage.stage(
             forge_stage.StageRequest(
@@ -93,6 +94,7 @@ def main() -> int:
         )
         facts["stage"] = {"function": "forge/stage.py:194 stage", "result": str(staged)}
     except Exception as error:
+        stage_refused = True
         # `stage()` remaps material paths in the staged vmdl and then refuses when the staged digest differs from the
         # source digest (`forge/stage.py:313`). With no material set to remap, the manifest is written here instead and
         # the compile below is still the forge's own. The refusal is recorded, not swallowed.
@@ -189,6 +191,8 @@ def main() -> int:
     primary = game_addon / Path(VMDL_RELATIVE).with_suffix(".vmdl_c")
     facts["compiled_vmdl"] = str(primary) if primary.is_file() else None
     facts["compiled_dir"] = str(game_addon)
+    if stage_refused:
+        return finish("refused:vmdl-changed-during-stage")
     return finish("OK" if primary.is_file() else "compiled-vmdl-absent-where-the-compiler-writes")
 
 
