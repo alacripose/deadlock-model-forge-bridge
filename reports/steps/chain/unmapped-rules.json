@@ -3,13 +3,13 @@
   "hero": "hero_hornet",
   "mod": "weref_content/werewolf",
   "source": "reports/steps/chain/bind-facts.json",
-  "model": "F:\\mods\\weref_content\\models\\heroes_wip\\werewolf\\werewolf.vmdl",
+  "model": "F:\\Documents\\deadlock-model-forge-bridge\\.scratch\\werewolf\\werewolf.vmdl",
   "rules": 20,
   "sources": 209,
   "targets": 63,
   "mapped": 35,
   "count": 174,
-  "offers": 7,
+  "offers": 174,
   "code": "OK",
   "rows": [
     {
@@ -17,35 +17,36 @@
       "target": "root_motion",
       "offer_rule": "same-name",
       "proposed_state": "MAPPED",
-      "evidence": "`root_motion` offers `root_motion` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
+      "evidence": "`root_motion` offers `root_motion` by same-name: both rigs carry the same bone name; the hero rig (63 bones) carries it and the learned table's 20 rules did not",
+      "decided": "MAPPED"
     },
     {
       "bone": "attachWorld",
       "target": "attachWorld",
       "offer_rule": "same-name",
       "proposed_state": "MAPPED",
-      "evidence": "`attachWorld` offers `attachWorld` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
+      "evidence": "`attachWorld` offers `attachWorld` by same-name: both rigs carry the same bone name; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "leg_L_IKTARGET",
       "target": "leg_L_IKTARGET",
       "offer_rule": "same-name",
       "proposed_state": "MAPPED",
-      "evidence": "`leg_L_IKTARGET` offers `leg_L_IKTARGET` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
+      "evidence": "`leg_L_IKTARGET` offers `leg_L_IKTARGET` by same-name: both rigs carry the same bone name; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "leg_R_IKTARGET",
       "target": "leg_R_IKTARGET",
       "offer_rule": "same-name",
       "proposed_state": "MAPPED",
-      "evidence": "`leg_R_IKTARGET` offers `leg_R_IKTARGET` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
+      "evidence": "`leg_R_IKTARGET` offers `leg_R_IKTARGET` by same-name: both rigs carry the same bone name; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "pelvis",
       "target": "pelvis",
       "offer_rule": "same-name",
       "proposed_state": "MAPPED",
-      "evidence": "`pelvis` offers `pelvis` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not",
+      "evidence": "`pelvis` offers `pelvis` by same-name: both rigs carry the same bone name; the hero rig (63 bones) carries it and the learned table's 20 rules did not",
       "decided": "MAPPED"
     },
     {
@@ -53,1183 +54,1183 @@
       "target": "head",
       "offer_rule": "same-name",
       "proposed_state": "MAPPED",
-      "evidence": "`head` offers `head` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
+      "evidence": "`head` offers `head` by same-name: both rigs carry the same bone name; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_0_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`bangs_0_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_1_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`bangs_1_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_2_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`bangs_2_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_end_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`bangs_end_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_0_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`bangs_0_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_1_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`bangs_1_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_2_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`bangs_2_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bangs_end_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`bangs_end_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "backhair_vol_fix_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`backhair_vol_fix_0` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "backhair_vol_fix_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`backhair_vol_fix_end` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "ear_0_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`ear_0_l` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "ear_1_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`ear_1_l` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "ear_end_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`ear_end_l` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "ear_0_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`ear_0_r` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "ear_1_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`ear_1_r` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "ear_end_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`ear_end_r` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "eye_0_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`eye_0_R` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "eye_end_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`eye_end_R` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "eye_0_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`eye_0_L` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "eye_end_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-feature",
+      "proposed_state": "MAPPED",
+      "evidence": "`eye_end_L` offers `head` by head-feature: the ear, eye or head feature is carried by the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "head_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "chain-tip",
+      "proposed_state": "MAPPED",
+      "evidence": "`head_end` offers `head` by chain-tip: the tip is the end of a chain whose next hero bone is the same name without the tip token; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "neck_0_TWIST",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "neck_0",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`neck_0_TWIST` offers `neck_0` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_d_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_d_0` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_d_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_d_1` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_d_2",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_d_2` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_d_3",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_d_3` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_d_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_d_end` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "pendant_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_2",
+      "offer_rule": "accessory-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`pendant_0` offers `spine_2` by accessory-chest: the chest accessory hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "pendant_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_2",
+      "offer_rule": "accessory-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`pendant_1` offers `spine_2` by accessory-chest: the chest accessory hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "pendant_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_2",
+      "offer_rule": "accessory-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`pendant_end` offers `spine_2` by accessory-chest: the chest accessory hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "attachHand_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R_IK_target",
+      "offer_rule": "hand-attachment",
+      "proposed_state": "MAPPED",
+      "evidence": "`attachHand_R` offers `hand_R_IK_target` by hand-attachment: the hand attachment or weapon target hangs from the hero hand IK target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_thumb_1_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_thumb_0_R",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_thumb_1_R` offers `finger_thumb_0_R` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_thumb_2_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_thumb_0_R",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_thumb_2_R` offers `finger_thumb_0_R` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_thumb_end_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_thumb_0_R",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_thumb_end_R` offers `finger_thumb_0_R` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_meta_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_meta_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_0_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_0_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_1_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_1_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_2_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_2_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_end_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_end_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_meta_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_meta_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_0_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_0_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_1_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_1_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_2_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_2_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_end_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_end_R` offers `hand_R` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_middle_end_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_middle_2_R",
+      "offer_rule": "finger-tip",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_middle_end_R` offers `finger_middle_2_R` by finger-tip: the finger tip has no separate hero bone; it continues the mapped middle finger chain to its last hero bone; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_index_0_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_index_meta_R",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_index_0_R` offers `finger_index_meta_R` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_index_1_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_index_meta_R",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_index_1_R` offers `finger_index_meta_R` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_index_2_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_index_meta_R",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_index_2_R` offers `finger_index_meta_R` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_index_end_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_index_meta_R",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_index_end_R` offers `finger_index_meta_R` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hand_end_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R",
+      "offer_rule": "chain-tip",
+      "proposed_state": "MAPPED",
+      "evidence": "`hand_end_R` offers `hand_R` by chain-tip: the tip is the end of a chain whose next hero bone is the same name without the tip token; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "weapon_target_hand_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_R_IK_target",
+      "offer_rule": "hand-attachment",
+      "proposed_state": "MAPPED",
+      "evidence": "`weapon_target_hand_R` offers `hand_R_IK_target` by hand-attachment: the hand attachment or weapon target hangs from the hero hand IK target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "arm_lower_R_TWIST",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "arm_lower_R",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`arm_lower_R_TWIST` offers `arm_lower_R` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "arm_lower_R_TWIST1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "arm_lower_R",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`arm_lower_R_TWIST1` offers `arm_lower_R` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_c_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_c_0` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_c_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_c_1` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_c_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_c_end` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "arm_upper_R_TWIST",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "arm_upper_R",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`arm_upper_R_TWIST` offers `arm_upper_R` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "arm_upper_R_TWIST1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "arm_upper_R",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`arm_upper_R_TWIST1` offers `arm_upper_R` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "clavicle_NOTWIST_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "clavicle_R",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`clavicle_NOTWIST_R` offers `clavicle_R` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_0_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_0_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_1_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_1_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_2_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_2_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_3_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_3_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_end_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_end_r` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_thumb_1_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_thumb_0_L",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_thumb_1_L` offers `finger_thumb_0_L` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_thumb_2_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_thumb_0_L",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_thumb_2_L` offers `finger_thumb_0_L` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_thumb_end_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_thumb_0_L",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_thumb_end_L` offers `finger_thumb_0_L` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_meta_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_meta_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_0_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_0_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_1_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_1_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_2_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_2_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_ring_end_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_ring_end_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_meta_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_meta_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_0_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_0_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_1_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_1_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_2_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_2_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_pinky_end_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "finger-unsupported-to-hand",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_pinky_end_L` offers `hand_L` by finger-unsupported-to-hand: the hero rig has no ring or pinky bone; the hand is the hero bone the finger hangs from; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_middle_end_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_middle_2_L",
+      "offer_rule": "finger-tip",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_middle_end_L` offers `finger_middle_2_L` by finger-tip: the finger tip has no separate hero bone; it continues the mapped middle finger chain to its last hero bone; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_index_0_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_index_meta_L",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_index_0_L` offers `finger_index_meta_L` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_index_1_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_index_meta_L",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_index_1_L` offers `finger_index_meta_L` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_index_2_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_index_meta_L",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_index_2_L` offers `finger_index_meta_L` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "finger_index_end_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "finger_index_meta_L",
+      "offer_rule": "finger-extends",
+      "proposed_state": "MAPPED",
+      "evidence": "`finger_index_end_L` offers `finger_index_meta_L` by finger-extends: the finger chain extends the hero finger chain; the hero rig carries this bone and the bind routes the extra segments to it; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hand_end_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L",
+      "offer_rule": "chain-tip",
+      "proposed_state": "MAPPED",
+      "evidence": "`hand_end_L` offers `hand_L` by chain-tip: the tip is the end of a chain whose next hero bone is the same name without the tip token; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "weapon_target_hand_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L_IK_target",
+      "offer_rule": "hand-attachment",
+      "proposed_state": "MAPPED",
+      "evidence": "`weapon_target_hand_L` offers `hand_L_IK_target` by hand-attachment: the hand attachment or weapon target hangs from the hero hand IK target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "attachHand_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "hand_L_IK_target",
+      "offer_rule": "hand-attachment",
+      "proposed_state": "MAPPED",
+      "evidence": "`attachHand_L` offers `hand_L_IK_target` by hand-attachment: the hand attachment or weapon target hangs from the hero hand IK target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "arm_lower_L_TWIST",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "arm_lower_L",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`arm_lower_L_TWIST` offers `arm_lower_L` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "arm_lower_L_TWIST1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "arm_lower_L",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`arm_lower_L_TWIST1` offers `arm_lower_L` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "arm_upper_L_TWIST",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "arm_upper_L",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`arm_upper_L_TWIST` offers `arm_upper_L` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "arm_upper_L_TWIST1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "arm_upper_L",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`arm_upper_L_TWIST1` offers `arm_upper_L` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "clavicle_NOTWIST_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "clavicle_L",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`clavicle_NOTWIST_L` offers `clavicle_L` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_0_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_0_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_1_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_1_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_2_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_2_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_3_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_3_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_front_end_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_front_end_l` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_a_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_a_0` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_a_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_a_1` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_a_2",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_a_2` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_a_3",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_a_3` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_a_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_a_end` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_b_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_b_0` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_b_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_b_1` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_b_2",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_b_2` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_b_3",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_b_3` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_b_4",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_b_4` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_b_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_b_end` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_c_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_c_0` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_c_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_c_1` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_c_2",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_c_2` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_c_3",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_c_3` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_c_4",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_c_4` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "hair_back_c_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "head",
+      "offer_rule": "head-hair",
+      "proposed_state": "MAPPED",
+      "evidence": "`hair_back_c_end` offers `head` by head-hair: the hero rig has no separate hair bones; every hair chain hangs from the hero head; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "scapulaAimUp_JNT",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_2",
+      "offer_rule": "shoulder-aim",
+      "proposed_state": "MAPPED",
+      "evidence": "`scapulaAimUp_JNT` offers `spine_2` by shoulder-aim: the shoulder aim helper belongs to the hero shoulder or upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "jacket_flap_0_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_0",
+      "offer_rule": "garment-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`jacket_flap_0_l` offers `spine_0` by garment-chest: the jacket flap hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "jacket_flap_end_l",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_0",
+      "offer_rule": "garment-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`jacket_flap_end_l` offers `spine_0` by garment-chest: the jacket flap hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "jacket_flap_0_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_0",
+      "offer_rule": "garment-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`jacket_flap_0_r` offers `spine_0` by garment-chest: the jacket flap hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "jacket_flap_end_r",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_0",
+      "offer_rule": "garment-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`jacket_flap_end_r` offers `spine_0` by garment-chest: the jacket flap hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_b_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_b_0` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_b_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_b_1` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_b_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_b_end` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "scapulaAimAt_R_JNT",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "clavicle_R",
+      "offer_rule": "shoulder-aim",
+      "proposed_state": "MAPPED",
+      "evidence": "`scapulaAimAt_R_JNT` offers `clavicle_R` by shoulder-aim: the shoulder aim helper belongs to the hero shoulder or upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "scapulaAimAt_L_JNT",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "clavicle_L",
+      "offer_rule": "shoulder-aim",
+      "proposed_state": "MAPPED",
+      "evidence": "`scapulaAimAt_L_JNT` offers `clavicle_L` by shoulder-aim: the shoulder aim helper belongs to the hero shoulder or upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "carry_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_2",
+      "offer_rule": "accessory-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`carry_0` offers `spine_2` by accessory-chest: the chest accessory hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "carry_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_2",
+      "offer_rule": "accessory-chest",
+      "proposed_state": "MAPPED",
+      "evidence": "`carry_end` offers `spine_2` by accessory-chest: the chest accessory hangs from the hero upper spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_a_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_a_0` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_a_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_a_1` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "zip_pull_a_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "spine_1",
+      "offer_rule": "garment-zip",
+      "proposed_state": "MAPPED",
+      "evidence": "`zip_pull_a_end` offers `spine_1` by garment-zip: the zip pull hangs from the hero mid spine; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "ball_end_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "ball_R",
+      "offer_rule": "chain-tip",
+      "proposed_state": "MAPPED",
+      "evidence": "`ball_end_R` offers `ball_R` by chain-tip: the tip is the end of a chain whose next hero bone is the same name without the tip token; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "attachFoot_R",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "foot_R_IK_target",
+      "offer_rule": "foot-attachment",
+      "proposed_state": "MAPPED",
+      "evidence": "`attachFoot_R` offers `foot_R_IK_target` by foot-attachment: the foot attachment hangs from the hero foot IK target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "leg_upper_R_TWIST",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "leg_upper_R",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`leg_upper_R_TWIST` offers `leg_upper_R` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "cuffs_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`cuffs_0` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "cuffs_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`cuffs_1` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "cuffs_2",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`cuffs_2` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "cuffs_3",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`cuffs_3` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "cuffs_4",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`cuffs_4` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "cuffs_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`cuffs_end` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "old_cuffs_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`old_cuffs_0` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "old_cuffs_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`old_cuffs_1` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "old_cuffs_2",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`old_cuffs_2` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "old_cuffs_3",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`old_cuffs_3` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "old_cuffs_4",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`old_cuffs_4` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "old_cuffs_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "garment-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`old_cuffs_end` offers `pelvis` by garment-waist: the waist cloth hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "leg_upper_R_TWIST1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "leg_upper_R",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`leg_upper_R_TWIST1` offers `leg_upper_R` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "ball_end_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "ball_L",
+      "offer_rule": "chain-tip",
+      "proposed_state": "MAPPED",
+      "evidence": "`ball_end_L` offers `ball_L` by chain-tip: the tip is the end of a chain whose next hero bone is the same name without the tip token; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "attachFoot_L",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "foot_L_IK_target",
+      "offer_rule": "foot-attachment",
+      "proposed_state": "MAPPED",
+      "evidence": "`attachFoot_L` offers `foot_L_IK_target` by foot-attachment: the foot attachment hangs from the hero foot IK target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "leg_upper_L_TWIST",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "leg_upper_L",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`leg_upper_L_TWIST` offers `leg_upper_L` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "leg_upper_L_TWIST1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "leg_upper_L",
+      "offer_rule": "twist-modifier",
+      "proposed_state": "MAPPED",
+      "evidence": "`leg_upper_L_TWIST1` offers `leg_upper_L` by twist-modifier: the twist token is a rotation-only helper on the same limb; the hero rig carries the limb bone and the bind merges the helper weights into that target; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "tail_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "tail-root",
+      "proposed_state": "MAPPED",
+      "evidence": "`tail_0` offers `pelvis` by tail-root: the tail chain hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "tail_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "tail-root",
+      "proposed_state": "MAPPED",
+      "evidence": "`tail_1` offers `pelvis` by tail-root: the tail chain hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "tail_2",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "tail-root",
+      "proposed_state": "MAPPED",
+      "evidence": "`tail_2` offers `pelvis` by tail-root: the tail chain hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "tail_3",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "tail-root",
+      "proposed_state": "MAPPED",
+      "evidence": "`tail_3` offers `pelvis` by tail-root: the tail chain hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "tail_4",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "tail-root",
+      "proposed_state": "MAPPED",
+      "evidence": "`tail_4` offers `pelvis` by tail-root: the tail chain hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "tail_5",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "tail-root",
+      "proposed_state": "MAPPED",
+      "evidence": "`tail_5` offers `pelvis` by tail-root: the tail chain hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "tail_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "tail-root",
+      "proposed_state": "MAPPED",
+      "evidence": "`tail_end` offers `pelvis` by tail-root: the tail chain hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bolas_0",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "prop-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`bolas_0` offers `pelvis` by prop-waist: the waist prop hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bolas_1",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "prop-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`bolas_1` offers `pelvis` by prop-waist: the waist prop hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bolas_2",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "prop-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`bolas_2` offers `pelvis` by prop-waist: the waist prop hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bolas_3",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "prop-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`bolas_3` offers `pelvis` by prop-waist: the waist prop hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bolas_4",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "prop-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`bolas_4` offers `pelvis` by prop-waist: the waist prop hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "bolas_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "pelvis",
+      "offer_rule": "prop-waist",
+      "proposed_state": "MAPPED",
+      "evidence": "`bolas_end` offers `pelvis` by prop-waist: the waist prop hangs from the hero pelvis; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "weaponPivot",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "weapon_bone",
+      "offer_rule": "weapon-prop",
+      "proposed_state": "MAPPED",
+      "evidence": "`weaponPivot` offers `weapon_bone` by weapon-prop: the hero rig has a dedicated weapon bone for the whole weapon prop chain; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "weapon",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "weapon_bone",
+      "offer_rule": "weapon-prop",
+      "proposed_state": "MAPPED",
+      "evidence": "`weapon` offers `weapon_bone` by weapon-prop: the hero rig has a dedicated weapon bone for the whole weapon prop chain; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "muzzle_fx",
       "target": "muzzle_fx",
       "offer_rule": "same-name",
       "proposed_state": "MAPPED",
-      "evidence": "`muzzle_fx` offers `muzzle_fx` by same-name: the hero rig (63 bones) carries it, and the learned table's 20 rules did not"
+      "evidence": "`muzzle_fx` offers `muzzle_fx` by same-name: both rigs carry the same bone name; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "reload_handle",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "weapon_bone",
+      "offer_rule": "weapon-prop",
+      "proposed_state": "MAPPED",
+      "evidence": "`reload_handle` offers `weapon_bone` by weapon-prop: the hero rig has a dedicated weapon bone for the whole weapon prop chain; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "reload_handle_end",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "weapon_bone",
+      "offer_rule": "weapon-prop",
+      "proposed_state": "MAPPED",
+      "evidence": "`reload_handle_end` offers `weapon_bone` by weapon-prop: the hero rig has a dedicated weapon bone for the whole weapon prop chain; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "weaponTip",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "weapon_bone",
+      "offer_rule": "weapon-prop",
+      "proposed_state": "MAPPED",
+      "evidence": "`weaponTip` offers `weapon_bone` by weapon-prop: the hero rig has a dedicated weapon bone for the whole weapon prop chain; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "weaponEnd",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "weapon_bone",
+      "offer_rule": "weapon-prop",
+      "proposed_state": "MAPPED",
+      "evidence": "`weaponEnd` offers `weapon_bone` by weapon-prop: the hero rig has a dedicated weapon bone for the whole weapon prop chain; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     },
     {
       "bone": "weaponAimIntent",
-      "target": "",
-      "offer_rule": "none",
-      "proposed_state": "EXTRA",
-      "evidence": "mod side (209 bones) offered to the hero rig (63 bones): no same-name, side-stripped or version-stripped match, and none of 20 learned rules matched it, so its weights would fold onto a mapped parent (extra_policy FOLD) unless you mark it IGNORED"
+      "target": "weapon_bone",
+      "offer_rule": "weapon-prop",
+      "proposed_state": "MAPPED",
+      "evidence": "`weaponAimIntent` offers `weapon_bone` by weapon-prop: the hero rig has a dedicated weapon bone for the whole weapon prop chain; the hero rig (63 bones) carries it and the learned table's 20 rules did not"
     }
   ]
 }
