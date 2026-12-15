@@ -1,0 +1,47 @@
+{
+  "code": "OK",
+  "facts": {
+    "body_groups": [],
+    "checks": {
+      "dmx_present": true,
+      "hornet_body_mesh": true,
+      "render_mesh_list": true,
+      "root_node": true
+    },
+    "code": "OK",
+    "exit": 0,
+    "function": "forge/modeldoc.py:642 merge, :257 render_mesh_files, :318 body_groups",
+    "merge_actions": {
+      "RenderMeshList": {
+        "action": "replaced",
+        "new_sha256": "b7c33c5688ca001f71bbc23a93c2d65d5b4a1ad5da16b55b85d8858875b17282",
+        "old_sha256": "b7c33c5688ca001f71bbc23a93c2d65d5b4a1ad5da16b55b85d8858875b17282",
+        "output_sha256": "b7c33c5688ca001f71bbc23a93c2d65d5b4a1ad5da16b55b85d8858875b17282"
+      }
+    },
+    "node": "F:\\Documents\\deadlock-model-forge-bridge\\lives\\mira-bridge-app\\reports\\steps\\chain\\modeldoc-node\\hornet_node.vmdl",
+    "node_bytes": 529,
+    "node_digest": "blake3:ac3baf43909359f500578a6c8198a80244ae7f192bba977121271d54d7d39764",
+    "render_meshes": [
+      {
+        "filename": "models/heroes_staging/hornet_v3/hornet_body.dmx",
+        "name": "hornet_body"
+      }
+    ],
+    "root_class_present": true,
+    "schema": "bridge.modeldoc-node/1",
+    "sections": [
+      "BoneMarkupList",
+      "RenderMeshList"
+    ],
+    "source": "F:\\Documents\\deadlock-model-forge-bridge\\lives\\mira-bridge-app\\reports\\steps\\chain\\stage\\content\\citadel_addons\\bridge_hornet\\models\\heroes_staging\\hornet_v3\\hornet.vmdl",
+    "source_bytes": 529,
+    "source_digest": "blake3:ac3baf43909359f500578a6c8198a80244ae7f192bba977121271d54d7d39764",
+    "source_found": true,
+    "stage_root": "F:\\Documents\\deadlock-model-forge-bridge\\lives\\mira-bridge-app\\reports\\steps\\chain\\stage",
+    "stderr_tail": []
+  },
+  "name": "MODELDOC NODE",
+  "schema": "bridge.step/1",
+  "step": 13
+}

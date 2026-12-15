@@ -1,0 +1,23 @@
+{
+  "code": "signer-unreachable",
+  "facts": {
+    "answered": [],
+    "declaration": "README.md:20 || local signing service | later ||",
+    "function": "separate local signing service",
+    "key_files_in_tree": [],
+    "key_read": false,
+    "missing": "a separate local signing service: README.md:20 || local signing service | later || is the declaration; no executable, endpoint or protocol is declared in this tree",
+    "not_answered": [
+      "local signing service"
+    ],
+    "rule": "README.md:31 || No socket, no remote connection. | Signing is a separate local service. No key lives in this tree or in its build output. ||",
+    "service": "local signing service",
+    "service_declared": true,
+    "service_endpoint": null,
+    "service_executable": null,
+    "why": "the app never holds, reads or passes a signing key; contract 37 lines 803-819 and 38 lines 822-837"
+  },
+  "name": "SIGN RECEIPT",
+  "schema": "bridge.step/1",
+  "step": 15
+}

@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 FORGE = Path("C:/Users/ala/Documents/deadlock-model-forge")
-BRIDGE = Path("F:/Documents/deadlock-model-forge-bridge")
+BRIDGE = Path(__file__).resolve().parents[1]
 CHAIN = BRIDGE / "reports/steps/chain"
 # The fallback is the copy this bridge made for itself; the CSDK root is whichever tree `paths.detect` names.
 FALLBACK = CHAIN / "csdk13"
