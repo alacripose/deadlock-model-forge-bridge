@@ -1,5 +1,8 @@
+mod actions;
+mod addon;
 mod app;
 mod content;
+mod family;
 mod font;
 mod forge;
 mod guide;
@@ -28,6 +31,7 @@ struct Speed {
     start: Instant,
     first_frame: Option<f64>,
     frames: Vec<f64>,
+    total: usize,
     last: Option<Instant>,
     limit: Option<usize>,
 }
@@ -38,6 +42,7 @@ impl Speed {
             start: Instant::now(),
             first_frame: None,
             frames: Vec::new(),
+            total: 0,
             last: None,
             limit,
         }
@@ -52,12 +57,13 @@ impl Speed {
             self.frames
                 .push(now.duration_since(last).as_secs_f64() * 1000.0);
         }
+        self.total += 1;
         self.last = Some(now);
     }
 
     fn done(&self) -> bool {
         match self.limit {
-            Some(limit) => self.frames.len() >= limit,
+            Some(limit) => self.total >= limit,
             None => false,
         }
     }
@@ -72,7 +78,9 @@ impl Speed {
         };
         let report = serde_json::json!({
             "schema": "bridge.speed/1",
-            "samples": self.frames.len(),
+            "samples": self.total,
+            "intervals": self.frames.len(),
+            "frames_drawn": self.total,
             "cold_start_ms": self.first_frame.unwrap_or(0.0),
             "grid_build_ms": grid_build,
             "frame_ms_median": median,
@@ -97,6 +105,7 @@ struct App2 {
     pointer: (f32, f32),
     grid_build: f64,
     last_tick: Instant,
+    launch_report: Option<String>,
 }
 
 impl ApplicationHandler for App2 {
@@ -109,7 +118,9 @@ impl ApplicationHandler for App2 {
                 .create_window(
                     Window::default_attributes()
                         .with_title("Deadlock Model Forge Bridge - T-FORGE-BRIDGE-0001")
-                        .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0)),
+                        .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0))
+                        .with_position(winit::dpi::LogicalPosition::new(80.0, 60.0))
+                        .with_window_level(winit::window::WindowLevel::AlwaysOnTop),
                 )
                 .expect("window"),
         );
@@ -118,7 +129,10 @@ impl ApplicationHandler for App2 {
             Ok(gpu) => self.gpu = Some(gpu),
             Err(code) => {
                 eprintln!("{code}");
-                event_loop.exit();
+                let _ = std::fs::create_dir_all("reports");
+                let _ = std::fs::write("reports/window-error.txt", format!("{code}
+"));
+                std::process::exit(1);
             }
         }
         if let Some(gpu) = self.gpu.as_ref() {
@@ -135,8 +149,15 @@ impl ApplicationHandler for App2 {
     }
 
     fn exiting(&mut self, _event_loop: &ActiveEventLoop) {
-        if !self.speed.frames.is_empty() {
+        if self.speed.total > 0 {
             self.speed.write(self.grid_build);
+            if let Some(path) = self.launch_report.as_deref() {
+                let title = self.gpu.as_ref().map(|gpu| gpu.window.title()).unwrap_or_default();
+                let visible = self.gpu.as_ref().and_then(|gpu| gpu.window.is_visible()).unwrap_or(false);
+                let report = serde_json::json!({"schema":"bridge.launch/1","title":title,"frames_drawn":self.speed.total,"pid":std::process::id(),"window_visible":visible,"process_state":"exited-cleanly"});
+                let _ = std::fs::write(path, serde_json::to_string_pretty(&report).unwrap_or_default() + "
+");
+            }
         }
     }
 
@@ -162,6 +183,7 @@ impl ApplicationHandler for App2 {
                         self.state.hit_tile(self.pointer.0, self.pointer.1);
                     }
                 }
+                self.state.hover_addon(self.pointer.0, self.pointer.1);
                 if let Some(gpu) = self.gpu.as_ref() {
                     gpu.window.request_redraw();
                 }
@@ -182,6 +204,8 @@ impl ApplicationHandler for App2 {
                         .position(|tab| *tab == self.state.tab)
                         .unwrap_or(0) as i32;
                     self.state.next_tab(index - current);
+                } else if self.state.click_action(self.pointer.0, self.pointer.1) {
+                } else if self.state.click_addon(self.pointer.0, self.pointer.1) {
                 } else {
                     self.state.activate();
                 }
@@ -194,8 +218,12 @@ impl ApplicationHandler for App2 {
                     MouseScrollDelta::LineDelta(_, lines) => lines * 56.0,
                     MouseScrollDelta::PixelDelta(position) => position.y as f32,
                 };
-                // A wheel forward moves the grid up, the way every list on this desktop behaves.
-                self.state.scroll_by(-step);
+                let addon_left = self.gpu.as_ref().map(|gpu| gpu.config.width as f32 - app::ADDON_W).unwrap_or(99999.0);
+                if self.pointer.0 >= addon_left {
+                    self.state.scroll_addon(step);
+                } else {
+                    self.state.scroll_by(-step);
+                }
                 if let Some(gpu) = self.gpu.as_ref() {
                     gpu.window.request_redraw();
                 }
@@ -315,7 +343,7 @@ impl ApplicationHandler for App2 {
                         gpu.window.request_redraw();
                         return;
                     }
-                    _ => {
+                    other => {
                         gpu.window.request_redraw();
                         return;
                     }
@@ -325,9 +353,10 @@ impl ApplicationHandler for App2 {
                     .create_view(&wgpu::TextureViewDescriptor::default());
                 gpu.renderer
                     .draw(&gpu.device, &gpu.queue, &view, &painter, width, height);
-                // wgpu 30 presents when the surface texture is dropped.
-                drop(frame);
+                gpu.queue.present(frame);
                 self.speed.frame();
+                let trace = serde_json::json!({"frames_drawn": self.speed.total, "limit": self.speed.limit, "paint_ms": self.grid_build, "title": gpu.window.title(), "visible": gpu.window.is_visible(), "pid": std::process::id()});
+                let _ = std::fs::write("reports/frame-trace.json", serde_json::to_string(&trace).unwrap_or_default());
                 if self.speed.done() {
                     self.speed.write(self.grid_build);
                     event_loop.exit();
@@ -341,6 +370,8 @@ impl ApplicationHandler for App2 {
 }
 
 fn main() {
+    let _ = std::env::set_current_dir(env!("CARGO_MANIFEST_DIR"));
+    let launch_report = std::env::args().position(|arg| arg == "--launch-report").and_then(|at| std::env::args().nth(at + 1));
     let limit = std::env::args()
         .position(|arg| arg == "--frames")
         .and_then(|at| std::env::args().nth(at + 1))
@@ -541,6 +572,7 @@ fn main() {
         pointer: (0.0, 0.0),
         grid_build: 0.0,
         last_tick: Instant::now(),
+        launch_report,
     };
     event_loop.run_app(&mut app).expect("event-loop-run");
 }

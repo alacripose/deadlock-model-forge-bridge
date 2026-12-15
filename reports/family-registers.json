@@ -1,0 +1,93 @@
+{
+  "contour": {
+    "bar_height": 48.0,
+    "clip_pad": 0.5,
+    "corner_px": [
+      7.67,
+      11.0
+    ],
+    "corner_units": 27.799999237060547,
+    "frame": "popit",
+    "frame_pad": 1.5,
+    "materials": [
+      "paper",
+      "card",
+      "glass",
+      "tint",
+      "ink",
+      "accent",
+      "bare"
+    ],
+    "stroke_mix": 0.62,
+    "stroke_width": 1.5
+  },
+  "layout_furniture": [
+    "bar",
+    "status",
+    "body",
+    "foot"
+  ],
+  "schema": "bridge.family-registers/1",
+  "surfaces_drawn": [
+    "window frame",
+    "sidebar card",
+    "tab bar cells",
+    "content tiles",
+    "step screen",
+    "rules plate",
+    "addon controls plate",
+    "action controls"
+  ],
+  "writers": {
+    "contour": {
+      "digest": "blake3:d0e3218f58c7f6d773f25c9d387e8374e7584154d02356023629eaa1ccbdd3c9",
+      "register": "F:/Documents/popit-shell/ui/contour.json",
+      "register_digest": "blake3:7fbbf2621774c2f05e7bf364e3555ec48495c3925808fe2986e0c3a8d889352b",
+      "source": "F:/Documents/popit-shell/ui/contour.js"
+    },
+    "design": {
+      "app_base": "F:/Documents/popit-shell/app_base.py",
+      "app_base_digest": "blake3:f83c21b4931dde32e3e178157d10eb27167358e31561ae05e9322f86d0edf1c6",
+      "controls": "F:/Documents/popit-shell/ui/controls.css",
+      "controls_digest": "blake3:4e5b796df6fdf821c86396faad75579d566a4d5fe64209355b8fc3624475b4ea",
+      "digest": "blake3:1fdafe55a056c18323bb96e5687eec0a834f63afb2b2dbb5033c70b9f8c611a1",
+      "source": "F:/Documents/popit-shell/tools/landing_project_style.py",
+      "tokens": "F:/Documents/popit-shell/ui/contour-theme.css",
+      "tokens_digest": "blake3:f7ad2c2b488d1957e565846a63c6249f13cd894304db052084399bdfc5ff1b54"
+    },
+    "layout": {
+      "digest": "blake3:2bc2711b2243b7e8a20be0efc7b194004d907e6911c5c79db9ce3cc13b4c5efb",
+      "family_look": "F:/Documents/popit-shell/tools/family_look.json",
+      "family_look_digest": "blake3:111089174a15d83bf735e2985bf07f73b18509f7a27925254516f87ca5a18198",
+      "family_look_doc": "F:/Documents/popit-shell/docs/family-look.md",
+      "family_look_doc_digest": "blake3:22d2593318d9a2c851cee2b94793548fc6875dcc9807f0166a3c6d01e8ba7271",
+      "source": "F:/Documents/popit-shell/tools/landing_project_render.py"
+    },
+    "motion": {
+      "bezier": [
+        0.22,
+        0.68,
+        0.28,
+        1.0
+      ],
+      "devkit": "orchestration-devkit/src/contour.rs",
+      "devkit_digest": "blake3:3d4b4ca232a377494f6fba094325474533858cae16c611d68681b9e7257e5cbc",
+      "digest": "blake3:f7ad2c2b488d1957e565846a63c6249f13cd894304db052084399bdfc5ff1b54",
+      "millis": [
+        220,
+        220,
+        220,
+        140,
+        220
+      ],
+      "profiles": [
+        "reveal",
+        "pop",
+        "fold",
+        "snap",
+        "sweep"
+      ],
+      "source": "F:/Documents/popit-shell/ui/contour-theme.css"
+    }
+  }
+}

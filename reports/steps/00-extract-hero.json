@@ -1,7 +1,6 @@
 {
   "code": "OK",
   "facts": {
-    "already_extracted": true,
     "cli": {
       "checked": [
         "PATH/Source2Viewer-CLI.exe",
@@ -76,6 +75,8 @@
         "C:\\Users\\ala\\Downloads\\AWSO_BSPT-main\\Source2Viewer-CLI",
         "C:\\Users\\ala\\Downloads\\Definitive Model-Animation Tutorial\\Source2Viewer-CLI.exe",
         "C:\\Users\\ala\\Downloads\\Definitive Model-Animation Tutorial\\Source2Viewer-CLI",
+        "C:\\Users\\ala\\Downloads\\FluentCleaner-Insider-win-x64\\Source2Viewer-CLI.exe",
+        "C:\\Users\\ala\\Downloads\\FluentCleaner-Insider-win-x64\\Source2Viewer-CLI",
         "C:\\Users\\ala\\Downloads\\Gendy\\Source2Viewer-CLI.exe",
         "C:\\Users\\ala\\Downloads\\Gendy\\Source2Viewer-CLI",
         "C:\\Users\\ala\\Downloads\\Midnight Club 3 - PSP\\Source2Viewer-CLI.exe",
@@ -99,14 +100,19 @@
       "rule": "Downloads walk, depth 3",
       "version": "Version: 21.1.7812+9e3064798cb29ea6289d9e07888dd27a812b7871"
     },
+    "exit": 0,
     "files_extracted": 578,
     "function": "forge/live.py:727 model.extract",
     "hero": "hero_hornet",
-    "tree": "F:/Documents/deadlock-model-forge-bridge/reports/steps/chain/hornet",
+    "stdout_tail": [
+      "--- Wrote 578 files",
+      "--- Dump written to \"F:\\Documents\\deadlock-model-forge-bridge\\lives\\mira-bridge-app\\reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_pose_retarget_GENMAN_2handed.dmx\""
+    ],
+    "tree": "reports/steps/chain/hornet",
     "vmdl": "reports/steps/chain/hornet/models/heroes_staging/hornet_v3/hornet.vmdl",
-    "vmdl_bytes": 306771,
     "vmdl_digest": "blake3:240decb377e4017c2445e6860f7811fff1a4cabc61b513200efee49c5c3f84da",
-    "vpk": "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk"
+    "vpk": "D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/pak01_dir.vpk",
+    "vpk_filepath": "models/heroes_staging/hornet_v3/hornet.vmdl_c"
   },
   "name": "EXTRACT HERO",
   "schema": "bridge.step/1",

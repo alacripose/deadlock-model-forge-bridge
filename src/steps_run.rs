@@ -778,3 +778,41 @@ pub fn run() -> Result<Vec<StepResult>, String> {
     push(6, "STAGE COMPILE", code, facts)?;
     Ok(results)
 }
+
+fn push_step(results: &mut Vec<StepResult>, number: u8, name: &str, code: String, facts: serde_json::Value) -> Result<(), String> {
+    let artifact = write_artifact(
+        number,
+        name,
+        serde_json::json!({
+            "schema": "bridge.step/1",
+            "step": number,
+            "name": name,
+            "code": code,
+            "facts": facts,
+        }),
+    )?;
+    results.push(StepResult { number, name: name.to_string(), code, artifact });
+    Ok(())
+}
+
+/// Blender-side work that runs without interactivity: extract, hero chain, mod bind.
+pub fn run_blender() -> Result<Vec<StepResult>, String> {
+    let mut results = Vec::new();
+    let (code, facts) = chain_extract();
+    push_step(&mut results, 0, "EXTRACT HERO", code, facts)?;
+    let (code, facts) = hero_chain();
+    push_step(&mut results, 4, "HERO CHAIN", code, facts)?;
+    let (code, facts) = mod_bind();
+    push_step(&mut results, 5, "MOD BIND", code, facts)?;
+    Ok(results)
+}
+
+/// CSDK13 work: stage dry run and the chain stage compile through resourcecompiler.
+pub fn run_csdk13() -> Result<Vec<StepResult>, String> {
+    let mut results = Vec::new();
+    let (code, facts) = stage();
+    push_step(&mut results, 12, "STAGE DRY RUN", code, facts)?;
+    let (code, facts) = stage_compile();
+    push_step(&mut results, 6, "STAGE COMPILE", code, facts)?;
+    Ok(results)
+}
