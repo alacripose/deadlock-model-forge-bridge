@@ -92,7 +92,11 @@ pub fn render(app: &mut App, path: &str) -> Result<String, String> {
         .map_err(|error| format!("map-failed: {error}"))?
         .to_vec();
     buffer.unmap();
-    write_bmp(path, &data)?;
+    if path.to_lowercase().ends_with(".png") {
+        write_png(path, &data)?;
+    } else {
+        write_bmp(path, &data)?;
+    }
     Ok(format!(
         "still {WIDTH}x{HEIGHT} {} quads -> {path}",
         painter.vertices.len()
@@ -132,5 +136,65 @@ fn write_bmp(path: &str, rgba: &[u8]) -> Result<(), String> {
         }
         out.extend(std::iter::repeat_n(0u8, pad));
     }
+    std::fs::write(path, out).map_err(|error| format!("still-write-failed: {error}"))
+}
+
+/// A PNG with uncompressed deflate blocks, so a still is viewable without a new dependency.
+fn write_png(path: &str, rgba: &[u8]) -> Result<(), String> {
+    const W: usize = WIDTH as usize;
+    const H: usize = HEIGHT as usize;
+    let mut raw: Vec<u8> = Vec::with_capacity((W * 3 + 1) * H);
+    for y in 0..H {
+        raw.push(0);
+        for x in 0..W {
+            let index = (y * W + x) * 4;
+            raw.push(rgba[index]);
+            raw.push(rgba[index + 1]);
+            raw.push(rgba[index + 2]);
+        }
+    }
+    let mut zlib: Vec<u8> = vec![0x78, 0x01];
+    let blocks: Vec<&[u8]> = raw.chunks(65535).collect();
+    for (index, block) in blocks.iter().enumerate() {
+        zlib.push(if index + 1 == blocks.len() { 1 } else { 0 });
+        let len = block.len() as u16;
+        zlib.extend_from_slice(&len.to_le_bytes());
+        zlib.extend_from_slice(&(!len).to_le_bytes());
+        zlib.extend_from_slice(block);
+    }
+    let mut a: u32 = 1;
+    let mut b: u32 = 0;
+    for byte in &raw {
+        a = (a + *byte as u32) % 65521;
+        b = (b + a) % 65521;
+    }
+    zlib.extend_from_slice(&((b << 16) | a).to_be_bytes());
+    fn crc32(data: &[u8]) -> u32 {
+        let mut crc: u32 = 0xffff_ffff;
+        for byte in data {
+            crc ^= *byte as u32;
+            for _ in 0..8 {
+                crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb8_8320 } else { crc >> 1 };
+            }
+        }
+        !crc
+    }
+    fn chunk(out: &mut Vec<u8>, kind: &[u8; 4], data: &[u8]) {
+        out.extend_from_slice(&(data.len() as u32).to_be_bytes());
+        out.extend_from_slice(kind);
+        out.extend_from_slice(data);
+        let mut crc_input: Vec<u8> = Vec::with_capacity(4 + data.len());
+        crc_input.extend_from_slice(kind);
+        crc_input.extend_from_slice(data);
+        out.extend_from_slice(&crc32(&crc_input).to_be_bytes());
+    }
+    let mut out: Vec<u8> = vec![137, 80, 78, 71, 13, 10, 26, 10];
+    let mut ihdr: Vec<u8> = Vec::with_capacity(13);
+    ihdr.extend_from_slice(&WIDTH.to_be_bytes());
+    ihdr.extend_from_slice(&HEIGHT.to_be_bytes());
+    ihdr.extend_from_slice(&[8, 2, 0, 0, 0]);
+    chunk(&mut out, b"IHDR", &ihdr);
+    chunk(&mut out, b"IDAT", &zlib);
+    chunk(&mut out, b"IEND", &[]);
     std::fs::write(path, out).map_err(|error| format!("still-write-failed: {error}"))
 }

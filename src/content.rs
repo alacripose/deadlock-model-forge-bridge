@@ -13,7 +13,6 @@ use std::path::Path;
 
 use crate::app::Tile;
 use crate::forge::Discovery;
-use crate::roster::Roster;
 
 /// The artifact the porter writes at every start.
 pub const PATH: &str = "reports/content.json";
@@ -127,26 +126,44 @@ fn mib(bytes: u64) -> String {
     format!("{:.1}", bytes as f64 / MIB)
 }
 
-fn rows_for_projects(roster: &Roster) -> Vec<Row> {
-    roster
-        .rows
+fn rows_for_projects(discovery: &Discovery) -> Vec<Row> {
+    discovery
+        .projects
         .iter()
         .take(CAP)
         .map(|row| {
-            let bars = vec![row.probes as f32, row.agents as u8 as f32];
+            let bars = vec![
+                row.models as f32,
+                row.bytes as f32 / MIB as f32,
+                row.cloth as f32,
+            ];
             let numbers = vec![
                 Number {
-                    name: "probes".into(),
-                    value: format!("{}", row.probes),
+                    name: "models".into(),
+                    value: format!("{}", row.models),
                 },
                 Number {
-                    name: "rev".into(),
-                    value: row.revision.clone(),
+                    name: "size".into(),
+                    value: format!("{} MiB", mib(row.bytes)),
+                },
+                Number {
+                    name: "cloth".into(),
+                    value: format!("{}", row.cloth),
                 },
             ];
-            let text = format!("project {} {} {}", row.name, row.revision, row.probes);
+            let label = if !row.addon.is_empty() {
+                row.addon.clone()
+            } else if !row.hero.is_empty() {
+                row.hero.clone()
+            } else {
+                row.path.clone()
+            };
+            let text = format!(
+                "project {} {} {} {}",
+                row.addon, row.models, row.bytes, row.cloth
+            );
             Row {
-                label: row.name.clone(),
+                label,
                 code: row.code.clone(),
                 numbers,
                 cells: cells_for(&text),
@@ -293,12 +310,12 @@ fn code_of(name: &str, rows: &[Row]) -> String {
 }
 
 impl Content {
-    pub fn measure(discovery: &Discovery, roster: &Roster) -> Self {
-        let projects = rows_for_projects(roster);
+    pub fn measure(discovery: &Discovery) -> Self {
+        let projects = rows_for_projects(discovery);
         let models = rows_for_models(discovery);
         let materials = rows_for_materials(discovery);
         let clips = rows_for_clips(discovery);
-        let source = format!("{} + {}", roster.source, discovery.source);
+        let source = discovery.source.clone();
         let mut content = Self {
             source,
             digest: String::new(),

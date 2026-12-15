@@ -6,7 +6,6 @@ mod guide;
 mod measure;
 mod probe;
 mod render;
-mod roster;
 mod rules;
 mod steps;
 mod steps_run;
@@ -172,7 +171,9 @@ impl ApplicationHandler for App2 {
                 button: MouseButton::Left,
                 ..
             } => {
-                if self.state.rules_open {
+                if let Some(index) = self.state.hit_sidebar_tab(self.pointer.0, self.pointer.1) {
+                    self.state.select_sidebar_tab(index);
+                } else if self.state.rules_open {
                     self.state.click_rules(self.pointer.0, self.pointer.1);
                 } else if self.state.hit_tab(self.pointer.0, self.pointer.1) {
                     let index = self.state.hover_tab.map(|index| index as i32).unwrap_or(0);
@@ -213,6 +214,11 @@ impl ApplicationHandler for App2 {
                             self.state.close_screen();
                         } else {
                             event_loop.exit();
+                        }
+                    }
+                    Key::Character(letter) if letter.eq_ignore_ascii_case("c") => {
+                        if !self.state.rules_open {
+                            self.state.toggle_cap();
                         }
                     }
                     // `R` opens the unmapped-bone page and closes it again. On the page, `E` and `I` decide the row
@@ -336,8 +342,14 @@ impl ApplicationHandler for App2 {
 
 fn main() {
     let limit = std::env::args()
-        .find(|arg| arg == "--speed")
-        .map(|_| 120usize);
+        .position(|arg| arg == "--frames")
+        .and_then(|at| std::env::args().nth(at + 1))
+        .and_then(|value| value.parse::<usize>().ok())
+        .or_else(|| {
+            std::env::args()
+                .find(|arg| arg == "--speed")
+                .map(|_| 120usize)
+        });
     // `--measure <file.json>` times the three surfaces offscreen: the grid at rest, the grid scrolling, and a step
     // page opening and closing. No window.
     if let Some(index) = std::env::args().position(|argument| argument == "--measure") {
@@ -345,8 +357,7 @@ fn main() {
             .nth(index + 1)
             .unwrap_or_else(|| "reports/speed.json".to_string());
         let discovery = forge::Discovery::load();
-        let roster = roster::Roster::load();
-        let mut state = App::new(&discovery, &roster);
+        let mut state = App::new(&discovery);
         let _ = state.content.write(std::path::Path::new(content::PATH));
         match measure::run(&mut state, &output) {
             Ok(line) => println!("{line}"),
@@ -361,8 +372,7 @@ fn main() {
     // the cells of their pictures. The window paints from the same measure, so the file and the grid agree.
     if std::env::args().any(|argument| argument == "--content") {
         let discovery = forge::Discovery::load();
-        let roster = roster::Roster::load();
-        let content = content::Content::measure(&discovery, &roster);
+        let content = content::Content::measure(&discovery);
         match content.write(std::path::Path::new(content::PATH)) {
             Ok(()) => {
                 for view in 0..content.views.len() {
@@ -461,8 +471,7 @@ fn main() {
             .nth(index + 1)
             .unwrap_or_else(|| "reports/still.bmp".to_string());
         let discovery = forge::Discovery::load();
-        let roster = roster::Roster::load();
-        let mut state = App::new(&discovery, &roster);
+        let mut state = App::new(&discovery);
         let _ = state.content.write(std::path::Path::new(content::PATH));
         for _ in 0..40 {
             state.advance(0.02);
@@ -496,8 +505,7 @@ fn main() {
             .nth(index + 1)
             .unwrap_or_else(|| "reports/rules.bmp".to_string());
         let discovery = forge::Discovery::load();
-        let roster = roster::Roster::load();
-        let mut state = App::new(&discovery, &roster);
+        let mut state = App::new(&discovery);
         let _ = state.content.write(std::path::Path::new(content::PATH));
         state.open_rules();
         if let Some(at) = std::env::args().position(|argument| argument == "--rule") {
@@ -520,31 +528,9 @@ fn main() {
         }
         return;
     }
-    // `--roster` reads the roster, writes its summary and exits before an event loop exists: the grid can be
-    // measured without a window, which is how this piece is checked on a machine somebody is using.
-    if std::env::args().any(|argument| argument == "--roster") {
-        let roster = roster::Roster::load();
-        match roster.write(std::path::Path::new("reports/roster.json")) {
-            Ok(()) => {
-                println!("{}", roster.status());
-                println!("source {}", roster.source);
-                println!("digest {}", roster.digest);
-                println!("tiles {}", roster.len());
-            }
-            Err(error) => {
-                eprintln!("REFUSED roster-write-failed: {error}");
-                std::process::exit(1);
-            }
-        }
-        return;
-    }
     let discovery = forge::Discovery::load();
     let _ = discovery.write(std::path::Path::new("reports/discovery.json"));
-    // The roster is read once and its summary written beside the discovery report, so the grid and the artifact
-    // carry the same row count and the same source digest.
-    let roster = roster::Roster::load();
-    let _ = roster.write(std::path::Path::new("reports/roster.json"));
-    let state = App::new(&discovery, &roster);
+    let state = App::new(&discovery);
     let _ = state.content.write(std::path::Path::new(content::PATH));
     let event_loop = EventLoop::new().expect("event-loop");
     event_loop.set_control_flow(ControlFlow::Poll);

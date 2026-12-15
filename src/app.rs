@@ -6,7 +6,6 @@
 
 use crate::content::Content;
 use crate::render::{self, Painter};
-use crate::roster::Roster;
 use crate::rules::RuleSet;
 use crate::steps::Screen;
 
@@ -68,6 +67,9 @@ pub struct Step {
 
 pub struct App {
     pub tab: Tab,
+    pub sidebar_tab: usize,
+    pub sidebar_indicator: f32,
+    pub influence_cap: u8,
     pub steps: Vec<Step>,
     pub content: Content,
     pub tiles: Vec<Vec<Tile>>,
@@ -95,16 +97,15 @@ pub struct App {
 }
 
 impl App {
-    pub fn new(discovery: &crate::forge::Discovery, roster: &Roster) -> Self {
-        let content = Content::measure(discovery, roster);
+    pub fn new(discovery: &crate::forge::Discovery) -> Self {
+        let content = Content::measure(discovery);
         let tiles = content.tiles();
-        let status = if roster.is_empty() {
-            roster.status()
-        } else {
-            discovery.status()
-        };
+        let status = discovery.status();
         Self {
             tab: Tab::Projects,
+            sidebar_tab: 0,
+            sidebar_indicator: 0.0,
+            influence_cap: 4,
             steps: crate::guide::steps(),
             content,
             tiles,
@@ -133,11 +134,61 @@ impl App {
     pub fn open_rules(&mut self) {
         self.rules = RuleSet::load();
         self.rules_open = true;
+        self.sidebar_tab = 1;
         self.rule_row = 0;
     }
 
     pub fn close_rules(&mut self) {
         self.rules_open = false;
+        self.sidebar_tab = 0;
+    }
+
+    pub const SIDEBAR_TABS: [&str; 2] = ["GUIDE", "RULES"];
+
+    pub fn sidebar_tab_rect(index: usize) -> (f32, f32, f32, f32) {
+        let w = (SIDEBAR - 32.0 - 8.0) / 2.0;
+        (16.0 + index as f32 * (w + 8.0), 72.0, w, 24.0)
+    }
+
+    pub fn hit_sidebar_tab(&self, x: f32, y: f32) -> Option<usize> {
+        for index in 0..Self::SIDEBAR_TABS.len() {
+            let (rx, ry, rw, rh) = Self::sidebar_tab_rect(index);
+            if x >= rx && x <= rx + rw && y >= ry && y <= ry + rh {
+                return Some(index);
+            }
+        }
+        None
+    }
+
+    pub fn select_sidebar_tab(&mut self, index: usize) {
+        let target = index.min(Self::SIDEBAR_TABS.len() - 1);
+        if target == 1 {
+            self.open_rules();
+        } else {
+            self.sidebar_tab = 0;
+            self.close_rules();
+        }
+    }
+
+    /// The influence cap is four unless a ModelDoc node step is ready, so eight is never offered blind.
+    pub fn modeldoc_node_ready(&self) -> bool {
+        self.screens
+            .iter()
+            .any(|screen| screen.number == 13 && screen.state == "OK")
+    }
+
+    pub fn toggle_cap(&mut self) {
+        if self.influence_cap == 4 {
+            if self.modeldoc_node_ready() {
+                self.influence_cap = 8;
+                self.status = "INFLUENCE CAP 8".to_string();
+            } else {
+                self.status = "cap-8-needs-modeldoc-node".to_string();
+            }
+        } else {
+            self.influence_cap = 4;
+            self.status = "INFLUENCE CAP 4".to_string();
+        }
     }
 
     pub fn move_rule(&mut self, step: i32) {
@@ -287,9 +338,37 @@ impl App {
         painter.text(24.0, 24.0, 2.2, render::INK, "PORTER");
         painter.text(24.0, 48.0, 1.0, render::MUTED, "T-FORGE-BRIDGE-0001");
 
+        // The tabbed sidebar: a harness-style pair of tabs over the guide and rules surfaces.
+        let active_sidebar = if self.rules_open { 1 } else { self.sidebar_tab.min(1) };
+        let tab_w = (SIDEBAR - 32.0 - 8.0) / 2.0;
+        let sidebar_target = active_sidebar as f32 * (tab_w + 8.0);
+        self.sidebar_indicator += (sidebar_target - self.sidebar_indicator) * 0.25;
+        for (index, label) in Self::SIDEBAR_TABS.iter().enumerate() {
+            let (x, y, w, h) = Self::sidebar_tab_rect(index);
+            let active = index == active_sidebar;
+            painter.rect(
+                x,
+                y,
+                w,
+                h,
+                if active { render::SURFACE_LIFT } else { render::GROUND },
+            );
+            painter.border(x, y, w, h, if active { render::LINE } else { render::GROUND });
+            let wide = crate::font::width(label, 1.1);
+            painter.text(
+                x + (w - wide) / 2.0,
+                y + 7.0,
+                1.1,
+                if active { render::INK } else { render::MUTED },
+                label,
+            );
+        }
+        painter.rect(16.0 + self.sidebar_indicator, 96.0, tab_w, 2.0, render::GOLD);
+
+        if !self.rules_open {
         // The guide spine: one row per step, its code at the right, the progress bar above it.
-        let spine_y = 92.0;
-        painter.text(24.0, spine_y - 18.0, 1.6, render::MUTED, "GUIDE");
+        let spine_y = 122.0;
+        painter.text(24.0, spine_y - 18.0, 1.2, render::MUTED, "STEPS");
         let done = self.current_step as f32 / self.steps.len().max(1) as f32;
         painter.rect(20.0, spine_y - 4.0, SIDEBAR - 40.0, 2.0, render::LINE);
         painter.rect(
@@ -342,10 +421,61 @@ impl App {
             }
         }
         // The bottom of the sidebar carries the two facts the porter runs by, as the baseline's footer does.
+        } else {
+            painter.text(24.0, 104.0, 1.2, render::MUTED, "SOLVE");
+            let decided = self.rules.decided();
+            let total = self.rules.rows.len();
+            painter.text(24.0, 122.0, 1.4, render::INK, &format!("{} / {} DECIDED", decided, total));
+            painter.text(24.0, 144.0, 1.0, render::GOLD, &self.rules.solve);
+            if self.rules.rows.is_empty() {
+                painter.text(24.0, 168.0, 1.1, render::REFUSED, &self.rules.code);
+            }
+            for (row, entry) in self.rules.rows.iter().enumerate().take(15) {
+                let y = 170.0 + row as f32 * ROW;
+                if y > height - 86.0 {
+                    break;
+                }
+                let state = entry
+                    .decided
+                    .clone()
+                    .unwrap_or_else(|| self.rules.offered(entry));
+                let active = row == self.rule_row && self.rules_open;
+                if active {
+                    painter.rect(16.0, y - 4.0, SIDEBAR - 32.0, ROW - 2.0, render::SURFACE_LIFT);
+                }
+                painter.text(24.0, y, 1.15, if active { render::INK } else { render::MUTED }, &clip(&entry.bone, 18));
+                let tone = if state == "MAPPED" {
+                    render::OK
+                } else if state == "IGNORED" {
+                    render::MUTED
+                } else {
+                    render::GOLD
+                };
+                let wide = crate::font::width(&state, 0.95);
+                painter.text(SIDEBAR - 22.0 - wide, y + 1.0, 0.95, tone, &state);
+            }
+        }
         painter.rect(20.0, height - 66.0, SIDEBAR - 40.0, 1.0, render::LINE);
         painter.text(24.0, height - 56.0, 1.0, render::GOLD, "MAPPED");
-        painter.text(24.0, height - 40.0, 1.0, render::MUTED, "INFLUENCE CAP 4");
-        painter.text(24.0, height - 24.0, 0.9, render::MUTED, "READ ONLY");
+        let cap = format!("INFLUENCE CAP {} · C", self.influence_cap);
+        painter.text(
+            24.0,
+            height - 40.0,
+            1.0,
+            if self.influence_cap == 8 { render::OK } else { render::MUTED },
+            &cap,
+        );
+        painter.text(
+            24.0,
+            height - 24.0,
+            0.9,
+            render::MUTED,
+            if self.modeldoc_node_ready() {
+                "MODELDOC NODE READY"
+            } else {
+                "MODELDOC NODE REQUIRED FOR 8"
+            },
+        );
 
         // The segmented tab row, with the moving underline from the baseline's own tab control.
         let left = SIDEBAR + 28.0;
@@ -385,8 +515,8 @@ impl App {
             );
         }
         let badge = format!(
-            "MAPPED · INFLUENCE 4 · {}",
-            self.steps[self.current_step].name
+            "MAPPED · INFLUENCE {} · {}",
+            self.influence_cap, self.steps[self.current_step].name
         );
         let wide = crate::font::width(&badge, 1.0);
         painter.text(width - 28.0 - wide, TAB_Y + 11.0, 1.0, render::GOLD, &badge);
@@ -408,12 +538,25 @@ impl App {
             render::MUTED,
             &counts,
         );
+        let anchor_line = if index == 2 {
+            let dropped = crate::guide::value()
+                .get("render_paths")
+                .and_then(|paths| paths.get("dropped_names"))
+                .and_then(|value| value.as_u64())
+                .unwrap_or(0);
+            format!(
+                "{} · PBR CSDK13 DROPPED {} · CSDK12 CARRY",
+                self.steps[self.current_step].anchor, dropped
+            )
+        } else {
+            self.steps[self.current_step].anchor.to_string()
+        };
         painter.text(
             left,
             section_y + 18.0,
             1.0,
             render::MUTED,
-            self.steps[self.current_step].anchor,
+            &clip(&anchor_line, 110),
         );
         painter.rect(
             left,
