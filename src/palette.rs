@@ -36,7 +36,9 @@ pub fn init(source: &str, revision: &str) -> Result<(), String> {
 }
 
 pub fn loaded() -> &'static Palette {
-    PALETTE.get().unwrap_or_else(|| panic!("palette-not-loaded: {}", REGISTER))
+    PALETTE
+        .get()
+        .unwrap_or_else(|| panic!("palette-not-loaded: {}", REGISTER))
 }
 
 pub fn color(name: &str) -> [f32; 4] {
@@ -68,7 +70,8 @@ pub fn write_report(path: &str) -> std::io::Result<()> {
         "tokens": palette.names(),
         "note": "Every colour is read by token name from the family register; no colour literal is used by the bridge."
     });
-    let text = serde_json::to_string_pretty(&report).unwrap_or_default() + "
+    let text = serde_json::to_string_pretty(&report).unwrap_or_default()
+        + "
 ";
     std::fs::write(path, text)
 }
@@ -134,12 +137,7 @@ fn oklch(lightness: f32, chroma: f32, hue_degrees: f32) -> [f32; 4] {
         -1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s,
         -0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701_0 * s,
     ];
-    [
-        encode(linear[0]),
-        encode(linear[1]),
-        encode(linear[2]),
-        1.0,
-    ]
+    [encode(linear[0]), encode(linear[1]), encode(linear[2]), 1.0]
 }
 
 fn encode(channel: f64) -> f32 {

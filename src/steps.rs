@@ -21,6 +21,7 @@ pub struct Feature {
 
 pub struct Screen {
     pub number: u8,
+    #[allow(dead_code)]
     pub name: String,
     pub anchor: String,
     pub state: String,
@@ -41,7 +42,10 @@ impl Screen {
 
     pub fn summary(&self) -> String {
         if self.absent == 0 {
-            format!("{} features; every source file is present", self.features.len())
+            format!(
+                "{} features; every source file is present",
+                self.features.len()
+            )
         } else {
             format!(
                 "{} features; {} source files are missing",

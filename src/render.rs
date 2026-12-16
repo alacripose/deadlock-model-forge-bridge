@@ -1,19 +1,39 @@
 //! Draws family triangles and bitmap text with one vertex-colour pipeline.
-use std::sync::Arc;
-use wgpu::util::DeviceExt;
 use crate::font;
 use crate::palette;
+use std::sync::Arc;
+use wgpu::util::DeviceExt;
 
 /// Every colour is a named token from the family palette register.
-pub fn ground() -> [f32; 4] { palette::color("desktop") }
-pub fn surface() -> [f32; 4] { palette::color("window") }
-pub fn surface_lift() -> [f32; 4] { palette::color("title_active") }
-pub fn line() -> [f32; 4] { let mut color = palette::color("window_border"); color[3] = 0.36; color }
-pub fn ink() -> [f32; 4] { palette::color("text") }
-pub fn muted() -> [f32; 4] { palette::color("secondary_text") }
-pub fn gold() -> [f32; 4] { palette::color("accent") }
-pub fn ok() -> [f32; 4] { palette::color("accent") }
-pub fn refused() -> [f32; 4] { palette::color("hazard_light") }
+pub fn ground() -> [f32; 4] {
+    palette::color("desktop")
+}
+pub fn surface() -> [f32; 4] {
+    palette::color("window")
+}
+pub fn surface_lift() -> [f32; 4] {
+    palette::color("title_active")
+}
+pub fn line() -> [f32; 4] {
+    let mut color = palette::color("window_border");
+    color[3] = 0.36;
+    color
+}
+pub fn ink() -> [f32; 4] {
+    palette::color("text")
+}
+pub fn muted() -> [f32; 4] {
+    palette::color("secondary_text")
+}
+pub fn gold() -> [f32; 4] {
+    palette::color("accent")
+}
+pub fn ok() -> [f32; 4] {
+    palette::color("accent")
+}
+pub fn refused() -> [f32; 4] {
+    palette::color("hazard_light")
+}
 
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
@@ -37,18 +57,25 @@ pub struct Painter {
 
 impl Painter {
     fn push(&mut self, x: f32, y: f32, color: [f32; 4]) {
-        self.vertices.push(Vertex { position: [x, y], color });
+        self.vertices.push(Vertex {
+            position: [x, y],
+            color,
+        });
     }
 
     fn tri(&mut self, a: [f32; 2], b: [f32; 2], c: [f32; 2], color: [f32; 4]) {
-        if color[3] <= 0.0 { return; }
+        if color[3] <= 0.0 {
+            return;
+        }
         self.push(a[0], a[1], color);
         self.push(b[0], b[1], color);
         self.push(c[0], c[1], color);
     }
 
     pub fn rect(&mut self, x: f32, y: f32, w: f32, h: f32, color: [f32; 4]) {
-        if w <= 0.0 || h <= 0.0 || color[3] <= 0.0 { return; }
+        if w <= 0.0 || h <= 0.0 || color[3] <= 0.0 {
+            return;
+        }
         let a = [x, y];
         let b = [x + w, y];
         let c = [x + w, y + h];
@@ -96,10 +123,15 @@ impl Painter {
     }
 
     pub fn polygon(&mut self, points: &[[f32; 2]], color: [f32; 4]) {
-        if points.len() < 3 || color[3] <= 0.0 { return; }
+        if points.len() < 3 || color[3] <= 0.0 {
+            return;
+        }
         let mut cx = 0.0;
         let mut cy = 0.0;
-        for point in points { cx += point[0]; cy += point[1]; }
+        for point in points {
+            cx += point[0];
+            cy += point[1];
+        }
         cx /= points.len() as f32;
         cy /= points.len() as f32;
         let center = [cx, cy];
@@ -111,16 +143,24 @@ impl Painter {
     }
 
     pub fn stroke(&mut self, points: &[[f32; 2]], width: f32, color: [f32; 4], closed: bool) {
-        if points.len() < 2 || width <= 0.0 || color[3] <= 0.0 { return; }
+        if points.len() < 2 || width <= 0.0 || color[3] <= 0.0 {
+            return;
+        }
         let half = width * 0.5;
-        let last = if closed { points.len() } else { points.len() - 1 };
+        let last = if closed {
+            points.len()
+        } else {
+            points.len() - 1
+        };
         for index in 0..last {
             let a = points[index];
             let b = points[(index + 1) % points.len()];
             let dx = b[0] - a[0];
             let dy = b[1] - a[1];
             let length = (dx * dx + dy * dy).sqrt();
-            if length <= 0.001 { continue; }
+            if length <= 0.001 {
+                continue;
+            }
             let nx = -dy / length * half;
             let ny = dx / length * half;
             let p0 = [a[0] + nx, a[1] + ny];
@@ -131,7 +171,9 @@ impl Painter {
             self.tri(p0, p2, p3, color);
         }
         if !closed {
-            for point in points { self.rect(point[0] - half, point[1] - half, width, width, color); }
+            for point in points {
+                self.rect(point[0] - half, point[1] - half, width, width, color);
+            }
         }
     }
 }
@@ -190,8 +232,16 @@ impl Renderer {
                     array_stride: std::mem::size_of::<Vertex>() as u64,
                     step_mode: wgpu::VertexStepMode::Vertex,
                     attributes: &[
-                        wgpu::VertexAttribute { format: wgpu::VertexFormat::Float32x2, offset: 0, shader_location: 0 },
-                        wgpu::VertexAttribute { format: wgpu::VertexFormat::Float32x4, offset: 8, shader_location: 1 },
+                        wgpu::VertexAttribute {
+                            format: wgpu::VertexFormat::Float32x2,
+                            offset: 0,
+                            shader_location: 0,
+                        },
+                        wgpu::VertexAttribute {
+                            format: wgpu::VertexFormat::Float32x4,
+                            offset: 8,
+                            shader_location: 1,
+                        },
                     ],
                 })],
                 compilation_options: Default::default(),
@@ -212,7 +262,11 @@ impl Renderer {
             multiview_mask: None,
             cache: None,
         });
-        Self { pipeline, bind_group, screen_buffer }
+        Self {
+            pipeline,
+            bind_group,
+            screen_buffer,
+        }
     }
 
     pub fn draw(
@@ -224,19 +278,28 @@ impl Renderer {
         width: f32,
         height: f32,
     ) {
-        queue.write_buffer(&self.screen_buffer, 0, bytemuck::bytes_of(&Screen {
-            size: [width, height], _pad: [0.0, 0.0],
-        }));
+        queue.write_buffer(
+            &self.screen_buffer,
+            0,
+            bytemuck::bytes_of(&Screen {
+                size: [width, height],
+                _pad: [0.0, 0.0],
+            }),
+        );
         let vertices = if painter.vertices.is_empty() {
             None
         } else {
-            Some(device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-                label: Some("triangle vertices"),
-                contents: bytemuck::cast_slice(&painter.vertices),
-                usage: wgpu::BufferUsages::VERTEX,
-            }))
+            Some(
+                device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                    label: Some("triangle vertices"),
+                    contents: bytemuck::cast_slice(&painter.vertices),
+                    usage: wgpu::BufferUsages::VERTEX,
+                }),
+            )
         };
-        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("frame") });
+        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+            label: Some("frame"),
+        });
         {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("triangles"),
@@ -246,7 +309,10 @@ impl Renderer {
                     resolve_target: None,
                     ops: wgpu::Operations {
                         load: wgpu::LoadOp::Clear(wgpu::Color {
-                            r: ground()[0] as f64, g: ground()[1] as f64, b: ground()[2] as f64, a: 1.0,
+                            r: ground()[0] as f64,
+                            g: ground()[1] as f64,
+                            b: ground()[2] as f64,
+                            a: 1.0,
                         }),
                         store: wgpu::StoreOp::Store,
                     },
@@ -330,6 +396,13 @@ impl Gpu {
         };
         surface.configure(&device, &config);
         let renderer = Renderer::new(&device, format);
-        Ok(Self { window, surface, device, queue, config, renderer })
+        Ok(Self {
+            window,
+            surface,
+            device,
+            queue,
+            config,
+            renderer,
+        })
     }
 }

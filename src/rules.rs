@@ -307,7 +307,13 @@ impl RuleSet {
                     render::gold()
                 },
             );
-            painter.text(left + 30.0, y + 6.0, 1.3, render::ink(), &clip(&row.bone, 26));
+            painter.text(
+                left + 30.0,
+                y + 6.0,
+                1.3,
+                render::ink(),
+                &clip(&row.bone, 26),
+            );
             let offer = if row.target.is_empty() {
                 "no same-name hero bone".to_string()
             } else {
@@ -348,8 +354,11 @@ impl RuleSet {
                 &state,
             );
 
-            let labels: [(&str, &'static str); 3] =
-                [("Map", "MAPPED"), ("Keep extra", "EXTRA"), ("Ignore", "IGNORED")];
+            let labels: [(&str, &'static str); 3] = [
+                ("Map", "MAPPED"),
+                ("Keep extra", "EXTRA"),
+                ("Ignore", "IGNORED"),
+            ];
             let mut x = left + width - 18.0;
             for (label, target) in labels.iter().rev() {
                 let w = crate::font::width(label, 0.85) + 14.0;
@@ -439,7 +448,10 @@ fn solve_line() -> String {
         .unwrap_or(0);
     format!(
         "Last solve: {} · {} mapped · {} unmatched · {} processed",
-        crate::app::plain_code(code), mapped, unmatched, processed
+        crate::app::plain_code(code),
+        mapped,
+        unmatched,
+        processed
     )
 }
 

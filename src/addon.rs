@@ -1,4 +1,6 @@
 //! Real Hero Retarget Workbench controls extracted from the addon through the door.
+#![allow(dead_code)]
+
 use serde::Deserialize;
 
 static MANIFEST: &str = include_str!("addon_ui.json");
@@ -59,7 +61,11 @@ pub fn load() -> AddonUi {
     AddonUi {
         addon: manifest.addon,
         root: manifest.addon_root,
-        files: manifest.files.into_iter().map(|f| (f.file, f.path, f.digest, f.lines)).collect(),
+        files: manifest
+            .files
+            .into_iter()
+            .map(|f| (f.file, f.path, f.digest, f.lines))
+            .collect(),
         panels: manifest.panels,
         panel_count: manifest.panel_count,
         control_count: manifest.control_count,
@@ -68,5 +74,8 @@ pub fn load() -> AddonUi {
 
 pub fn digest_line(file: &str) -> Option<String> {
     let ui = load();
-    ui.files.into_iter().find(|row| row.0 == file).map(|row| row.2)
+    ui.files
+        .into_iter()
+        .find(|row| row.0 == file)
+        .map(|row| row.2)
 }

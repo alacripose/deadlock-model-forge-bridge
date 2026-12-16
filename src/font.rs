@@ -50,7 +50,8 @@ pub fn init(path: &str, licence: &str) -> Result<(), String> {
 }
 
 pub fn loaded() -> &'static Font {
-    FONT.get().unwrap_or_else(|| panic!("font-not-loaded: {}", FONT_PATH))
+    FONT.get()
+        .unwrap_or_else(|| panic!("font-not-loaded: {}", FONT_PATH))
 }
 
 pub fn size_for(scale: f32) -> f32 {
@@ -69,6 +70,7 @@ pub fn metrics(size: f32) -> swash::Metrics {
     loaded().metrics(size)
 }
 
+#[allow(dead_code)]
 pub fn line_height(scale: f32) -> f32 {
     let size = size_for(scale);
     let metrics = metrics(size);
@@ -105,7 +107,8 @@ pub fn write_metrics(path: &str) -> std::io::Result<()> {
         "advance_M_gt_advance_i": advance_m > advance_i,
         "note": "Measured from the font metrics at the bridge label size; no hand-drawn cell."
     });
-    let text = serde_json::to_string_pretty(&report).unwrap_or_default() + "
+    let text = serde_json::to_string_pretty(&report).unwrap_or_default()
+        + "
 ";
     std::fs::write(path, text)
 }
@@ -130,7 +133,9 @@ impl Font {
     }
 
     pub fn width(&self, text: &str, size: f32) -> f32 {
-        text.chars().map(|character| self.advance(character, size)).sum()
+        text.chars()
+            .map(|character| self.advance(character, size))
+            .sum()
     }
 
     pub fn rasterize(&self, character: char, size: f32) -> Option<Image> {

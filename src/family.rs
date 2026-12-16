@@ -1,16 +1,28 @@
 //! Family look writers: contour, design tokens, layout and motion.
+#![allow(dead_code)]
+
 use crate::palette;
 use crate::render::Painter;
-pub const CONTOUR_JS: &str = "blake3:d0e3218f58c7f6d773f25c9d387e8374e7584154d02356023629eaa1ccbdd3c9";
-pub const CONTOUR_JSON: &str = "blake3:7fbbf2621774c2f05e7bf364e3555ec48495c3925808fe2986e0c3a8d889352b";
-pub const CONTOUR_THEME_CSS: &str = "blake3:f7ad2c2b488d1957e565846a63c6249f13cd894304db052084399bdfc5ff1b54";
-pub const CONTROLS_CSS: &str = "blake3:4e5b796df6fdf821c86396faad75579d566a4d5fe64209355b8fc3624475b4ea";
-pub const APP_BASE: &str = "blake3:f83c21b4931dde32e3e178157d10eb27167358e31561ae05e9322f86d0edf1c6";
-pub const FAMILY_LOOK_JSON: &str = "blake3:111089174a15d83bf735e2985bf07f73b18509f7a27925254516f87ca5a18198";
-pub const FAMILY_LOOK_MD: &str = "blake3:22d2593318d9a2c851cee2b94793548fc6875dcc9807f0166a3c6d01e8ba7271";
-pub const DESIGN_WRITER: &str = "blake3:1fdafe55a056c18323bb96e5687eec0a834f63afb2b2dbb5033c70b9f8c611a1";
-pub const LAYOUT_WRITER: &str = "blake3:2bc2711b2243b7e8a20be0efc7b194004d907e6911c5c79db9ce3cc13b4c5efb";
-pub const DEVKIT_CONTOUR: &str = "blake3:3d4b4ca232a377494f6fba094325474533858cae16c611d68681b9e7257e5cbc";
+pub const CONTOUR_JS: &str =
+    "blake3:d0e3218f58c7f6d773f25c9d387e8374e7584154d02356023629eaa1ccbdd3c9";
+pub const CONTOUR_JSON: &str =
+    "blake3:7fbbf2621774c2f05e7bf364e3555ec48495c3925808fe2986e0c3a8d889352b";
+pub const CONTOUR_THEME_CSS: &str =
+    "blake3:f7ad2c2b488d1957e565846a63c6249f13cd894304db052084399bdfc5ff1b54";
+pub const CONTROLS_CSS: &str =
+    "blake3:4e5b796df6fdf821c86396faad75579d566a4d5fe64209355b8fc3624475b4ea";
+pub const APP_BASE: &str =
+    "blake3:f83c21b4931dde32e3e178157d10eb27167358e31561ae05e9322f86d0edf1c6";
+pub const FAMILY_LOOK_JSON: &str =
+    "blake3:111089174a15d83bf735e2985bf07f73b18509f7a27925254516f87ca5a18198";
+pub const FAMILY_LOOK_MD: &str =
+    "blake3:22d2593318d9a2c851cee2b94793548fc6875dcc9807f0166a3c6d01e8ba7271";
+pub const DESIGN_WRITER: &str =
+    "blake3:1fdafe55a056c18323bb96e5687eec0a834f63afb2b2dbb5033c70b9f8c611a1";
+pub const LAYOUT_WRITER: &str =
+    "blake3:2bc2711b2243b7e8a20be0efc7b194004d907e6911c5c79db9ce3cc13b4c5efb";
+pub const DEVKIT_CONTOUR: &str =
+    "blake3:3d4b4ca232a377494f6fba094325474533858cae16c611d68681b9e7257e5cbc";
 pub const UNITS_W: f32 = 81.9;
 pub const UNITS_H: f32 = 121.348;
 pub const CORNER_BAND_X: f32 = 16.38;
@@ -25,15 +37,25 @@ pub const SHAPE_RIGHT: f32 = 526.95;
 pub const SHAPE_TOP: f32 = 514.348;
 pub const SHAPE_BOTTOM: f32 = 635.652;
 const LOOP: [[f32; 2]; 8] = [
-    [461.43, 634.0], [510.57, 634.0], [525.0, 612.17], [525.0, 537.83],
-    [510.57, 516.0], [461.43, 516.0], [447.0, 537.83], [447.0, 612.17],
+    [461.43, 634.0],
+    [510.57, 634.0],
+    [525.0, 612.17],
+    [525.0, 537.83],
+    [510.57, 516.0],
+    [461.43, 516.0],
+    [447.0, 537.83],
+    [447.0, 612.17],
 ];
 const OWNER: [usize; 8] = [0, 1, 1, 2, 2, 3, 3, 0];
 const ENDS: [[f32; 4]; 8] = [
-    [461.43, 634.0, 510.57, 634.0], [510.57, 634.0, 525.0, 612.17],
-    [525.0, 612.17, 525.0, 537.83], [525.0, 537.83, 510.57, 516.0],
-    [510.57, 516.0, 461.43, 516.0], [461.43, 516.0, 447.0, 537.83],
-    [447.0, 537.83, 447.0, 612.17], [447.0, 612.17, 461.43, 634.0],
+    [461.43, 634.0, 510.57, 634.0],
+    [510.57, 634.0, 525.0, 612.17],
+    [525.0, 612.17, 525.0, 537.83],
+    [525.0, 537.83, 510.57, 516.0],
+    [510.57, 516.0, 461.43, 516.0],
+    [461.43, 516.0, 447.0, 537.83],
+    [447.0, 537.83, 447.0, 612.17],
+    [447.0, 612.17, 461.43, 634.0],
 ];
 const SEGMENTS: [[f32; 6]; 8] = [
     [473.52, 635.652, 498.48, 635.652, 510.57, 634.0],
@@ -46,13 +68,24 @@ const SEGMENTS: [[f32; 6]; 8] = [
     [447.0, 625.15, 451.29, 634.0, 461.43, 634.0],
 ];
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub enum Material { Paper, Card, Glass, Tint, Ink, Accent, Bare }
+pub enum Material {
+    Paper,
+    Card,
+    Glass,
+    Tint,
+    Ink,
+    Accent,
+    Bare,
+}
 impl Material {
     pub fn layer(self) -> (f32, f32) {
         match self {
-            Material::Paper => (0.52, 0.38), Material::Card => (0.56, 0.32),
-            Material::Glass => (0.42, 0.24), Material::Tint => (0.40, 0.44),
-            Material::Ink => (0.32, 0.34), Material::Accent => (0.42, 0.46),
+            Material::Paper => (0.52, 0.38),
+            Material::Card => (0.56, 0.32),
+            Material::Glass => (0.42, 0.24),
+            Material::Tint => (0.40, 0.44),
+            Material::Ink => (0.32, 0.34),
+            Material::Accent => (0.42, 0.46),
             Material::Bare => (0.0, 0.0),
         }
     }
@@ -69,40 +102,107 @@ impl Material {
     }
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub enum Motion { Reveal, Pop, Fold, Snap, Sweep }
+pub enum Motion {
+    Reveal,
+    Pop,
+    Fold,
+    Snap,
+    Sweep,
+}
 impl Motion {
     pub fn name(self) -> &'static str {
-        match self { Motion::Reveal => "reveal", Motion::Pop => "pop", Motion::Fold => "fold", Motion::Snap => "snap", Motion::Sweep => "sweep" }
+        match self {
+            Motion::Reveal => "reveal",
+            Motion::Pop => "pop",
+            Motion::Fold => "fold",
+            Motion::Snap => "snap",
+            Motion::Sweep => "sweep",
+        }
     }
-    pub fn millis(self) -> f32 { match self { Motion::Snap => 140.0, _ => 220.0 } }
+    pub fn millis(self) -> f32 {
+        match self {
+            Motion::Snap => 140.0,
+            _ => 220.0,
+        }
+    }
 }
 #[derive(Clone, Copy)]
-pub struct Sample { pub alpha: f32, pub dx: f32, pub dy: f32, pub sx: f32, pub sy: f32 }
+pub struct Sample {
+    pub alpha: f32,
+    pub dx: f32,
+    pub dy: f32,
+    pub sx: f32,
+    pub sy: f32,
+}
 
 pub fn sample(motion: Motion, elapsed_ms: f32, reduced: bool) -> Sample {
-    if reduced { return Sample { alpha: 1.0, dx: 0.0, dy: 0.0, sx: 1.0, sy: 1.0 }; }
+    if reduced {
+        return Sample {
+            alpha: 1.0,
+            dx: 0.0,
+            dy: 0.0,
+            sx: 1.0,
+            sy: 1.0,
+        };
+    }
     let x = (elapsed_ms / motion.millis().max(1.0)).clamp(0.0, 1.0);
     let v = bezier(x);
     match motion {
-        Motion::Reveal => Sample { alpha: v, dx: 0.0, dy: 3.0 * (1.0 - v), sx: 1.0, sy: 1.0 },
+        Motion::Reveal => Sample {
+            alpha: v,
+            dx: 0.0,
+            dy: 3.0 * (1.0 - v),
+            sx: 1.0,
+            sy: 1.0,
+        },
         Motion::Pop => {
             let over = (x * std::f32::consts::PI).sin() * 0.012;
-            Sample { alpha: (x * 3.0).clamp(0.0, 1.0), dx: 0.0, dy: 4.0 * (1.0 - v), sx: 0.96 + 0.04 * v + over, sy: 0.96 + 0.04 * v + over }
+            Sample {
+                alpha: (x * 3.0).clamp(0.0, 1.0),
+                dx: 0.0,
+                dy: 4.0 * (1.0 - v),
+                sx: 0.96 + 0.04 * v + over,
+                sy: 0.96 + 0.04 * v + over,
+            }
         }
-        Motion::Fold => Sample { alpha: v, dx: 0.0, dy: -6.0 * (1.0 - v), sx: 1.0, sy: 0.94 + 0.06 * v },
-        Motion::Snap => Sample { alpha: (x * 4.0).clamp(0.0, 1.0), dx: 0.0, dy: -2.0 * (1.0 - v), sx: 0.992 + 0.008 * v, sy: 0.992 + 0.008 * v },
-        Motion::Sweep => Sample { alpha: v, dx: 6.0 * (1.0 - v), dy: 0.0, sx: 1.0, sy: 1.0 },
+        Motion::Fold => Sample {
+            alpha: v,
+            dx: 0.0,
+            dy: -6.0 * (1.0 - v),
+            sx: 1.0,
+            sy: 0.94 + 0.06 * v,
+        },
+        Motion::Snap => Sample {
+            alpha: (x * 4.0).clamp(0.0, 1.0),
+            dx: 0.0,
+            dy: -2.0 * (1.0 - v),
+            sx: 0.992 + 0.008 * v,
+            sy: 0.992 + 0.008 * v,
+        },
+        Motion::Sweep => Sample {
+            alpha: v,
+            dx: 6.0 * (1.0 - v),
+            dy: 0.0,
+            sx: 1.0,
+            sy: 1.0,
+        },
     }
 }
 
 pub fn bezier(x: f32) -> f32 {
-    let bx = |t: f32| 3.0 * (1.0 - t) * (1.0 - t) * t * 0.22 + 3.0 * (1.0 - t) * t * t * 0.28 + t * t * t;
+    let bx = |t: f32| {
+        3.0 * (1.0 - t) * (1.0 - t) * t * 0.22 + 3.0 * (1.0 - t) * t * t * 0.28 + t * t * t
+    };
     let by = |t: f32| 3.0 * (1.0 - t) * (1.0 - t) * t * 0.68 + 3.0 * (1.0 - t) * t * t + t * t * t;
     let mut low = 0.0f32;
     let mut high = 1.0f32;
     for _ in 0..18 {
         let mid = (low + high) * 0.5;
-        if bx(mid) < x { low = mid; } else { high = mid; }
+        if bx(mid) < x {
+            low = mid;
+        } else {
+            high = mid;
+        }
     }
     by((low + high) * 0.5)
 }
@@ -123,23 +223,37 @@ pub fn contour_points(width: f32, height: f32, pad: f32) -> Vec<[f32; 2]> {
         [right - SHAPE_RIGHT * scale, inset - SHAPE_TOP * scale],
         [inset - SHAPE_LEFT * scale, inset - SHAPE_TOP * scale],
     ];
-    let loop_points: Vec<[f32; 2]> = (0..8).map(|i| {
-        let [tx, ty] = corners[OWNER[i]];
-        [LOOP[i][0] * scale + tx, LOOP[i][1] * scale + ty]
-    }).collect();
+    let loop_points: Vec<[f32; 2]> = (0..8)
+        .map(|i| {
+            let [tx, ty] = corners[OWNER[i]];
+            [LOOP[i][0] * scale + tx, LOOP[i][1] * scale + ty]
+        })
+        .collect();
     let mut points = Vec::new();
     for i in 0..8 {
         let e = ENDS[i];
         let seg = SEGMENTS[i];
         let start = loop_points[i];
         let end = loop_points[(i + 1) % 8];
-        let c1 = [start[0] + (seg[0] - e[0]) * scale, start[1] + (seg[1] - e[1]) * scale];
-        let c2 = [end[0] + (seg[2] - e[2]) * scale, end[1] + (seg[3] - e[3]) * scale];
+        let c1 = [
+            start[0] + (seg[0] - e[0]) * scale,
+            start[1] + (seg[1] - e[1]) * scale,
+        ];
+        let c2 = [
+            end[0] + (seg[2] - e[2]) * scale,
+            end[1] + (seg[3] - e[3]) * scale,
+        ];
         for step in 0..6 {
             let t = step as f32 / 6.0;
             let u = 1.0 - t;
-            let x = u * u * u * start[0] + 3.0 * u * u * t * c1[0] + 3.0 * u * t * t * c2[0] + t * t * t * end[0];
-            let y = u * u * u * start[1] + 3.0 * u * u * t * c1[1] + 3.0 * u * t * t * c2[1] + t * t * t * end[1];
+            let x = u * u * u * start[0]
+                + 3.0 * u * u * t * c1[0]
+                + 3.0 * u * t * t * c2[0]
+                + t * t * t * end[0];
+            let y = u * u * u * start[1]
+                + 3.0 * u * u * t * c1[1]
+                + 3.0 * u * t * t * c2[1]
+                + t * t * t * end[1];
             points.push([x, y]);
         }
     }
@@ -147,32 +261,76 @@ pub fn contour_points(width: f32, height: f32, pad: f32) -> Vec<[f32; 2]> {
 }
 
 pub fn points_at(x: f32, y: f32, width: f32, height: f32, pad: f32) -> Vec<[f32; 2]> {
-    contour_points(width, height, pad).into_iter().map(|p| [p[0] + x, p[1] + y]).collect()
+    contour_points(width, height, pad)
+        .into_iter()
+        .map(|p| [p[0] + x, p[1] + y])
+        .collect()
 }
 
 pub fn mix(a: [f32; 4], b: [f32; 4], t: f32) -> [f32; 4] {
-    [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]
+    [
+        a[0] + (b[0] - a[0]) * t,
+        a[1] + (b[1] - a[1]) * t,
+        a[2] + (b[2] - a[2]) * t,
+        a[3] + (b[3] - a[3]) * t,
+    ]
 }
 
 /// Paint one family contour surface: clipped body, material wash, frame stroke.
-pub fn surface(painter: &mut Painter, x: f32, y: f32, w: f32, h: f32, material: Material, active: bool, hovered: bool, alpha: f32) {
-    if w < 2.0 || h < 2.0 || alpha <= 0.0 { return; }
-    let base = if active { palette::color("title_active") } else if hovered { palette::color("button_hover") } else { palette::color("window") };
+#[allow(clippy::too_many_arguments)]
+pub fn surface(
+    painter: &mut Painter,
+    x: f32,
+    y: f32,
+    w: f32,
+    h: f32,
+    material: Material,
+    active: bool,
+    hovered: bool,
+    alpha: f32,
+) {
+    if w < 2.0 || h < 2.0 || alpha <= 0.0 {
+        return;
+    }
+    let base = if active {
+        palette::color("title_active")
+    } else if hovered {
+        palette::color("button_hover")
+    } else {
+        palette::color("window")
+    };
     let base = [base[0], base[1], base[2], alpha];
     let fill = points_at(x, y, w, h, CLIP_PAD);
     painter.polygon(&fill, base);
     let (opacity, rim) = material.layer();
     if opacity > 0.0 {
         let wash = material.wash();
-        let layer = [wash[0], wash[1], wash[2], (opacity * 0.55 * alpha).min(0.85)];
+        let layer = [
+            wash[0],
+            wash[1],
+            wash[2],
+            (opacity * 0.55 * alpha).min(0.85),
+        ];
         painter.polygon(&fill, layer);
-        painter.rect(x + 10.0, y + CLIP_PAD + 1.0, (w - 20.0).max(1.0), 1.0, [wash[0], wash[1], wash[2], rim * 0.55 * alpha]);
+        painter.rect(
+            x + 10.0,
+            y + CLIP_PAD + 1.0,
+            (w - 20.0).max(1.0),
+            1.0,
+            [wash[0], wash[1], wash[2], rim * 0.55 * alpha],
+        );
     }
     let frame = points_at(x, y, w, h, FRAME_PAD);
     let primary = palette::color("accent");
     let edge = palette::color("hazard_light");
     let ink = palette::color("text");
-    let stroke = if active { mix(primary, edge, 0.85) } else if hovered { mix(primary, ink, 0.45) } else { mix(primary, ink, 0.18) };
+    let stroke = if active {
+        mix(primary, edge, 0.85)
+    } else if hovered {
+        mix(primary, ink, 0.45)
+    } else {
+        mix(primary, ink, 0.18)
+    };
     let (_, width) = (0.62f32, 1.5f32);
     let tone = [stroke[0], stroke[1], stroke[2], 0.95 * alpha];
     painter.stroke(&frame, width, tone, true);
@@ -187,7 +345,9 @@ pub fn window_frame(painter: &mut Painter, width: f32, height: f32) {
 
 /// Moving contour sheen inside a bar or tile; the phase comes from family motion time.
 pub fn sheen(painter: &mut Painter, x: f32, y: f32, w: f32, _h: f32, time: f32, alpha: f32) {
-    if w < 80.0 || alpha <= 0.0 { return; }
+    if w < 80.0 || alpha <= 0.0 {
+        return;
+    }
     let travel = (time * 0.22).fract();
     let band_w = 54.0;
     let px = x + 12.0 + (w - 24.0 - band_w) * travel;

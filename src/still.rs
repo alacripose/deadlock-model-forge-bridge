@@ -141,7 +141,8 @@ fn write_bmp(path: &str, rgba: &[u8]) -> Result<(), String> {
 
 /// Downscale a 24/32-bit BMP window capture to a viewable PNG.
 pub fn preview_bmp(input: &str, output: &str, max_width: u32) -> Result<String, String> {
-    let bytes = std::fs::read(input).map_err(|error| format!("preview-read-failed: {input}: {error}"))?;
+    let bytes =
+        std::fs::read(input).map_err(|error| format!("preview-read-failed: {input}: {error}"))?;
     if bytes.len() < 54 || &bytes[0..2] != b"BM" {
         return Err("preview-not-bmp".to_string());
     }
@@ -156,8 +157,8 @@ pub fn preview_bmp(input: &str, output: &str, max_width: u32) -> Result<String, 
     let height = height_raw.unsigned_abs() as usize;
     let top_down = true;
     let channels = (bpp / 8) as usize;
-    let stride = ((width * channels + 3) / 4) * 4;
-    let scale = ((width as u32 + max_width - 1) / max_width).max(1) as usize;
+    let stride = (width * channels).div_ceil(4) * 4;
+    let scale = (width as u32).div_ceil(max_width).max(1) as usize;
     let out_w = (width / scale).max(1);
     let out_h = (height / scale).max(1);
     let mut rgba = vec![0u8; out_w * out_h * 4];
@@ -182,8 +183,17 @@ pub fn preview_bmp(input: &str, output: &str, max_width: u32) -> Result<String, 
 }
 
 /// Crop and downscale a BMP window capture to a viewable PNG.
-pub fn preview_bmp_crop(input: &str, output: &str, x: u32, y: u32, w: u32, h: u32, max_width: u32) -> Result<String, String> {
-    let bytes = std::fs::read(input).map_err(|error| format!("preview-read-failed: {input}: {error}"))?;
+pub fn preview_bmp_crop(
+    input: &str,
+    output: &str,
+    x: u32,
+    y: u32,
+    w: u32,
+    h: u32,
+    max_width: u32,
+) -> Result<String, String> {
+    let bytes =
+        std::fs::read(input).map_err(|error| format!("preview-read-failed: {input}: {error}"))?;
     if bytes.len() < 54 || &bytes[0..2] != b"BM" {
         return Err("preview-not-bmp".to_string());
     }
@@ -198,12 +208,12 @@ pub fn preview_bmp_crop(input: &str, output: &str, x: u32, y: u32, w: u32, h: u3
     let height = height_raw.unsigned_abs() as usize;
     let top_down = true;
     let channels = (bpp / 8) as usize;
-    let stride = ((width * channels + 3) / 4) * 4;
+    let stride = (width * channels).div_ceil(4) * 4;
     let crop_x = (x as usize).min(width.saturating_sub(1));
     let crop_y = (y as usize).min(height.saturating_sub(1));
     let crop_w = (w as usize).min(width - crop_x).max(1);
     let crop_h = (h as usize).min(height - crop_y).max(1);
-    let scale = ((crop_w as u32 + max_width - 1) / max_width).max(1) as usize;
+    let scale = (crop_w as u32).div_ceil(max_width).max(1) as usize;
     let out_w = (crop_w / scale).max(1);
     let out_h = (crop_h / scale).max(1);
     let mut rgba = vec![0u8; out_w * out_h * 4];
@@ -270,7 +280,11 @@ fn write_png_size(path: &str, rgba: &[u8], width: u32, height: u32) -> Result<()
         for byte in data {
             crc ^= *byte as u32;
             for _ in 0..8 {
-                crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb8_8320 } else { crc >> 1 };
+                crc = if crc & 1 != 0 {
+                    (crc >> 1) ^ 0xedb8_8320
+                } else {
+                    crc >> 1
+                };
             }
         }
         !crc

@@ -131,8 +131,13 @@ impl ApplicationHandler for App2 {
             Err(code) => {
                 eprintln!("{code}");
                 let _ = std::fs::create_dir_all("reports");
-                let _ = std::fs::write("reports/window-error.txt", format!("{code}
-"));
+                let _ = std::fs::write(
+                    "reports/window-error.txt",
+                    format!(
+                        "{code}
+"
+                    ),
+                );
                 std::process::exit(1);
             }
         }
@@ -153,11 +158,23 @@ impl ApplicationHandler for App2 {
         if self.speed.total > 0 {
             self.speed.write(self.grid_build);
             if let Some(path) = self.launch_report.as_deref() {
-                let title = self.gpu.as_ref().map(|gpu| gpu.window.title()).unwrap_or_default();
-                let visible = self.gpu.as_ref().and_then(|gpu| gpu.window.is_visible()).unwrap_or(false);
+                let title = self
+                    .gpu
+                    .as_ref()
+                    .map(|gpu| gpu.window.title())
+                    .unwrap_or_default();
+                let visible = self
+                    .gpu
+                    .as_ref()
+                    .and_then(|gpu| gpu.window.is_visible())
+                    .unwrap_or(false);
                 let report = serde_json::json!({"schema":"bridge.launch/1","title":title,"frames_drawn":self.speed.total,"pid":std::process::id(),"window_visible":visible,"process_state":"exited-cleanly"});
-                let _ = std::fs::write(path, serde_json::to_string_pretty(&report).unwrap_or_default() + "
-");
+                let _ = std::fs::write(
+                    path,
+                    serde_json::to_string_pretty(&report).unwrap_or_default()
+                        + "
+",
+                );
             }
         }
     }
@@ -205,9 +222,9 @@ impl ApplicationHandler for App2 {
                         .position(|tab| *tab == self.state.tab)
                         .unwrap_or(0) as i32;
                     self.state.next_tab(index - current);
-                } else if self.state.click_action(self.pointer.0, self.pointer.1) {
-                } else if self.state.click_addon(self.pointer.0, self.pointer.1) {
-                } else {
+                } else if !self.state.click_action(self.pointer.0, self.pointer.1)
+                    && !self.state.click_addon(self.pointer.0, self.pointer.1)
+                {
                     self.state.activate();
                 }
                 if let Some(gpu) = self.gpu.as_ref() {
@@ -219,7 +236,11 @@ impl ApplicationHandler for App2 {
                     MouseScrollDelta::LineDelta(_, lines) => lines * 56.0,
                     MouseScrollDelta::PixelDelta(position) => position.y as f32,
                 };
-                let addon_left = self.gpu.as_ref().map(|gpu| gpu.config.width as f32 - app::ADDON_W).unwrap_or(99999.0);
+                let addon_left = self
+                    .gpu
+                    .as_ref()
+                    .map(|gpu| gpu.config.width as f32 - app::ADDON_W)
+                    .unwrap_or(99999.0);
                 if self.pointer.0 >= addon_left {
                     self.state.scroll_addon(step);
                 } else {
@@ -344,7 +365,7 @@ impl ApplicationHandler for App2 {
                         gpu.window.request_redraw();
                         return;
                     }
-                    other => {
+                    _ => {
                         gpu.window.request_redraw();
                         return;
                     }
@@ -357,7 +378,10 @@ impl ApplicationHandler for App2 {
                 gpu.queue.present(frame);
                 self.speed.frame();
                 let trace = serde_json::json!({"frames_drawn": self.speed.total, "limit": self.speed.limit, "paint_ms": self.grid_build, "title": gpu.window.title(), "visible": gpu.window.is_visible(), "pid": std::process::id()});
-                let _ = std::fs::write("reports/frame-trace.json", serde_json::to_string(&trace).unwrap_or_default());
+                let _ = std::fs::write(
+                    "reports/frame-trace.json",
+                    serde_json::to_string(&trace).unwrap_or_default(),
+                );
                 if self.speed.done() {
                     self.speed.write(self.grid_build);
                     event_loop.exit();
@@ -382,7 +406,9 @@ fn main() {
     }
     let _ = palette::write_report("reports/family-palette.json");
     let _ = font::write_metrics("reports/font-metrics.json");
-    let launch_report = std::env::args().position(|arg| arg == "--launch-report").and_then(|at| std::env::args().nth(at + 1));
+    let launch_report = std::env::args()
+        .position(|arg| arg == "--launch-report")
+        .and_then(|at| std::env::args().nth(at + 1));
     let limit = std::env::args()
         .position(|arg| arg == "--frames")
         .and_then(|at| std::env::args().nth(at + 1))
@@ -573,10 +599,22 @@ fn main() {
     if let Some(index) = std::env::args().position(|argument| argument == "--bmp-crop") {
         let input = std::env::args().nth(index + 1).unwrap_or_default();
         let output = std::env::args().nth(index + 2).unwrap_or_default();
-        let x = std::env::args().nth(index + 3).and_then(|value| value.parse::<u32>().ok()).unwrap_or(0);
-        let y = std::env::args().nth(index + 4).and_then(|value| value.parse::<u32>().ok()).unwrap_or(0);
-        let w = std::env::args().nth(index + 5).and_then(|value| value.parse::<u32>().ok()).unwrap_or(640);
-        let h = std::env::args().nth(index + 6).and_then(|value| value.parse::<u32>().ok()).unwrap_or(400);
+        let x = std::env::args()
+            .nth(index + 3)
+            .and_then(|value| value.parse::<u32>().ok())
+            .unwrap_or(0);
+        let y = std::env::args()
+            .nth(index + 4)
+            .and_then(|value| value.parse::<u32>().ok())
+            .unwrap_or(0);
+        let w = std::env::args()
+            .nth(index + 5)
+            .and_then(|value| value.parse::<u32>().ok())
+            .unwrap_or(640);
+        let h = std::env::args()
+            .nth(index + 6)
+            .and_then(|value| value.parse::<u32>().ok())
+            .unwrap_or(400);
         match still::preview_bmp_crop(&input, &output, x, y, w, h, 640) {
             Ok(line) => println!("{line}"),
             Err(code) => {

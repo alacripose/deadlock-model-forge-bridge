@@ -580,13 +580,25 @@ fn modeldoc_node() -> (String, serde_json::Value) {
             }),
         );
     };
-    let source = facts.get("source").and_then(|value| value.as_str()).unwrap_or("").to_string();
-    let node = facts.get("node").and_then(|value| value.as_str()).unwrap_or("").to_string();
+    let source = facts
+        .get("source")
+        .and_then(|value| value.as_str())
+        .unwrap_or("")
+        .to_string();
+    let node = facts
+        .get("node")
+        .and_then(|value| value.as_str())
+        .unwrap_or("")
+        .to_string();
     facts["source_digest"] = serde_json::Value::String(
-        std::fs::read(source).map(|bytes| digest(&bytes)).unwrap_or_default(),
+        std::fs::read(source)
+            .map(|bytes| digest(&bytes))
+            .unwrap_or_default(),
     );
     facts["node_digest"] = serde_json::Value::String(
-        std::fs::read(&node).map(|bytes| digest(&bytes)).unwrap_or_default(),
+        std::fs::read(&node)
+            .map(|bytes| digest(&bytes))
+            .unwrap_or_default(),
     );
     facts["exit"] = serde_json::json!(exit);
     facts["stderr_tail"] = serde_json::json!(stderr.lines().rev().take(4).collect::<Vec<_>>());
@@ -608,50 +620,103 @@ fn package() -> (String, serde_json::Value) {
     let s2v = tools::s2v();
     let (csdk, _) = tools::csdk();
     let project = "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app";
-    let csdk_root = csdk.path.as_ref().map(|path| path.display().to_string()).unwrap_or_default();
-    let s2v_cli = s2v.path.as_ref().map(|path| path.display().to_string()).unwrap_or_default();
+    let csdk_root = csdk
+        .path
+        .as_ref()
+        .map(|path| path.display().to_string())
+        .unwrap_or_default();
+    let s2v_cli = s2v
+        .path
+        .as_ref()
+        .map(|path| path.display().to_string())
+        .unwrap_or_default();
     if csdk_root.is_empty() {
-        return ("resourcecompiler-absent".to_string(), serde_json::json!({
-            "missing": "CSDK tree through the forge's resolver", "checked": csdk.checked, "rule": csdk.rule,
-        }));
+        return (
+            "resourcecompiler-absent".to_string(),
+            serde_json::json!({
+                "missing": "CSDK tree through the forge's resolver", "checked": csdk.checked, "rule": csdk.rule,
+            }),
+        );
     }
     if s2v_cli.is_empty() {
-        return ("s2v-cli-absent".to_string(), serde_json::json!({
-            "missing": "Source2Viewer-CLI.exe through the forge's resolver", "checked": s2v.checked, "rule": s2v.rule,
-        }));
+        return (
+            "s2v-cli-absent".to_string(),
+            serde_json::json!({
+                "missing": "Source2Viewer-CLI.exe through the forge's resolver", "checked": s2v.checked, "rule": s2v.rule,
+            }),
+        );
     }
     let pak_out = "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app/artifacts/ports/bridge_hornet.vpk";
     let deadlock_root = "D:/SteamLibrary/steamapps/common/Deadlock";
-    let run = run_chain_script("chain/release_package.py", &[
-        project, &csdk_root, &s2v_cli, deadlock_root, pak_out, &facts_path.display().to_string(),
-    ]);
+    let run = run_chain_script(
+        "chain/release_package.py",
+        &[
+            project,
+            &csdk_root,
+            &s2v_cli,
+            deadlock_root,
+            pak_out,
+            &facts_path.display().to_string(),
+        ],
+    );
     let (exit, _stdout, stderr) = match run {
         Ok(values) => values,
-        Err(code) => return (code.clone(), serde_json::json!({ "missing": "blender.exe through the forge's resolver" })),
+        Err(code) => {
+            return (
+                code.clone(),
+                serde_json::json!({ "missing": "blender.exe through the forge's resolver" }),
+            )
+        }
     };
     let Some(mut facts) = read_facts(facts_path) else {
-        return ("package-script-wrote-nothing".to_string(), serde_json::json!({
-            "missing": "package-facts.json from the release package script",
-            "exit": exit,
-            "stderr_tail": stderr.lines().rev().take(6).collect::<Vec<_>>(),
-        }));
+        return (
+            "package-script-wrote-nothing".to_string(),
+            serde_json::json!({
+                "missing": "package-facts.json from the release package script",
+                "exit": exit,
+                "stderr_tail": stderr.lines().rev().take(6).collect::<Vec<_>>(),
+            }),
+        );
     };
-    let pak = facts.get("pack").and_then(|value| value.get("pak")).and_then(|value| value.as_str()).unwrap_or("").to_string();
-    facts["pak_digest"] = serde_json::Value::String(std::fs::read(&pak).map(|bytes| digest(&bytes)).unwrap_or_default());
+    let pak = facts
+        .get("pack")
+        .and_then(|value| value.get("pak"))
+        .and_then(|value| value.as_str())
+        .unwrap_or("")
+        .to_string();
+    facts["pak_digest"] = serde_json::Value::String(
+        std::fs::read(&pak)
+            .map(|bytes| digest(&bytes))
+            .unwrap_or_default(),
+    );
     facts["s2v"] = resolved_facts(&s2v);
     facts["csdk"] = resolved_facts(&csdk);
     facts["exit"] = serde_json::json!(exit);
     facts["stderr_tail"] = serde_json::json!(stderr.lines().rev().take(4).collect::<Vec<_>>());
-    let code = facts.get("code").and_then(|value| value.as_str()).unwrap_or("package-code-absent").to_string();
+    let code = facts
+        .get("code")
+        .and_then(|value| value.as_str())
+        .unwrap_or("package-code-absent")
+        .to_string();
     (code, facts)
 }
 fn collect_key_files(dir: &Path, depth: usize, found: &mut Vec<String>) {
-    if depth == 0 { return; }
-    let Ok(entries) = std::fs::read_dir(dir) else { return; };
+    if depth == 0 {
+        return;
+    }
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
     for entry in entries.flatten() {
         let path = entry.path();
-        let name = path.file_name().and_then(|value| value.to_str()).unwrap_or("").to_lowercase();
-        if name == "target" || name == ".git" || name == "reports" || name == "artifacts" { continue; }
+        let name = path
+            .file_name()
+            .and_then(|value| value.to_str())
+            .unwrap_or("")
+            .to_lowercase();
+        if name == "target" || name == ".git" || name == "reports" || name == "artifacts" {
+            continue;
+        }
         if path.is_dir() {
             collect_key_files(&path, depth - 1, found);
         } else if name.ends_with(".key") || name.ends_with(".pem") || name == "id_ed25519" {
@@ -679,21 +744,24 @@ fn signer() -> (String, serde_json::Value) {
         Some(line) => format!("a separate local signing service: {line} is the declaration; no executable, endpoint or protocol is declared in this tree"),
         None => "a separate local signing service: no declaration, executable, endpoint or protocol is found in this tree".to_string(),
     };
-    ("signer-unreachable".to_string(), serde_json::json!({
-        "function": "separate local signing service",
-        "service": "local signing service",
-        "declaration": declaration,
-        "rule": rule,
-        "service_declared": declaration.is_some(),
-        "service_executable": null,
-        "service_endpoint": null,
-        "answered": [],
-        "not_answered": ["local signing service"],
-        "key_read": false,
-        "key_files_in_tree": key_files,
-        "missing": missing,
-        "why": "the app never holds, reads or passes a signing key; contract 37 lines 803-819 and 38 lines 822-837",
-    }))
+    (
+        "signer-unreachable".to_string(),
+        serde_json::json!({
+            "function": "separate local signing service",
+            "service": "local signing service",
+            "declaration": declaration,
+            "rule": rule,
+            "service_declared": declaration.is_some(),
+            "service_executable": null,
+            "service_endpoint": null,
+            "answered": [],
+            "not_answered": ["local signing service"],
+            "key_read": false,
+            "key_files_in_tree": key_files,
+            "missing": missing,
+            "why": "the app never holds, reads or passes a signing key; contract 37 lines 803-819 and 38 lines 822-837",
+        }),
+    )
 }
 
 /// The hero this chain ports, the VPK it comes out of, the extracted vmdl, and the chain script.
@@ -930,7 +998,13 @@ pub fn run() -> Result<Vec<StepResult>, String> {
     Ok(results)
 }
 
-fn push_step(results: &mut Vec<StepResult>, number: u8, name: &str, code: String, facts: serde_json::Value) -> Result<(), String> {
+fn push_step(
+    results: &mut Vec<StepResult>,
+    number: u8,
+    name: &str,
+    code: String,
+    facts: serde_json::Value,
+) -> Result<(), String> {
     let artifact = write_artifact(
         number,
         name,
@@ -942,7 +1016,12 @@ fn push_step(results: &mut Vec<StepResult>, number: u8, name: &str, code: String
             "facts": facts,
         }),
     )?;
-    results.push(StepResult { number, name: name.to_string(), code, artifact });
+    results.push(StepResult {
+        number,
+        name: name.to_string(),
+        code,
+        artifact,
+    });
     Ok(())
 }
 
