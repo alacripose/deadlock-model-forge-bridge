@@ -339,7 +339,7 @@ impl App {
                     StepState::Ready => render::ok(), StepState::NeedsBlender => render::muted(),
                     StepState::Refused(_) => render::refused(),
                 };
-                painter.text(48.0, y + 14.0, 0.85, tone, &clip(&code, 40));
+                painter.text(48.0, y + 14.0, 0.85, tone, &clip(&code, 44));
             }
         } else {
             painter.text(24.0, 104.0, 1.2, render::muted(), "Bone rules");
@@ -361,11 +361,11 @@ impl App {
                 painter.text(SIDEBAR - 22.0 - wide, y + 1.0, 0.95, tone, &state);
             }
         }
-        painter.rect(20.0, height - 66.0, SIDEBAR - 40.0, 1.0, render::line());
+        painter.rect(20.0, height - 82.0, SIDEBAR - 40.0, 1.0, render::line());
         let cap = format!("Influence cap {} · press C to change", self.influence_cap);
-        painter.text(24.0, height - 54.0, 1.0, if self.influence_cap == 8 { render::ok() } else { render::gold() }, &cap);
-        painter.text(24.0, height - 38.0, 0.9, render::muted(), if self.modeldoc_node_ready() { "ModelDoc node ready" } else { "ModelDoc node needed for cap 8" });
-        painter.text(24.0, height - 22.0, 0.9, render::muted(), "Press R for bone rules");
+        painter.text(24.0, height - 70.0, 1.0, if self.influence_cap == 8 { render::ok() } else { render::gold() }, &cap);
+        painter.text(24.0, height - 54.0, 0.9, render::muted(), if self.modeldoc_node_ready() { "ModelDoc node ready" } else { "ModelDoc node needed for cap 8" });
+        painter.text(24.0, height - 38.0, 0.9, render::muted(), "Press R for bone rules");
 
         let left = Self::main_left();
         let right = Self::main_right(width);
@@ -516,7 +516,8 @@ impl App {
         let h = height - 64.0;
         family::surface(painter, x, y, w, h, Material::Glass, false, false, 1.0);
         painter.text(x + 14.0, y + 12.0, 1.4, render::ink(), "Blender addon controls");
-        painter.text(x + 14.0, y + 30.0, 0.9, render::muted(), &clip(&format!("{} · {} panels · {} controls", plain_operator(&self.addon.addon), self.addon.panel_count, self.addon.control_count), 48));
+        let addon_name = self.addon.panels.iter().find(|panel| panel.label.contains("Workbench")).map(|panel| panel.label.clone()).unwrap_or_else(|| plain_operator(&self.addon.addon));
+        painter.text(x + 14.0, y + 30.0, 0.85, render::muted(), &clip(&format!("{} · {} panels · {} controls", addon_name, self.addon.panel_count, self.addon.control_count), 56));
         painter.rect(x + 12.0, y + 46.0, w - 24.0, 1.0, render::line());
         let view_top = y + 54.0;
         let view_bottom = height - 16.0;
@@ -647,7 +648,7 @@ pub fn plain_code(code: &str) -> String {
         "blender-run-required" => "Needs a Blender run".to_string(),
         "modeldoc-blender-required" => "Stopped: run the Blender steps first".to_string(),
         "vmdl-changed-during-stage" => "Stopped: the model changed during staging".to_string(),
-        "signer-unreachable" => "Stopped: the signing service cannot be reached".to_string(),
+        "signer-unreachable" => "Stopped: the signing service is down".to_string(),
         "compile-not-wired" => "Compile is not connected yet".to_string(),
         "package-not-wired" => "Packaging is not connected yet".to_string(),
         "cap-8-needs-modeldoc-node" => "Needs the ModelDoc node before cap 8".to_string(),

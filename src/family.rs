@@ -174,7 +174,7 @@ pub fn surface(painter: &mut Painter, x: f32, y: f32, w: f32, h: f32, material: 
     let ink = palette::color("text");
     let stroke = if active { mix(primary, edge, 0.85) } else if hovered { mix(primary, ink, 0.45) } else { mix(primary, ink, 0.18) };
     let (_, width) = (0.62f32, 1.5f32);
-    let tone = [stroke[0], stroke[1], stroke[2], (if active || hovered { 0.95 } else { 0.62 }) * alpha];
+    let tone = [stroke[0], stroke[1], stroke[2], 0.95 * alpha];
     painter.stroke(&frame, width, tone, true);
 }
 

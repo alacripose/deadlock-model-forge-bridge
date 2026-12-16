@@ -17,12 +17,14 @@ pub enum Action {
 impl Action {
     pub fn label(&self) -> String {
         match self {
-            Action::RunSteps => "RUN ALL STEPS".to_string(),
-            Action::RunBlender => "RUN BLENDER STEPS".to_string(),
-            Action::RunCsdk13 => "RUN CSDK13 STEP".to_string(),
-            Action::OpenMaterial => "OPEN MATERIAL EDITOR".to_string(),
-            Action::OpenModelDoc => "OPEN MODELDOC".to_string(),
-            Action::AddonOperator(op, label) => format!("{label} [{op}]"),
+            Action::RunSteps => "Run all steps".to_string(),
+            Action::RunBlender => "Run Blender steps".to_string(),
+            Action::RunCsdk13 => "Run CSDK 13 steps".to_string(),
+            Action::OpenMaterial => "Open Material Editor".to_string(),
+            Action::OpenModelDoc => "Open ModelDoc".to_string(),
+            Action::AddonOperator(_op, label) => {
+                if label.trim().is_empty() { "Run Blender control".to_string() } else { label.clone() }
+            }
         }
     }
 }
@@ -40,16 +42,16 @@ pub fn start(action: Action, sender: Sender<String>) {
 fn execute(action: &Action) -> String {
     match action {
         Action::RunSteps => match crate::steps_run::run() {
-            Ok(rows) => format!("OK {} step artifacts written", rows.len()),
-            Err(code) => format!("refused: {code}"),
+            Ok(rows) => format!("{} steps ran and wrote their files", rows.len()),
+            Err(code) => format!("Stopped: {}", crate::app::plain_code(&code)),
         },
         Action::RunBlender => match crate::steps_run::run_blender() {
-            Ok(rows) => format!("OK {} Blender step artifacts written", rows.len()),
-            Err(code) => format!("refused: {code}"),
+            Ok(rows) => format!("{} Blender steps ran and wrote their files", rows.len()),
+            Err(code) => format!("Stopped: {}", crate::app::plain_code(&code)),
         },
         Action::RunCsdk13 => match crate::steps_run::run_csdk13() {
-            Ok(rows) => format!("OK {} CSDK13 step artifact written", rows.len()),
-            Err(code) => format!("refused: {code}"),
+            Ok(rows) => format!("{} CSDK 13 steps ran and wrote their files", rows.len()),
+            Err(code) => format!("Stopped: {}", crate::app::plain_code(&code)),
         },
         Action::OpenMaterial => open_editor("met", first_asset("vmat")),
         Action::OpenModelDoc => open_editor("modeldoc_editor", first_asset("vmdl")),
@@ -112,12 +114,12 @@ fn first_asset(ext: &str) -> Option<String> {
 
 fn open_editor(tool: &str, asset: Option<String>) -> String {
     let (csdk, _) = crate::tools::csdk();
-    let Some(root) = csdk.path else { return "refused: csdk-absent".to_string(); };
+    let Some(root) = csdk.path else { return "Stopped: the CSDK folder is missing".to_string(); };
     let bin = root.join("game/bin/win64");
     let exe = bin.join("deadlock.exe");
-    if !exe.is_file() { return format!("refused: csdk-deadlock-absent {}", exe.display()); }
+    if !exe.is_file() { return format!("Stopped: deadlock.exe is missing at {}", exe.display()); }
     if tool == "modeldoc_editor" && !bin.join("tools/modeldoc_editor.dll").is_file() {
-        return "refused: modeldoc-editor-dll-absent".to_string();
+        return "Stopped: the ModelDoc editor file is missing".to_string();
     }
     let mut command = Command::new(&exe);
     command.current_dir(&bin)
@@ -126,15 +128,16 @@ fn open_editor(tool: &str, asset: Option<String>) -> String {
     if let Some(path) = asset.as_deref() {
         command.arg("-asset").arg(path);
     }
+    let tool_name = if tool == "modeldoc_editor" { "ModelDoc" } else { "Material Editor" };
     match command.spawn() {
-        Ok(child) => format!("started {tool} pid {} asset {}", child.id(), asset.unwrap_or_else(|| "none".to_string())),
-        Err(error) => format!("refused: editor-spawn-failed {error}"),
+        Ok(child) => format!("Started {} (process {}) with asset {}", tool_name, child.id(), asset.unwrap_or_else(|| "none".to_string())),
+        Err(error) => format!("Stopped: the editor did not start: {error}"),
     }
 }
 
 fn invoke_addon(operator: &str) -> String {
     let blender = crate::tools::blender();
-    let Some(exe) = blender.path else { return "refused: blender-absent".to_string(); };
+    let Some(exe) = blender.path else { return "Stopped: Blender is missing".to_string(); };
     let home = "F:/Documents/deadlock-model-forge-bridge/tools/blender-home";
     let expr = format!("import sys; sys.path.insert(0, r\"C:/Users/ala/Documents/deadlock-model-forge/blender\"); import bpy; import hero_retarget_workbench as h; h.register(); bpy.ops.{}()", operator);
     let mut command = Command::new(&exe);
@@ -143,7 +146,7 @@ fn invoke_addon(operator: &str) -> String {
         .env("BLENDER_USER_EXTENSIONS", format!("{home}/extensions"))
         .arg("--python-expr").arg(expr);
     match command.spawn() {
-        Ok(child) => format!("started addon {operator} pid {}", child.id()),
-        Err(error) => format!("refused: addon-spawn-failed {error}"),
+        Ok(child) => format!("Started the Blender control (process {})", child.id()),
+        Err(error) => format!("Stopped: Blender did not start: {error}"),
     }
 }

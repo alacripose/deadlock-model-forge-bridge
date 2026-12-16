@@ -118,7 +118,7 @@ impl ApplicationHandler for App2 {
             event_loop
                 .create_window(
                     Window::default_attributes()
-                        .with_title("Deadlock Model Forge Bridge - T-FORGE-BRIDGE-0001")
+                        .with_title("Deadlock Model Forge Bridge - Porter")
                         .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0))
                         .with_position(winit::dpi::LogicalPosition::new(80.0, 60.0))
                         .with_window_level(winit::window::WindowLevel::AlwaysOnTop),

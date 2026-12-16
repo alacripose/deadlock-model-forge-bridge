@@ -175,3 +175,28 @@ Release build through the door: held true, exit 0, refusal null.
 Launch through the door: --frames 100000 --launch-report lives/t-mira-0002-launch-5.json.
 Capture: cua --act shot --out F:/Documents/systems_orchestration_manager/lives/t-mira-0002-window-5.bmp --ticket <office ticket>; 1920x1080, 6220854 bytes, blake3:fcd05a8bc1a7377ea609253be0dd3f20631dcab25361ac191f83f49c7ab10015.
 Looked at reports/window-preview-5.png (640x360), reports/window-crop-5.png (640x400) and reports/window-crop-title-5.png (640x220). Text is real Segoe UI glyphs; title bar, tabs, tiles and footer rows are separated and do not overlap. The palette is the dark blue-grey-gold family set, not the old brown.
+
+## 2026-12-16 - plain Porter UI
+
+Ala words, verbatim: "the current porter ui is way too heavy handed in how it obfuscates the features"
+
+What changed:
+- src/steps.rs: plain step names and one-sentence descriptions for steps 1-15; plain feature names and sentences for all 32 features; Screen::summary says "N features; every source file is present" or "N features; M source files are missing".
+- src/actions.rs: plain action labels (Run all steps, Run Blender steps, Run CSDK 13 steps, Open Material Editor, Open ModelDoc); addon operator label is the plain control text, no operator code; results are plain sentences.
+- src/app.rs: top bar says "Deadlock Model Forge Bridge" and the plain status; sidebar tabs STEPS / BONE RULES; sidebar rows show plain step name and plain state on two lines; footer says "Influence cap 4 · press C to change", "ModelDoc node ready", "Press R for bone rules"; tabs title case; action labels plain; section line says "Step N: <what> · Source: <anchor>"; tiles keep original case; addon panel titled "Blender addon controls", panel labels only, no panel idname, no ui.py digest, empty panel says "This panel has no buttons; it shows properties.", all 51 controls mapped to plain text; step screen shows plain step name, plain what, plain feature name and sentence, anchor as "Source: ...", plain state; plain_code maps vmdl-changed-during-stage, signer-unreachable, modeldoc-blender-required, anchor-absent, forge-root-absent, rule-set-absent and others; plain_state maps MAPPED/EXTRA/IGNORED to Mapped/Extra/Ignored; plain_status strips refused:.
+- src/rules.rs: removed the black overlay [0.0, 0.0, 0.0, 0.55]; plain header, sub line, column names, state, buttons (Map, Keep extra, Ignore), footer and solve line.
+- src/family.rs: inactive stroke alpha 0.62 -> 0.95; all family::surface calls in app.rs pass 1.0; family::sheen calls removed from top bar and selected tile.
+- src/content.rs: tile labels keep original case.
+- src/forge.rs: status says "N scan folders, M missing, K mods found".
+- src/main.rs: window title "Deadlock Model Forge Bridge - Porter".
+
+Kept: all 15 steps, 32 features, 5 actions, 20 addon panels and 51 controls, anchors, content digest, influence cap, bone rule decisions and solve line. Nothing added or removed.
+
+Build through the door: held true, exit 0, refusal null.
+Stills through the door: reports/still-app.png, reports/still-step1.png, reports/still-step12.png, reports/rules-app.png (1280x800 each).
+Window launch through the door: --frames 100000 --launch-report reports/launch-6.json; frame trace title "Deadlock Model Forge Bridge - Porter", pid 2452, visible true; stopped after capture.
+Capture: cua --act shot --out F:/Documents/systems_orchestration_manager/lives/mira-bridge-app/window-porter.bmp --ticket <office ticket>; 1920x1080, 6220854 bytes, blake3:f1b29b364e0ddf8a00408668a094741290348243e89b9c0d2da1b725f05bf982.
+Crops: reports/window-crop-6.png (640x400 whole window), reports/window-crop-top-6.png (640x65), reports/window-crop-left-6.png (420x800), reports/window-crop-right-6.png (340x560).
+Looked at reports/window-preview-6.png, reports/window-crop-6.png, reports/window-crop-top-6.png, reports/window-crop-right-6.png, reports/still-app.png, reports/still-step1.png, reports/still-step12.png, reports/rules-app.png. Plain labels are readable; no dim overlay; no overlap seen.
+
+Marker drift: the door reported drift-parent-changed (marker carried 22b904f1ce4cfc3adfa3cfc15619c08643ff8aa5, door was 5565e637cba9ccbf4547fd4cd6c561fbcdfe5e1a). Settled with the door's own drift --emit route: held true, bytes 816, digest blake3:2ed4508cf5b5b7865e2a4f68403e9777ac1d885b4c09f720e221a37be5629d9d, parent 5565e637cba9ccbf4547fd4cd6c561fbcdfe5e1a, signers 2. drift --check then held true: "the parent commit, the door bytes and the source all match the marker".

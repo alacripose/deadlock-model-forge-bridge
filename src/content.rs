@@ -49,7 +49,7 @@ impl Row {
 
     pub fn tile(&self) -> Tile {
         Tile {
-            label: self.label.to_uppercase(),
+            label: self.label.clone(),
             value: self.summary(),
             code: self.code.clone(),
             cells: self.cells,
