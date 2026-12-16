@@ -18,7 +18,7 @@
     },
     "body_dmx": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_body.dmx",
     "body_dmx_bytes": 9081294,
-    "body_dmx_digest": "blake3:36a66b6a576bd50e34adac9141ff2637babc2d7d47fd0076690db791a76d82fd",
+    "body_dmx_digest": "blake3:9dbc9cd2e11836cdd1d3861af8819b134525a0a5d0ea29389f3a0835dda177a8",
     "bone_names_sample": [
       "root_motion",
       "pelvis",
@@ -122,7 +122,7 @@
       "max_influences": 4,
       "mode": "MAPPED",
       "processed": 56915,
-      "seconds": 0.722,
+      "seconds": 0.873,
       "unweighted": 0,
       "vertices": 56915
     },

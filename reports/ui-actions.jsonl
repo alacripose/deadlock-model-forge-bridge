@@ -1,0 +1,9 @@
+{"elapsed_unix":1797371324,"label":"RUN CSDK13 STEP","result":"started","schema":"bridge.ui-action/1"}
+{"elapsed_unix":1797371325,"label":"OPEN MATERIAL EDITOR","result":"started","schema":"bridge.ui-action/1"}
+{"elapsed_unix":1797371325,"label":"OPEN MATERIAL EDITOR","result":"started met pid 3872 asset C:/Users/ala/Downloads/Reduced_CSDK_13/content\\citadel\\materials\\editor\\light_test_sky_sunny_basic.vmat","schema":"bridge.ui-action/1"}
+{"elapsed_unix":1797371326,"label":"OPEN MODELDOC","result":"refused: modeldoc-blender-required","schema":"bridge.ui-action/1"}
+{"elapsed_unix":1797371327,"label":"RUN BLENDER STEPS","result":"started","schema":"bridge.ui-action/1"}
+{"elapsed_unix":1797371538,"label":"RUN CSDK13 STEP","result":"started","schema":"bridge.ui-action/1"}
+{"elapsed_unix":1797371539,"label":"Find toolchains [dmf.refresh_clients]","result":"started","schema":"bridge.ui-action/1"}
+{"elapsed_unix":1797371539,"label":"Find toolchains [dmf.refresh_clients]","result":"started addon dmf.refresh_clients pid 10620","schema":"bridge.ui-action/1"}
+{"elapsed_unix":1797371545,"label":"RUN CSDK13 STEP","result":"OK 2 CSDK13 step artifact written","schema":"bridge.ui-action/1"}

@@ -1,0 +1,19 @@
+{
+  "advance_M": 6.28564453125,
+  "advance_M_gt_advance_i": true,
+  "advance_i": 1.6953125,
+  "ascent": 7.5537109375,
+  "descent": 1.7568359375,
+  "digest": "blake3:f0215d5f6bfcc916038c987a6dff051f80109f472021130ca049d050026ff665",
+  "digest_matches": true,
+  "expected_digest": "blake3:f0215d5f6bfcc916038c987a6dff051f80109f472021130ca049d050026ff665",
+  "font": "Segoe UI",
+  "leading": 0.0,
+  "licence": "Microsoft Segoe UI, licensed with Windows under the Microsoft Software License Terms",
+  "line_height": 9.310546875,
+  "line_height_gt_size": true,
+  "note": "Measured from the font metrics at the bridge label size; no hand-drawn cell.",
+  "path": "C:/Windows/Fonts/segoeui.ttf",
+  "schema": "bridge.font-metrics/1",
+  "size_px": 7.0
+}

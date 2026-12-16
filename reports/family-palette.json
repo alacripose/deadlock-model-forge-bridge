@@ -1,0 +1,27 @@
+{
+  "digest": "blake3:0cbe16cb24600f1fe99da67057f741d3c1b8c7a4077465f5645539c114cfe7dc",
+  "note": "Every colour is read by token name from the family register; no colour literal is used by the bridge.",
+  "register": "F:/planet-shploingus/crates/planet-shell/src/tokens.rs",
+  "revision": "0681998281e1e45607899ab6f097ee31b1aa3766",
+  "schema": "bridge.family-palette/1",
+  "tokens": [
+    "accent",
+    "button",
+    "button_hover",
+    "button_pressed",
+    "desktop",
+    "desktop_text",
+    "hazard_dark",
+    "hazard_light",
+    "panel",
+    "secondary_text",
+    "taskbar",
+    "taskbar_border",
+    "text",
+    "title_active",
+    "title_inactive",
+    "title_text",
+    "window",
+    "window_border"
+  ]
+}

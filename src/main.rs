@@ -1,12 +1,15 @@
+mod actions;
+mod addon;
 mod app;
 mod content;
+mod family;
 mod font;
 mod forge;
 mod guide;
 mod measure;
+mod palette;
 mod probe;
 mod render;
-mod roster;
 mod rules;
 mod steps;
 mod steps_run;
@@ -29,6 +32,7 @@ struct Speed {
     start: Instant,
     first_frame: Option<f64>,
     frames: Vec<f64>,
+    total: usize,
     last: Option<Instant>,
     limit: Option<usize>,
 }
@@ -39,6 +43,7 @@ impl Speed {
             start: Instant::now(),
             first_frame: None,
             frames: Vec::new(),
+            total: 0,
             last: None,
             limit,
         }
@@ -53,12 +58,13 @@ impl Speed {
             self.frames
                 .push(now.duration_since(last).as_secs_f64() * 1000.0);
         }
+        self.total += 1;
         self.last = Some(now);
     }
 
     fn done(&self) -> bool {
         match self.limit {
-            Some(limit) => self.frames.len() >= limit,
+            Some(limit) => self.total >= limit,
             None => false,
         }
     }
@@ -73,7 +79,9 @@ impl Speed {
         };
         let report = serde_json::json!({
             "schema": "bridge.speed/1",
-            "samples": self.frames.len(),
+            "samples": self.total,
+            "intervals": self.frames.len(),
+            "frames_drawn": self.total,
             "cold_start_ms": self.first_frame.unwrap_or(0.0),
             "grid_build_ms": grid_build,
             "frame_ms_median": median,
@@ -98,6 +106,7 @@ struct App2 {
     pointer: (f32, f32),
     grid_build: f64,
     last_tick: Instant,
+    launch_report: Option<String>,
 }
 
 impl ApplicationHandler for App2 {
@@ -109,8 +118,10 @@ impl ApplicationHandler for App2 {
             event_loop
                 .create_window(
                     Window::default_attributes()
-                        .with_title("Deadlock Model Forge Bridge - T-FORGE-BRIDGE-0001")
-                        .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0)),
+                        .with_title("Deadlock Model Forge Bridge - Porter")
+                        .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0))
+                        .with_position(winit::dpi::LogicalPosition::new(80.0, 60.0))
+                        .with_window_level(winit::window::WindowLevel::AlwaysOnTop),
                 )
                 .expect("window"),
         );
@@ -119,7 +130,15 @@ impl ApplicationHandler for App2 {
             Ok(gpu) => self.gpu = Some(gpu),
             Err(code) => {
                 eprintln!("{code}");
-                event_loop.exit();
+                let _ = std::fs::create_dir_all("reports");
+                let _ = std::fs::write(
+                    "reports/window-error.txt",
+                    format!(
+                        "{code}
+"
+                    ),
+                );
+                std::process::exit(1);
             }
         }
         if let Some(gpu) = self.gpu.as_ref() {
@@ -136,8 +155,27 @@ impl ApplicationHandler for App2 {
     }
 
     fn exiting(&mut self, _event_loop: &ActiveEventLoop) {
-        if !self.speed.frames.is_empty() {
+        if self.speed.total > 0 {
             self.speed.write(self.grid_build);
+            if let Some(path) = self.launch_report.as_deref() {
+                let title = self
+                    .gpu
+                    .as_ref()
+                    .map(|gpu| gpu.window.title())
+                    .unwrap_or_default();
+                let visible = self
+                    .gpu
+                    .as_ref()
+                    .and_then(|gpu| gpu.window.is_visible())
+                    .unwrap_or(false);
+                let report = serde_json::json!({"schema":"bridge.launch/1","title":title,"frames_drawn":self.speed.total,"pid":std::process::id(),"window_visible":visible,"process_state":"exited-cleanly"});
+                let _ = std::fs::write(
+                    path,
+                    serde_json::to_string_pretty(&report).unwrap_or_default()
+                        + "
+",
+                );
+            }
         }
     }
 
@@ -163,6 +201,7 @@ impl ApplicationHandler for App2 {
                         self.state.hit_tile(self.pointer.0, self.pointer.1);
                     }
                 }
+                self.state.hover_addon(self.pointer.0, self.pointer.1);
                 if let Some(gpu) = self.gpu.as_ref() {
                     gpu.window.request_redraw();
                 }
@@ -172,7 +211,9 @@ impl ApplicationHandler for App2 {
                 button: MouseButton::Left,
                 ..
             } => {
-                if self.state.rules_open {
+                if let Some(index) = self.state.hit_sidebar_tab(self.pointer.0, self.pointer.1) {
+                    self.state.select_sidebar_tab(index);
+                } else if self.state.rules_open {
                     self.state.click_rules(self.pointer.0, self.pointer.1);
                 } else if self.state.hit_tab(self.pointer.0, self.pointer.1) {
                     let index = self.state.hover_tab.map(|index| index as i32).unwrap_or(0);
@@ -181,7 +222,9 @@ impl ApplicationHandler for App2 {
                         .position(|tab| *tab == self.state.tab)
                         .unwrap_or(0) as i32;
                     self.state.next_tab(index - current);
-                } else {
+                } else if !self.state.click_action(self.pointer.0, self.pointer.1)
+                    && !self.state.click_addon(self.pointer.0, self.pointer.1)
+                {
                     self.state.activate();
                 }
                 if let Some(gpu) = self.gpu.as_ref() {
@@ -193,8 +236,16 @@ impl ApplicationHandler for App2 {
                     MouseScrollDelta::LineDelta(_, lines) => lines * 56.0,
                     MouseScrollDelta::PixelDelta(position) => position.y as f32,
                 };
-                // A wheel forward moves the grid up, the way every list on this desktop behaves.
-                self.state.scroll_by(-step);
+                let addon_left = self
+                    .gpu
+                    .as_ref()
+                    .map(|gpu| gpu.config.width as f32 - app::ADDON_W)
+                    .unwrap_or(99999.0);
+                if self.pointer.0 >= addon_left {
+                    self.state.scroll_addon(step);
+                } else {
+                    self.state.scroll_by(-step);
+                }
                 if let Some(gpu) = self.gpu.as_ref() {
                     gpu.window.request_redraw();
                 }
@@ -213,6 +264,11 @@ impl ApplicationHandler for App2 {
                             self.state.close_screen();
                         } else {
                             event_loop.exit();
+                        }
+                    }
+                    Key::Character(letter) if letter.eq_ignore_ascii_case("c") => {
+                        if !self.state.rules_open {
+                            self.state.toggle_cap();
                         }
                     }
                     // `R` opens the unmapped-bone page and closes it again. On the page, `E` and `I` decide the row
@@ -319,9 +375,13 @@ impl ApplicationHandler for App2 {
                     .create_view(&wgpu::TextureViewDescriptor::default());
                 gpu.renderer
                     .draw(&gpu.device, &gpu.queue, &view, &painter, width, height);
-                // wgpu 30 presents when the surface texture is dropped.
-                drop(frame);
+                gpu.queue.present(frame);
                 self.speed.frame();
+                let trace = serde_json::json!({"frames_drawn": self.speed.total, "limit": self.speed.limit, "paint_ms": self.grid_build, "title": gpu.window.title(), "visible": gpu.window.is_visible(), "pid": std::process::id()});
+                let _ = std::fs::write(
+                    "reports/frame-trace.json",
+                    serde_json::to_string(&trace).unwrap_or_default(),
+                );
                 if self.speed.done() {
                     self.speed.write(self.grid_build);
                     event_loop.exit();
@@ -335,9 +395,29 @@ impl ApplicationHandler for App2 {
 }
 
 fn main() {
+    let _ = std::env::set_current_dir(env!("CARGO_MANIFEST_DIR"));
+    if let Err(error) = palette::init(palette::REGISTER, palette::REVISION) {
+        eprintln!("REFUSED {error}");
+        std::process::exit(1);
+    }
+    if let Err(error) = font::init(font::FONT_PATH, font::FONT_LICENCE) {
+        eprintln!("REFUSED {error}");
+        std::process::exit(1);
+    }
+    let _ = palette::write_report("reports/family-palette.json");
+    let _ = font::write_metrics("reports/font-metrics.json");
+    let launch_report = std::env::args()
+        .position(|arg| arg == "--launch-report")
+        .and_then(|at| std::env::args().nth(at + 1));
     let limit = std::env::args()
-        .find(|arg| arg == "--speed")
-        .map(|_| 120usize);
+        .position(|arg| arg == "--frames")
+        .and_then(|at| std::env::args().nth(at + 1))
+        .and_then(|value| value.parse::<usize>().ok())
+        .or_else(|| {
+            std::env::args()
+                .find(|arg| arg == "--speed")
+                .map(|_| 120usize)
+        });
     // `--measure <file.json>` times the three surfaces offscreen: the grid at rest, the grid scrolling, and a step
     // page opening and closing. No window.
     if let Some(index) = std::env::args().position(|argument| argument == "--measure") {
@@ -345,8 +425,7 @@ fn main() {
             .nth(index + 1)
             .unwrap_or_else(|| "reports/speed.json".to_string());
         let discovery = forge::Discovery::load();
-        let roster = roster::Roster::load();
-        let mut state = App::new(&discovery, &roster);
+        let mut state = App::new(&discovery);
         let _ = state.content.write(std::path::Path::new(content::PATH));
         match measure::run(&mut state, &output) {
             Ok(line) => println!("{line}"),
@@ -361,8 +440,7 @@ fn main() {
     // the cells of their pictures. The window paints from the same measure, so the file and the grid agree.
     if std::env::args().any(|argument| argument == "--content") {
         let discovery = forge::Discovery::load();
-        let roster = roster::Roster::load();
-        let content = content::Content::measure(&discovery, &roster);
+        let content = content::Content::measure(&discovery);
         match content.write(std::path::Path::new(content::PATH)) {
             Ok(()) => {
                 for view in 0..content.views.len() {
@@ -461,8 +539,7 @@ fn main() {
             .nth(index + 1)
             .unwrap_or_else(|| "reports/still.bmp".to_string());
         let discovery = forge::Discovery::load();
-        let roster = roster::Roster::load();
-        let mut state = App::new(&discovery, &roster);
+        let mut state = App::new(&discovery);
         let _ = state.content.write(std::path::Path::new(content::PATH));
         for _ in 0..40 {
             state.advance(0.02);
@@ -496,8 +573,7 @@ fn main() {
             .nth(index + 1)
             .unwrap_or_else(|| "reports/rules.bmp".to_string());
         let discovery = forge::Discovery::load();
-        let roster = roster::Roster::load();
-        let mut state = App::new(&discovery, &roster);
+        let mut state = App::new(&discovery);
         let _ = state.content.write(std::path::Path::new(content::PATH));
         state.open_rules();
         if let Some(at) = std::env::args().position(|argument| argument == "--rule") {
@@ -520,19 +596,45 @@ fn main() {
         }
         return;
     }
-    // `--roster` reads the roster, writes its summary and exits before an event loop exists: the grid can be
-    // measured without a window, which is how this piece is checked on a machine somebody is using.
-    if std::env::args().any(|argument| argument == "--roster") {
-        let roster = roster::Roster::load();
-        match roster.write(std::path::Path::new("reports/roster.json")) {
-            Ok(()) => {
-                println!("{}", roster.status());
-                println!("source {}", roster.source);
-                println!("digest {}", roster.digest);
-                println!("tiles {}", roster.len());
+    if let Some(index) = std::env::args().position(|argument| argument == "--bmp-crop") {
+        let input = std::env::args().nth(index + 1).unwrap_or_default();
+        let output = std::env::args().nth(index + 2).unwrap_or_default();
+        let x = std::env::args()
+            .nth(index + 3)
+            .and_then(|value| value.parse::<u32>().ok())
+            .unwrap_or(0);
+        let y = std::env::args()
+            .nth(index + 4)
+            .and_then(|value| value.parse::<u32>().ok())
+            .unwrap_or(0);
+        let w = std::env::args()
+            .nth(index + 5)
+            .and_then(|value| value.parse::<u32>().ok())
+            .unwrap_or(640);
+        let h = std::env::args()
+            .nth(index + 6)
+            .and_then(|value| value.parse::<u32>().ok())
+            .unwrap_or(400);
+        match still::preview_bmp_crop(&input, &output, x, y, w, h, 640) {
+            Ok(line) => println!("{line}"),
+            Err(code) => {
+                eprintln!("REFUSED {code}");
+                std::process::exit(1);
             }
-            Err(error) => {
-                eprintln!("REFUSED roster-write-failed: {error}");
+        }
+        return;
+    }
+    if let Some(index) = std::env::args().position(|argument| argument == "--bmp-preview") {
+        let input = std::env::args()
+            .nth(index + 1)
+            .unwrap_or_else(|| "lives/window.bmp".to_string());
+        let output = std::env::args()
+            .nth(index + 2)
+            .unwrap_or_else(|| "reports/window-preview.png".to_string());
+        match still::preview_bmp(&input, &output, 640) {
+            Ok(line) => println!("{line}"),
+            Err(code) => {
+                eprintln!("REFUSED {code}");
                 std::process::exit(1);
             }
         }
@@ -540,11 +642,7 @@ fn main() {
     }
     let discovery = forge::Discovery::load();
     let _ = discovery.write(std::path::Path::new("reports/discovery.json"));
-    // The roster is read once and its summary written beside the discovery report, so the grid and the artifact
-    // carry the same row count and the same source digest.
-    let roster = roster::Roster::load();
-    let _ = roster.write(std::path::Path::new("reports/roster.json"));
-    let state = App::new(&discovery, &roster);
+    let state = App::new(&discovery);
     let _ = state.content.write(std::path::Path::new(content::PATH));
     let event_loop = EventLoop::new().expect("event-loop");
     event_loop.set_control_flow(ControlFlow::Poll);
@@ -555,6 +653,7 @@ fn main() {
         pointer: (0.0, 0.0),
         grid_build: 0.0,
         last_tick: Instant::now(),
+        launch_report,
     };
     event_loop.run_app(&mut app).expect("event-loop-run");
 }
