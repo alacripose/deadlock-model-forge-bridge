@@ -49,8 +49,8 @@ jobs:
         run: python tools/build_pages.py
       - name: Check and audit the page with the pinned family page writer
         run: python tools/build_pages.py --writer target/release/page-writer --check --audit
-      - name: The committed page and pins match the writer output
-        run: git diff --exit-code -- site
+      - name: The committed page, pins and copy register match the writer output
+        run: git diff --exit-code -- site prose-requests.json
       - name: The page carries the family contour and the forge gate
         run: |
           grep -q 'contour-theme.css' site/index.html

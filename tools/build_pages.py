@@ -3,6 +3,9 @@
     python tools/build_pages.py
     python tools/build_pages.py --writer target/release/page-writer --check --audit
 
+The pins and the `prose-requests.json` copy register come from `tools/page_content.py`, which
+reads the bridge registers. The page is emitted
+
 The pins come from tools/page_content.py, which reads the bridge registers. The page is emitted
 only by the pinned family page writer; `--check` refuses a page that is not the writer output of
 those pins, and `--audit` checks the family contour contract on the emitted page.
@@ -23,6 +26,7 @@ from tools import page_content
 
 PINS = ROOT / "site" / "index.pins.json"
 PAGE = ROOT / "site" / "index.html"
+REQUESTS = ROOT / "prose-requests.json"
 
 
 def write_pins() -> Path:
@@ -30,6 +34,15 @@ def write_pins() -> Path:
     # Byte-for-byte pins: LF on every host, because site/** is kept without text conversion.
     PINS.write_bytes((json.dumps(page_content.landing_pins(), indent=2) + "\n").encode("utf-8"))
     return PINS
+
+
+def write_requests() -> Path:
+    """The copy the page was asked to carry, from the same pins the writer emits."""
+    pins = page_content.landing_pins()
+    rows = [{"string": text, "source": "site/index.pins.json"} for text in page_content.copy_strings(pins)]
+    data = {"schema": "popit.prose-requests/1", "requests": rows}
+    REQUESTS.write_bytes((json.dumps(data, indent=2) + "\n").encode("utf-8"))
+    return REQUESTS
 
 
 def run_writer(writer: str, arguments: list[str]) -> bool:
@@ -53,7 +66,9 @@ def main(argv=None) -> int:
     parser.add_argument("--audit", action="store_true", help="audit the emitted page for the family contour")
     args = parser.parse_args(argv)
     pins = write_pins()
+    requests = write_requests()
     print(f"page pins: {pins.relative_to(ROOT).as_posix()}", flush=True)
+    print(f"prose requests: {requests.relative_to(ROOT).as_posix()}", flush=True)
     if not args.writer:
         if args.check or args.audit:
             raise SystemExit("build-pages-needs-writer: pass --writer")

@@ -54,6 +54,45 @@ def forge_code() -> str:
     return str(_register("site/forge-status.json").get("code", "forge status unread"))
 
 
+def copy_strings(pins: dict) -> list[str]:
+    """Every drawn copy string the pins carry, in page order, for `prose-requests.json`."""
+    strings: list[str] = []
+
+    def add(value) -> None:
+        if isinstance(value, str) and value.strip():
+            text = value.strip()
+            if text not in strings:
+                strings.append(text)
+
+    add(pins.get("title"))
+    header = pins.get("header", {})
+    add(header.get("title"))
+    add(header.get("state"))
+    for action in header.get("actions", []):
+        add(action.get("label"))
+        add(action.get("title"))
+    for block in pins.get("blocks", []):
+        kind = block.get("type")
+        if kind in ("paragraph", "heading", "noscript"):
+            add(block.get("text"))
+        elif kind == "identity":
+            add(block.get("heading"))
+            for value in block.get("ids", []):
+                add(value)
+        elif kind == "steps":
+            add(block.get("heading"))
+            for value in block.get("items", []):
+                add(value)
+        elif kind == "actions":
+            for item in block.get("items", []):
+                add(item.get("label"))
+        elif kind == "footer":
+            for span in block.get("spans", []):
+                add(span.get("title"))
+                add(span.get("text"))
+    return strings
+
+
 def landing_pins() -> dict:
     steps, features = guide_counts()
     roster_rows, roster_absent = roster_counts()
