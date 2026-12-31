@@ -1,380 +1,158 @@
-//! A 5x7 bitmap font. Each glyph is seven rows of five bits.
+//! Real text: Microsoft Segoe UI, rasterized by swash.
 //!
-//! The bridge draws text as rectangles so the window has no font file, no atlas
-//! and no platform text call. Labels, values and refusal codes only.
+//! The family design register declares no font file, so this is the licensed text font
+//! already on this machine. Every glyph is shaped from the font, never drawn by hand.
+//! Line height and advance come from the font metrics, not from a guessed cell.
 
-const ROWS: usize = 7;
-const COLS: usize = 5;
+use std::collections::HashMap;
+use std::sync::{Mutex, OnceLock};
 
-const GLYPHS: &[(char, [&str; ROWS])] = &[
-    (
-        'A',
-        [
-            "01110", "10001", "10001", "11111", "10001", "10001", "10001",
-        ],
-    ),
-    (
-        'B',
-        [
-            "11110", "10001", "10001", "11110", "10001", "10001", "11110",
-        ],
-    ),
-    (
-        'C',
-        [
-            "01110", "10001", "10000", "10000", "10000", "10001", "01110",
-        ],
-    ),
-    (
-        'D',
-        [
-            "11110", "10001", "10001", "10001", "10001", "10001", "11110",
-        ],
-    ),
-    (
-        'E',
-        [
-            "11111", "10000", "10000", "11110", "10000", "10000", "11111",
-        ],
-    ),
-    (
-        'F',
-        [
-            "11111", "10000", "10000", "11110", "10000", "10000", "10000",
-        ],
-    ),
-    (
-        'G',
-        [
-            "01110", "10001", "10000", "10111", "10001", "10001", "01111",
-        ],
-    ),
-    (
-        'H',
-        [
-            "10001", "10001", "10001", "11111", "10001", "10001", "10001",
-        ],
-    ),
-    (
-        'I',
-        [
-            "11111", "00100", "00100", "00100", "00100", "00100", "11111",
-        ],
-    ),
-    (
-        'J',
-        [
-            "00111", "00010", "00010", "00010", "00010", "10010", "01100",
-        ],
-    ),
-    (
-        'K',
-        [
-            "10001", "10010", "10100", "11000", "10100", "10010", "10001",
-        ],
-    ),
-    (
-        'L',
-        [
-            "10000", "10000", "10000", "10000", "10000", "10000", "11111",
-        ],
-    ),
-    (
-        'M',
-        [
-            "10001", "11011", "10101", "10101", "10001", "10001", "10001",
-        ],
-    ),
-    (
-        'N',
-        [
-            "10001", "11001", "10101", "10011", "10001", "10001", "10001",
-        ],
-    ),
-    (
-        'O',
-        [
-            "01110", "10001", "10001", "10001", "10001", "10001", "01110",
-        ],
-    ),
-    (
-        'P',
-        [
-            "11110", "10001", "10001", "11110", "10000", "10000", "10000",
-        ],
-    ),
-    (
-        'Q',
-        [
-            "01110", "10001", "10001", "10001", "10101", "10010", "01101",
-        ],
-    ),
-    (
-        'R',
-        [
-            "11110", "10001", "10001", "11110", "10100", "10010", "10001",
-        ],
-    ),
-    (
-        'S',
-        [
-            "01111", "10000", "10000", "01110", "00001", "00001", "11110",
-        ],
-    ),
-    (
-        'T',
-        [
-            "11111", "00100", "00100", "00100", "00100", "00100", "00100",
-        ],
-    ),
-    (
-        'U',
-        [
-            "10001", "10001", "10001", "10001", "10001", "10001", "01110",
-        ],
-    ),
-    (
-        'V',
-        [
-            "10001", "10001", "10001", "10001", "10001", "01010", "00100",
-        ],
-    ),
-    (
-        'W',
-        [
-            "10001", "10001", "10001", "10101", "10101", "11011", "10001",
-        ],
-    ),
-    (
-        'X',
-        [
-            "10001", "10001", "01010", "00100", "01010", "10001", "10001",
-        ],
-    ),
-    (
-        'Y',
-        [
-            "10001", "10001", "01010", "00100", "00100", "00100", "00100",
-        ],
-    ),
-    (
-        'Z',
-        [
-            "11111", "00001", "00010", "00100", "01000", "10000", "11111",
-        ],
-    ),
-    (
-        '0',
-        [
-            "01110", "10001", "10011", "10101", "11001", "10001", "01110",
-        ],
-    ),
-    (
-        '1',
-        [
-            "00100", "01100", "00100", "00100", "00100", "00100", "01110",
-        ],
-    ),
-    (
-        '2',
-        [
-            "01110", "10001", "00001", "00010", "00100", "01000", "11111",
-        ],
-    ),
-    (
-        '3',
-        [
-            "11111", "00010", "00100", "00010", "00001", "10001", "01110",
-        ],
-    ),
-    (
-        '4',
-        [
-            "00010", "00110", "01010", "10010", "11111", "00010", "00010",
-        ],
-    ),
-    (
-        '5',
-        [
-            "11111", "10000", "11110", "00001", "00001", "10001", "01110",
-        ],
-    ),
-    (
-        '6',
-        [
-            "00110", "01000", "10000", "11110", "10001", "10001", "01110",
-        ],
-    ),
-    (
-        '7',
-        [
-            "11111", "00001", "00010", "00100", "01000", "01000", "01000",
-        ],
-    ),
-    (
-        '8',
-        [
-            "01110", "10001", "10001", "01110", "10001", "10001", "01110",
-        ],
-    ),
-    (
-        '9',
-        [
-            "01110", "10001", "10001", "01111", "00001", "00010", "01100",
-        ],
-    ),
-    (
-        '-',
-        [
-            "00000", "00000", "00000", "11111", "00000", "00000", "00000",
-        ],
-    ),
-    (
-        '_',
-        [
-            "00000", "00000", "00000", "00000", "00000", "00000", "11111",
-        ],
-    ),
-    (
-        '/',
-        [
-            "00001", "00010", "00010", "00100", "01000", "01000", "10000",
-        ],
-    ),
-    (
-        ':',
-        [
-            "00000", "00100", "00100", "00000", "00100", "00100", "00000",
-        ],
-    ),
-    (
-        '.',
-        [
-            "00000", "00000", "00000", "00000", "00000", "00110", "00110",
-        ],
-    ),
-    (
-        ',',
-        [
-            "00000", "00000", "00000", "00000", "00110", "00100", "01000",
-        ],
-    ),
-    (
-        '(',
-        [
-            "00010", "00100", "01000", "01000", "01000", "00100", "00010",
-        ],
-    ),
-    (
-        ')',
-        [
-            "01000", "00100", "00010", "00010", "00010", "00100", "01000",
-        ],
-    ),
-    (
-        '#',
-        [
-            "01010", "01010", "11111", "01010", "11111", "01010", "01010",
-        ],
-    ),
-    (
-        '%',
-        [
-            "11001", "11010", "00010", "00100", "01000", "01011", "10011",
-        ],
-    ),
-    (
-        '+',
-        [
-            "00000", "00100", "00100", "11111", "00100", "00100", "00000",
-        ],
-    ),
-    (
-        '=',
-        [
-            "00000", "00000", "11111", "00000", "11111", "00000", "00000",
-        ],
-    ),
-    (
-        '?',
-        [
-            "01110", "10001", "00001", "00010", "00100", "00000", "00100",
-        ],
-    ),
-    (
-        '!',
-        [
-            "00100", "00100", "00100", "00100", "00100", "00000", "00100",
-        ],
-    ),
-    (
-        '*',
-        [
-            "00000", "10101", "01110", "11111", "01110", "10101", "00000",
-        ],
-    ),
-    (
-        '\'',
-        [
-            "00100", "00100", "00000", "00000", "00000", "00000", "00000",
-        ],
-    ),
-    (
-        ' ',
-        [
-            "00000", "00000", "00000", "00000", "00000", "00000", "00000",
-        ],
-    ),
-];
+use swash::scale::image::Image;
+use swash::scale::{Render, ScaleContext, Source};
+use swash::zeno::Format;
 
-/// One row of one glyph as five bits, or `None` when the character has no glyph.
-fn rows_of(character: char) -> Option<[u8; ROWS]> {
-    let wanted = character.to_ascii_uppercase();
-    let mut out = [0u8; ROWS];
-    for (glyph, rows) in GLYPHS {
-        if *glyph == wanted {
-            for (index, row) in rows.iter().enumerate() {
-                let mut bits = 0u8;
-                for (column, cell) in row.chars().enumerate() {
-                    if cell == '1' {
-                        bits |= 1 << (COLS - 1 - column);
-                    }
-                }
-                out[index] = bits;
-            }
-            return Some(out);
+pub const FONT_PATH: &str = "C:/Windows/Fonts/segoeui.ttf";
+pub const FONT_LICENCE: &str =
+    "Microsoft Segoe UI, licensed with Windows under the Microsoft Software License Terms";
+pub const FONT_DIGEST: &str =
+    "blake3:f0215d5f6bfcc916038c987a6dff051f80109f472021130ca049d050026ff665";
+
+pub struct Font {
+    data: Vec<u8>,
+    offset: u32,
+    key: swash::CacheKey,
+    path: String,
+    digest: String,
+    licence: String,
+}
+
+static FONT: OnceLock<Font> = OnceLock::new();
+static SCALE: OnceLock<Mutex<ScaleContext>> = OnceLock::new();
+static CACHE: OnceLock<Mutex<HashMap<(u32, u32), Image>>> = OnceLock::new();
+
+pub fn init(path: &str, licence: &str) -> Result<(), String> {
+    let data = std::fs::read(path).map_err(|error| format!("font-unreadable: {path}: {error}"))?;
+    let digest = format!("blake3:{}", blake3::hash(&data).to_hex());
+    let font = swash::FontRef::from_index(&data, 0)
+        .ok_or_else(|| format!("font-unreadable: {path} is not a font"))?;
+    let offset = font.offset;
+    let key = font.key;
+    let loaded = Font {
+        data,
+        offset,
+        key,
+        path: path.to_string(),
+        digest,
+        licence: licence.to_string(),
+    };
+    let _ = FONT.set(loaded);
+    Ok(())
+}
+
+pub fn loaded() -> &'static Font {
+    FONT.get()
+        .unwrap_or_else(|| panic!("font-not-loaded: {}", FONT_PATH))
+}
+
+pub fn size_for(scale: f32) -> f32 {
+    (7.0 * scale).max(6.0)
+}
+
+pub fn width(text: &str, scale: f32) -> f32 {
+    loaded().width(text, size_for(scale))
+}
+
+pub fn advance(character: char, size: f32) -> f32 {
+    loaded().advance(character, size)
+}
+
+pub fn metrics(size: f32) -> swash::Metrics {
+    loaded().metrics(size)
+}
+
+#[allow(dead_code)]
+pub fn line_height(scale: f32) -> f32 {
+    let size = size_for(scale);
+    let metrics = metrics(size);
+    (metrics.ascent + metrics.descent + metrics.leading).max(size)
+}
+
+pub fn rasterize(character: char, size: f32) -> Option<Image> {
+    loaded().rasterize(character, size)
+}
+
+pub fn write_metrics(path: &str) -> std::io::Result<()> {
+    let font = loaded();
+    let size = size_for(1.0);
+    let metrics = font.metrics(size);
+    let line_height = metrics.ascent + metrics.descent + metrics.leading;
+    let advance_m = font.advance(char::from_u32(77).unwrap(), size);
+    let advance_i = font.advance(char::from_u32(105).unwrap(), size);
+    let report = serde_json::json!({
+        "schema": "bridge.font-metrics/1",
+        "font": "Segoe UI",
+        "path": font.path,
+        "licence": font.licence,
+        "digest": font.digest,
+        "expected_digest": FONT_DIGEST,
+        "digest_matches": font.digest == FONT_DIGEST,
+        "size_px": size,
+        "ascent": metrics.ascent,
+        "descent": metrics.descent,
+        "leading": metrics.leading,
+        "line_height": line_height,
+        "line_height_gt_size": line_height > size,
+        "advance_M": advance_m,
+        "advance_i": advance_i,
+        "advance_M_gt_advance_i": advance_m > advance_i,
+        "note": "Measured from the font metrics at the bridge label size; no hand-drawn cell."
+    });
+    let text = serde_json::to_string_pretty(&report).unwrap_or_default()
+        + "
+";
+    std::fs::write(path, text)
+}
+
+impl Font {
+    fn as_ref(&self) -> swash::FontRef<'_> {
+        swash::FontRef {
+            data: &self.data,
+            offset: self.offset,
+            key: self.key,
         }
     }
-    None
-}
 
-/// Width of a string in pixels at `scale` pixels per glyph cell.
-pub fn width(text: &str, scale: f32) -> f32 {
-    let count = text.chars().count() as f32;
-    count * (COLS as f32 + 1.0) * scale
-}
+    pub fn metrics(&self, size: f32) -> swash::Metrics {
+        self.as_ref().metrics(&[]).scale(size)
+    }
 
-/// Append every lit cell of `text` to `out` as `(x, y, w, h)` rectangles.
-///
-/// `x` and `y` are the top-left corner in pixels and `scale` is the size of one
-/// font cell. The caller decides the colour, so one painter draws every surface.
-pub fn rects(text: &str, x: f32, y: f32, scale: f32, out: &mut Vec<(f32, f32, f32, f32)>) {
-    let mut cursor = x;
-    for character in text.chars() {
-        if let Some(rows) = rows_of(character) {
-            for (row_index, bits) in rows.iter().enumerate() {
-                for column in 0..COLS {
-                    if bits & (1 << (COLS - 1 - column)) != 0 {
-                        out.push((
-                            cursor + column as f32 * scale,
-                            y + row_index as f32 * scale,
-                            scale,
-                            scale,
-                        ));
-                    }
-                }
-            }
+    pub fn advance(&self, character: char, size: f32) -> f32 {
+        let font = self.as_ref();
+        let glyph = font.charmap().map(character);
+        font.glyph_metrics(&[]).scale(size).advance_width(glyph)
+    }
+
+    pub fn width(&self, text: &str, size: f32) -> f32 {
+        text.chars()
+            .map(|character| self.advance(character, size))
+            .sum()
+    }
+
+    pub fn rasterize(&self, character: char, size: f32) -> Option<Image> {
+        let key = (character as u32, size.to_bits());
+        let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+        if let Some(image) = cache.lock().unwrap().get(&key) {
+            return Some(image.clone());
         }
-        cursor += (COLS as f32 + 1.0) * scale;
+        let context = SCALE.get_or_init(|| Mutex::new(ScaleContext::new()));
+        let mut context = context.lock().unwrap();
+        let font = self.as_ref();
+        let mut scaler = context.builder(font).size(size).hint(true).build();
+        let glyph = font.charmap().map(character);
+        let image = Render::new(&[Source::Outline])
+            .format(Format::Alpha)
+            .render(&mut scaler, glyph)?;
+        cache.lock().unwrap().insert(key, image.clone());
+        Some(image)
     }
 }

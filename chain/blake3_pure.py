@@ -102,8 +102,29 @@ class Digest(bytes):
         return bytes(self)
 
 
-def blake3(data):
-    """Return the 32-byte BLAKE3 digest of bytes or text."""
+class Hasher:
+    """The streaming half of the `blake3` package API: `hasher.update(...)` then `hexdigest()`."""
+
+    def __init__(self):
+        self._buffer = bytearray()
+
+    def update(self, data):
+        if isinstance(data, str):
+            data = data.encode("utf-8")
+        self._buffer.extend(data)
+        return self
+
+    def hexdigest(self):
+        return Digest(_hash(bytes(self._buffer))).hexdigest()
+
+    def digest(self):
+        return Digest(_hash(bytes(self._buffer)))
+
+
+def blake3(data=None):
+    """Return the 32-byte BLAKE3 digest of bytes or text, or a streaming Hasher when called bare."""
+    if data is None:
+        return Hasher()
     return Digest(_hash(data))
 
 

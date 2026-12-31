@@ -19,19 +19,28 @@ import sys
 from pathlib import Path
 
 FORGE = Path("C:/Users/ala/Documents/deadlock-model-forge")
-BRIDGE = Path("F:/Documents/deadlock-model-forge-bridge")
+BRIDGE = Path(__file__).resolve().parents[1]
 CHAIN = BRIDGE / "reports/steps/chain"
 # The fallback is the copy this bridge made for itself; the CSDK root is whichever tree `paths.detect` names.
 FALLBACK = CHAIN / "csdk13"
 STAGE = CHAIN / "stage"
 ADDON = "bridge_hornet"
 VMDL_RELATIVE = "models/heroes_staging/hornet_v3/hornet.vmdl"
+BODY_RELATIVE = "models/heroes_staging/hornet_v3/hornet_body.dmx"
 
 
 def main() -> int:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     out = Path(argv[0])
     sys.path.insert(0, str(FORGE))
+    # Blender's Python carries no blake3 package. The bridge carries its own and the forge imports it by name.
+    try:
+        import blake3  # noqa: F401
+    except ModuleNotFoundError:
+        sys.path.insert(0, str(BRIDGE / "chain"))
+        import blake3_pure
+
+        sys.modules["blake3"] = blake3_pure
     from forge import compile as forge_compile, paths, stage as forge_stage
 
     # The tree is the forge's own answer, not a path copied into this script. `paths.detect` resolved it from the
@@ -69,8 +78,8 @@ def main() -> int:
     if not source.is_file() or not body.is_file():
         facts["missing"] = str(source if not source.is_file() else body)
         return finish("stage-source-absent")
-    # The vmdl itself is copied by `stage()`; it refuses `vmdl-changed-during-stage` when a copy the caller made is
-    # already there. Only the body dmx, which the vmdl references beside itself, is placed first.
+    # The vmdl itself is copied by `stage()`. The body dmx, which the vmdl references beside itself, is the target
+    # the replace step owns, so it is placed first and named by its own relative path.
     target = content_addon / VMDL_RELATIVE
     target.parent.mkdir(parents=True, exist_ok=True)
     if not (target.parent / body.name).is_file():
@@ -78,6 +87,7 @@ def main() -> int:
     facts["stage_files"] = sorted(path.name for path in target.parent.iterdir())
 
     # The forge's own stage writer, tried first and reported whether it answers or refuses.
+    stage_error = None
     try:
         staged = forge_stage.stage(
             forge_stage.StageRequest(
@@ -85,7 +95,7 @@ def main() -> int:
                 vmdl=source,
                 target_dmx=body,
                 custom_dmx=body,
-                target_dmx_relative=VMDL_RELATIVE,
+                target_dmx_relative=BODY_RELATIVE,
                 vmdl_relative=VMDL_RELATIVE,
                 addon_name=ADDON,
                 destination=STAGE,
@@ -93,9 +103,9 @@ def main() -> int:
         )
         facts["stage"] = {"function": "forge/stage.py:194 stage", "result": str(staged)}
     except Exception as error:
-        # `stage()` remaps material paths in the staged vmdl and then refuses when the staged digest differs from the
-        # source digest (`forge/stage.py:313`). With no material set to remap, the manifest is written here instead and
-        # the compile below is still the forge's own. The refusal is recorded, not swallowed.
+        stage_error = str(error).split(":", 1)[0] or type(error).__name__
+        # `stage()` refused; the refusal is recorded, not swallowed. The manifest is written here so the compile
+        # below is still the forge's own.
         facts["stage"] = {"function": "forge/stage.py:194 stage", "refusal": f"{type(error).__name__}: {error}"}
         if not target.is_file():
             shutil.copy2(source, target)
@@ -189,6 +199,8 @@ def main() -> int:
     primary = game_addon / Path(VMDL_RELATIVE).with_suffix(".vmdl_c")
     facts["compiled_vmdl"] = str(primary) if primary.is_file() else None
     facts["compiled_dir"] = str(game_addon)
+    if stage_error is not None:
+        return finish(f"refused:{stage_error}")
     return finish("OK" if primary.is_file() else "compiled-vmdl-absent-where-the-compiler-writes")
 
 

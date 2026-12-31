@@ -1,9 +1,9 @@
 {
   "schema": "bridge.mod-bind/1",
   "blender": "5.4.0 Alpha",
-  "hero_vmdl": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet.vmdl",
+  "hero_vmdl": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet.vmdl",
   "hero_vmdl_digest": "blake3:240decb377e4017c2445e6860f7811fff1a4cabc61b513200efee49c5c3f84da",
-  "mod_vmdl": "F:\\Documents\\deadlock-model-forge-bridge\\.scratch\\werewolf\\werewolf.vmdl",
+  "mod_vmdl": "F:\\mods\\weref_content\\models\\heroes_wip\\werewolf\\werewolf.vmdl",
   "user_dirs": {
     "BLENDER_USER_CONFIG": "F:\\Documents\\deadlock-model-forge-bridge\\tools\\blender-home\\config",
     "BLENDER_USER_SCRIPTS": "F:\\Documents\\deadlock-model-forge-bridge\\tools\\blender-home\\scripts",
@@ -15,151 +15,14 @@
   ],
   "dmx_operator": true,
   "hero": {
-    "body_dmx": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_body.dmx",
+    "body_dmx": "reports\\steps\\chain\\hornet\\models\\heroes_staging\\hornet_v3\\hornet_body.dmx",
     "mesh": "hornet_body.001",
     "armature": "hornet_body",
     "vertices": 56915,
     "bones": 63,
     "materials": 4
   },
-  "mod_body_dmx": "F:\\Documents\\deadlock-model-forge-bridge\\.scratch\\werewolf\\werewolf_werewolf_model.dmx",
+  "mod_body_dmx": "F:\\mods\\weref_content\\models\\heroes_wip\\werewolf\\werewolf_werewolf_model.dmx",
   "mod_body_bytes": 23180124,
-  "mod": {
-    "body_dmx": "F:\\Documents\\deadlock-model-forge-bridge\\.scratch\\werewolf\\werewolf_werewolf_model.dmx",
-    "mesh": "werewolf_werewolf_model.001",
-    "armature": "werewolf_werewolf_model",
-    "vertices": 192097,
-    "polygons": 293830,
-    "bones": 209,
-    "materials": 28,
-    "vertex_groups": 122,
-    "bone_names_sample": [
-      "root_motion",
-      "attachWorld",
-      "leg_L_IKTARGET",
-      "leg_R_IKTARGET",
-      "pelvis",
-      "spine_0"
-    ]
-  },
-  "rule_set_written": {
-    "path": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\unmapped-rules.json",
-    "rows": 174,
-    "offers": 174,
-    "bytes": 66076,
-    "decided_kept": 2
-  },
-  "rule_set": {
-    "path": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\unmapped-rules.json",
-    "rows": 174,
-    "offers": 174,
-    "decided": 2
-  },
-  "rule_set_applied": 174,
-  "map": {
-    "function": "forge/bonerules.py:363 suggest",
-    "mode": "MAPPED",
-    "rules": 20,
-    "sources": 209,
-    "targets": 63,
-    "states": {
-      "MAPPED": 209,
-      "EXTRA": 0,
-      "IGNORED": 0,
-      "UNMATCHED": 0
-    },
-    "mapped_sample": [
-      {
-        "source": "root_motion",
-        "target": "root_motion"
-      },
-      {
-        "source": "attachWorld",
-        "target": "attachWorld"
-      },
-      {
-        "source": "leg_L_IKTARGET",
-        "target": "leg_L_IKTARGET"
-      },
-      {
-        "source": "leg_R_IKTARGET",
-        "target": "leg_R_IKTARGET"
-      },
-      {
-        "source": "pelvis",
-        "target": "pelvis"
-      },
-      {
-        "source": "spine_0",
-        "target": "spine_0"
-      },
-      {
-        "source": "spine_1",
-        "target": "spine_1"
-      },
-      {
-        "source": "spine_2",
-        "target": "spine_2"
-      }
-    ],
-    "unmatched": [],
-    "solver_states": {
-      "MAPPED": 47,
-      "EXTRA": 0,
-      "IGNORED": 162,
-      "UNMATCHED": 0
-    }
-  },
-  "alias_merge": {
-    "rule": "one-canonical-source-per-hero-target",
-    "targets": 47,
-    "aliases_merged": 162,
-    "vertex_groups_merged": 87,
-    "solver_states": {
-      "MAPPED": 47,
-      "EXTRA": 0,
-      "IGNORED": 162,
-      "UNMATCHED": 0
-    }
-  },
-  "solve": {
-    "function": "blender/hero_retarget_workbench/weights.py:426 solve_range, region bound :230",
-    "mode": "MAPPED",
-    "extra_policy": "DROP",
-    "vertices": 192097,
-    "processed": 192097,
-    "unweighted": 0,
-    "max_influences": 4,
-    "max_error": 1.1102230246251565e-16,
-    "seconds": 1.867,
-    "solved": true
-  },
-  "proof": {
-    "function": "forge/proof.py:226 write_proof",
-    "path": "F:\\Documents\\deadlock-model-forge-bridge\\reports\\steps\\chain\\werewolf-bind-proof.json",
-    "checks": [
-      {
-        "name": "hero-rig-present",
-        "token": "pass",
-        "detail": "63 bones"
-      },
-      {
-        "name": "mod-body-imported",
-        "token": "pass",
-        "detail": "192097 vertices"
-      },
-      {
-        "name": "mapped-bones",
-        "token": "pass",
-        "detail": "209 mapped"
-      },
-      {
-        "name": "solved-vertices",
-        "token": "pass",
-        "detail": "192097 processed"
-      }
-    ],
-    "claim": "mod body bound to hero rig: 192097 mod vertices, 209 of 209 mod bones mapped, 192097 solved"
-  },
-  "code": "OK"
+  "code": "mod-import-failed: Error: Python: Traceback (most recent call last):\n  File \"F:\\Documents/deadlock-model-forge-bridge/tools/blender-home/extensions\\user_default\\pulse_src_ops\\imports\\importer.py\", line 144, in execute\n    self.errorReport(report_message)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"F:\\Documents/deadlock-model-forge-bridge/tools/blender-home/extensions\\user_default\\pulse_src_ops\\utils.py\", line 1148, in errorReport\n    print(message)\n    ~~~~~^^^^^^^^^\n  File \"F:\\Documents/deadlock-model-forge-bridge/tools/blender-home/extensions\\user_default\\pulse_src_ops\\utils.py\", line 290, in print\n    builtins.print(\" \".join([str(a) for a in args]).encode(sys.getdefaultencoding()).decode(sys.stdout.encoding or sys.getdefaultencoding()), end= \"\\n\" if newline else \"\", flush=True)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 22] Invalid argument\nLocation: C:\\Users\\ala\\Documents\\deadlock-model-forge\\blender\\hero_retarget_workbench\\source2.py:62\n"
 }

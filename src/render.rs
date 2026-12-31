@@ -1,25 +1,44 @@
-//! Draws coloured rectangles and bitmap text with one instanced quad pipeline.
-
+//! Draws family triangles and bitmap text with one vertex-colour pipeline.
+use crate::font;
+use crate::palette;
 use std::sync::Arc;
 use wgpu::util::DeviceExt;
 
-use crate::font;
-
-pub const GROUND: [f32; 4] = [0.047, 0.055, 0.067, 1.0];
-pub const SURFACE: [f32; 4] = [0.082, 0.094, 0.113, 1.0];
-pub const SURFACE_LIFT: [f32; 4] = [0.110, 0.125, 0.149, 1.0];
-pub const LINE: [f32; 4] = [0.169, 0.184, 0.208, 1.0];
-pub const INK: [f32; 4] = [0.910, 0.902, 0.886, 1.0];
-pub const MUTED: [f32; 4] = [0.541, 0.561, 0.596, 1.0];
-pub const GOLD: [f32; 4] = [0.941, 0.769, 0.329, 1.0];
-pub const OK: [f32; 4] = [0.435, 0.749, 0.451, 1.0];
-pub const REFUSED: [f32; 4] = [0.851, 0.392, 0.357, 1.0];
+/// Every colour is a named token from the family palette register.
+pub fn ground() -> [f32; 4] {
+    palette::color("desktop")
+}
+pub fn surface() -> [f32; 4] {
+    palette::color("window")
+}
+pub fn surface_lift() -> [f32; 4] {
+    palette::color("title_active")
+}
+pub fn line() -> [f32; 4] {
+    let mut color = palette::color("window_border");
+    color[3] = 0.36;
+    color
+}
+pub fn ink() -> [f32; 4] {
+    palette::color("text")
+}
+pub fn muted() -> [f32; 4] {
+    palette::color("secondary_text")
+}
+pub fn gold() -> [f32; 4] {
+    palette::color("accent")
+}
+pub fn ok() -> [f32; 4] {
+    palette::color("accent")
+}
+pub fn refused() -> [f32; 4] {
+    palette::color("hazard_light")
+}
 
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
 pub(crate) struct Vertex {
     position: [f32; 2],
-    size: [f32; 2],
     color: [f32; 4],
 }
 
@@ -30,22 +49,39 @@ struct Screen {
     _pad: [f32; 2],
 }
 
-/// A list of rectangles in pixels, built once per frame.
+/// A list of triangles in pixels, built once per frame.
 #[derive(Default)]
 pub struct Painter {
     pub vertices: Vec<Vertex>,
 }
 
 impl Painter {
+    fn push(&mut self, x: f32, y: f32, color: [f32; 4]) {
+        self.vertices.push(Vertex {
+            position: [x, y],
+            color,
+        });
+    }
+
+    fn tri(&mut self, a: [f32; 2], b: [f32; 2], c: [f32; 2], color: [f32; 4]) {
+        if color[3] <= 0.0 {
+            return;
+        }
+        self.push(a[0], a[1], color);
+        self.push(b[0], b[1], color);
+        self.push(c[0], c[1], color);
+    }
+
     pub fn rect(&mut self, x: f32, y: f32, w: f32, h: f32, color: [f32; 4]) {
         if w <= 0.0 || h <= 0.0 || color[3] <= 0.0 {
             return;
         }
-        self.vertices.push(Vertex {
-            position: [x, y],
-            size: [w, h],
-            color,
-        });
+        let a = [x, y];
+        let b = [x + w, y];
+        let c = [x + w, y + h];
+        let d = [x, y + h];
+        self.tri(a, b, c, color);
+        self.tri(a, c, d, color);
     }
 
     pub fn border(&mut self, x: f32, y: f32, w: f32, h: f32, color: [f32; 4]) {
@@ -55,14 +91,90 @@ impl Painter {
         self.rect(x + w - 1.0, y, 1.0, h, color);
     }
 
-    /// Draw `text` and return its width in pixels.
     pub fn text(&mut self, x: f32, y: f32, scale: f32, color: [f32; 4], text: &str) -> f32 {
-        let mut cells = Vec::new();
-        font::rects(text, x, y, scale, &mut cells);
-        for (cx, cy, cw, ch) in cells {
-            self.rect(cx, cy, cw, ch, color);
+        let size = font::size_for(scale);
+        let metrics = font::metrics(size);
+        let baseline = y + metrics.ascent;
+        let mut cursor = x;
+        for character in text.chars() {
+            if let Some(image) = font::rasterize(character, size) {
+                let left = cursor + image.placement.left as f32;
+                let top = baseline - image.placement.top as f32;
+                let width = image.placement.width as usize;
+                let height = image.placement.height as usize;
+                for row in 0..height {
+                    for column in 0..width {
+                        let alpha = image.data[row * width + column] as f32 / 255.0;
+                        if alpha > 0.0 {
+                            self.rect(
+                                left + column as f32,
+                                top + row as f32,
+                                1.0,
+                                1.0,
+                                [color[0], color[1], color[2], color[3] * alpha],
+                            );
+                        }
+                    }
+                }
+            }
+            cursor += font::advance(character, size);
         }
-        font::width(text, scale)
+        cursor - x
+    }
+
+    pub fn polygon(&mut self, points: &[[f32; 2]], color: [f32; 4]) {
+        if points.len() < 3 || color[3] <= 0.0 {
+            return;
+        }
+        let mut cx = 0.0;
+        let mut cy = 0.0;
+        for point in points {
+            cx += point[0];
+            cy += point[1];
+        }
+        cx /= points.len() as f32;
+        cy /= points.len() as f32;
+        let center = [cx, cy];
+        for index in 0..points.len() {
+            let a = points[index];
+            let b = points[(index + 1) % points.len()];
+            self.tri(center, a, b, color);
+        }
+    }
+
+    pub fn stroke(&mut self, points: &[[f32; 2]], width: f32, color: [f32; 4], closed: bool) {
+        if points.len() < 2 || width <= 0.0 || color[3] <= 0.0 {
+            return;
+        }
+        let half = width * 0.5;
+        let last = if closed {
+            points.len()
+        } else {
+            points.len() - 1
+        };
+        for index in 0..last {
+            let a = points[index];
+            let b = points[(index + 1) % points.len()];
+            let dx = b[0] - a[0];
+            let dy = b[1] - a[1];
+            let length = (dx * dx + dy * dy).sqrt();
+            if length <= 0.001 {
+                continue;
+            }
+            let nx = -dy / length * half;
+            let ny = dx / length * half;
+            let p0 = [a[0] + nx, a[1] + ny];
+            let p1 = [b[0] + nx, b[1] + ny];
+            let p2 = [b[0] - nx, b[1] - ny];
+            let p3 = [a[0] - nx, a[1] - ny];
+            self.tri(p0, p1, p2, color);
+            self.tri(p0, p2, p3, color);
+        }
+        if !closed {
+            for point in points {
+                self.rect(point[0] - half, point[1] - half, width, width, color);
+            }
+        }
     }
 }
 
@@ -75,7 +187,7 @@ pub struct Renderer {
 impl Renderer {
     pub fn new(device: &wgpu::Device, format: wgpu::TextureFormat) -> Self {
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("bridge quads"),
+            label: Some("bridge triangles"),
             source: wgpu::ShaderSource::Wgsl(SHADER.into()),
         });
         let screen_buffer = device.create_buffer(&wgpu::BufferDescriptor {
@@ -106,19 +218,19 @@ impl Renderer {
             }],
         });
         let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
-            label: Some("quads"),
+            label: Some("triangles"),
             bind_group_layouts: &[Some(&layout)],
             immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-            label: Some("quads"),
+            label: Some("triangles"),
             layout: Some(&pipeline_layout),
             vertex: wgpu::VertexState {
                 module: &shader,
                 entry_point: Some("vs"),
                 buffers: &[Some(wgpu::VertexBufferLayout {
                     array_stride: std::mem::size_of::<Vertex>() as u64,
-                    step_mode: wgpu::VertexStepMode::Instance,
+                    step_mode: wgpu::VertexStepMode::Vertex,
                     attributes: &[
                         wgpu::VertexAttribute {
                             format: wgpu::VertexFormat::Float32x2,
@@ -126,14 +238,9 @@ impl Renderer {
                             shader_location: 0,
                         },
                         wgpu::VertexAttribute {
-                            format: wgpu::VertexFormat::Float32x2,
+                            format: wgpu::VertexFormat::Float32x4,
                             offset: 8,
                             shader_location: 1,
-                        },
-                        wgpu::VertexAttribute {
-                            format: wgpu::VertexFormat::Float32x4,
-                            offset: 16,
-                            shader_location: 2,
                         },
                     ],
                 })],
@@ -179,26 +286,32 @@ impl Renderer {
                 _pad: [0.0, 0.0],
             }),
         );
-        let vertices = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: Some("quad instances"),
-            contents: bytemuck::cast_slice(&painter.vertices),
-            usage: wgpu::BufferUsages::VERTEX,
-        });
+        let vertices = if painter.vertices.is_empty() {
+            None
+        } else {
+            Some(
+                device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                    label: Some("triangle vertices"),
+                    contents: bytemuck::cast_slice(&painter.vertices),
+                    usage: wgpu::BufferUsages::VERTEX,
+                }),
+            )
+        };
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
             label: Some("frame"),
         });
         {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                label: Some("quads"),
+                label: Some("triangles"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                     view,
                     depth_slice: None,
                     resolve_target: None,
                     ops: wgpu::Operations {
                         load: wgpu::LoadOp::Clear(wgpu::Color {
-                            r: GROUND[0] as f64,
-                            g: GROUND[1] as f64,
-                            b: GROUND[2] as f64,
+                            r: ground()[0] as f64,
+                            g: ground()[1] as f64,
+                            b: ground()[2] as f64,
                             a: 1.0,
                         }),
                         store: wgpu::StoreOp::Store,
@@ -209,10 +322,12 @@ impl Renderer {
                 occlusion_query_set: None,
                 multiview_mask: None,
             });
-            pass.set_pipeline(&self.pipeline);
-            pass.set_bind_group(0, &self.bind_group, &[]);
-            pass.set_vertex_buffer(0, vertices.slice(..));
-            pass.draw(0..6, 0..painter.vertices.len() as u32);
+            if let Some(vertices) = vertices.as_ref() {
+                pass.set_pipeline(&self.pipeline);
+                pass.set_bind_group(0, &self.bind_group, &[]);
+                pass.set_vertex_buffer(0, vertices.slice(..));
+                pass.draw(0..painter.vertices.len() as u32, 0..1);
+            }
         }
         queue.submit(Some(encoder.finish()));
     }
@@ -221,40 +336,21 @@ impl Renderer {
 const SHADER: &str = r#"
 struct Screen { size: vec2<f32>, pad: vec2<f32> };
 @group(0) @binding(0) var<uniform> screen: Screen;
-
-struct In {
-  @location(0) position: vec2<f32>,
-  @location(1) size: vec2<f32>,
-  @location(2) color: vec4<f32>,
-};
-
-struct Out {
-  @builtin(position) clip: vec4<f32>,
-  @location(0) color: vec4<f32>,
-};
-
+struct In { @location(0) position: vec2<f32>, @location(1) color: vec4<f32> };
+struct Out { @builtin(position) clip: vec4<f32>, @location(0) color: vec4<f32> };
 @vertex
-fn vs(@builtin(vertex_index) index: u32, item: In) -> Out {
-  var corners = array<vec2<f32>, 6>(
-    vec2<f32>(0.0, 0.0), vec2<f32>(1.0, 0.0), vec2<f32>(0.0, 1.0),
-    vec2<f32>(1.0, 0.0), vec2<f32>(1.0, 1.0), vec2<f32>(0.0, 1.0),
-  );
-  let corner = corners[index];
-  let pixel = item.position + corner * item.size;
+fn vs(item: In) -> Out {
   let ndc = vec2<f32>(
-    pixel.x / screen.size.x * 2.0 - 1.0,
-    1.0 - pixel.y / screen.size.y * 2.0,
+    item.position.x / screen.size.x * 2.0 - 1.0,
+    1.0 - item.position.y / screen.size.y * 2.0,
   );
   var out: Out;
   out.clip = vec4<f32>(ndc, 0.0, 1.0);
   out.color = item.color;
   return out;
 }
-
 @fragment
-fn fs(in: Out) -> @location(0) vec4<f32> {
-  return in.color;
-}
+fn fs(in: Out) -> @location(0) vec4<f32> { return in.color; }
 "#;
 
 /// The surface and its GPU state, created once and reused.
@@ -287,20 +383,6 @@ impl Gpu {
                 .map_err(|error| format!("device-absent: {error}"))?;
         let size = window.inner_size();
         let format = wgpu::TextureFormat::Bgra8UnormSrgb;
-        surface.configure(
-            &device,
-            &wgpu::SurfaceConfiguration {
-                usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
-                format,
-                color_space: wgpu::SurfaceColorSpace::default(),
-                width: size.width.max(1),
-                height: size.height.max(1),
-                present_mode: wgpu::PresentMode::AutoVsync,
-                alpha_mode: wgpu::CompositeAlphaMode::Auto,
-                view_formats: vec![],
-                desired_maximum_frame_latency: 2,
-            },
-        );
         let config = wgpu::SurfaceConfiguration {
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
             format,
@@ -312,6 +394,7 @@ impl Gpu {
             view_formats: vec![],
             desired_maximum_frame_latency: 2,
         };
+        surface.configure(&device, &config);
         let renderer = Renderer::new(&device, format);
         Ok(Self {
             window,

@@ -1,0 +1,38 @@
+{
+  "schema": "bridge.release-package/1",
+  "function": "blender/hero_retarget_workbench/release.py:213 pack, :343 install",
+  "project_root": "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app",
+  "csdk_root": "C:\\Users\\ala\\Downloads\\Reduced_CSDK_13",
+  "s2v_cli": "C:\\Users\\ala\\Downloads\\cli-windows-x64\\Source2Viewer-CLI.exe",
+  "deadlock_root": "D:/SteamLibrary/steamapps/common/Deadlock",
+  "pak_out": "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app/artifacts/ports/bridge_hornet.vpk",
+  "extensions_enabled": [
+    "bl_ext.user_default.pulse_src_ops",
+    "hero_retarget_workbench"
+  ],
+  "release_file": "C:\\Users\\ala\\Documents\\deadlock-model-forge\\blender\\hero_retarget_workbench\\release.py",
+  "core_file": "C:\\Users\\ala\\Documents\\deadlock-model-forge\\blender\\hero_retarget_workbench\\core.py",
+  "core_import_root": "C:\\Users\\ala\\Documents\\deadlock-model-forge",
+  "artifacts_root": "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app",
+  "env": {
+    "game_root": "D:\\SteamLibrary\\steamapps\\common\\Deadlock",
+    "game_dir": "D:\\SteamLibrary\\steamapps\\common\\Deadlock\\game",
+    "vpk": "D:\\SteamLibrary\\steamapps\\common\\Deadlock\\game\\citadel\\pak01_dir.vpk",
+    "s2v": "C:\\Users\\ala\\Downloads\\cli-windows-x64\\Source2Viewer-CLI.exe",
+    "csdk_root": "C:\\Users\\ala\\Downloads\\Reduced_CSDK_13"
+  },
+  "pack": {
+    "at": "2026-12-15T15:47:28",
+    "pak": "F:\\Documents\\deadlock-model-forge-bridge\\lives\\mira-bridge-app\\artifacts\\ports\\bridge_hornet.vpk",
+    "bytes": 1194874,
+    "files": [
+      "models/heroes_staging/hornet_v3/hornet.vmdl_c"
+    ]
+  },
+  "install": {
+    "slot": "D:\\SteamLibrary\\steamapps\\common\\Deadlock\\game\\citadel\\addons\\pak98_dir.vpk",
+    "backup": "D:\\SteamLibrary\\steamapps\\common\\Deadlock\\game\\citadel\\addons\\pak98_dir.7533da85.vpk",
+    "bytes": 1194874
+  },
+  "code": "OK"
+}

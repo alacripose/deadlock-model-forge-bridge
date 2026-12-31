@@ -164,10 +164,10 @@ impl Discovery {
 
     pub fn status(&self) -> String {
         if self.roots.is_empty() && self.projects.is_empty() {
-            return format!("scan-report-absent {}", self.source);
+            return format!("The forge scan report is missing at {}", self.source);
         }
         format!(
-            "roots {} absent {} projects {}",
+            "{} scan folders, {} missing, {} mods found",
             self.roots.len(),
             self.absent_roots,
             self.present_projects().count()

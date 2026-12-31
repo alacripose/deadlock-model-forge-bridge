@@ -1,12 +1,13 @@
 name: pages
 
-# The page is not authored here. It is rendered by the family dev kit from site/index.pins.json:
+# The page is not authored here. It is emitted by the pinned family page writer, the page route of
+# alacripose/orchestration-devkit at the commit in tools/page_writer/PIN.json (the writer the
+# Basement Chat PWA uses), from pins that tools/page_content.py builds out of the bridge registers.
 #
-#     devkit-example page --pins site/index.pins.json --out site/index.html
-#     devkit-example page --audit site/index.html
-#
-# This workflow does not render. It refuses a page that is not the one the pins file names, refuses a
-# repository whose copy breaks the family prose gate, then deploys.
+# This workflow fetches and builds that pinned writer with the small Rust profile, rebuilds the pins
+# and the page, refuses a page that is not the writer output of those pins, audits the family contour,
+# refuses an absent forge through the page gate, holds the family prose gate at its pin over the whole
+# repository, and deploys site/ on main.
 
 on:
   push:
@@ -26,23 +27,40 @@ concurrency:
 env:
   # The family prose gate of record, at its pin. It carries its own BLAKE3, so nothing is installed
   # and no token is read: the tarball is public and the gate runs from the checkout it makes.
-  PROSE_PIN: 3de8be73c521526792cc28bd4ebb726b8dbbe13e
+  PROSE_PIN: 3dc3ae0b5bb1da5a71da1271f092dbda640a4cd4
 
 jobs:
   pin:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - uses: dtolnay/rust-toolchain@stable
-      - name: the page is the one its pins file names
-        run: cargo run --release --bin page-pin -- site/index.html site/index.pin.json
-      - name: the page carries the family contour and the forge gate
+      - name: Build the pinned family page writer with the small Rust profile
+        env:
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
+          CARGO_PROFILE_RELEASE_STRIP: symbols
+          CARGO_INCREMENTAL: "0"
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target
+        run: python tools/fetch_page_writer.py --build
+      - name: Rebuild the page pins from the repository registers
+        run: python tools/build_pages.py
+      - name: Check and audit the page with the pinned family page writer
+        run: python tools/build_pages.py --writer target/release/page-writer --check --audit
+      - name: The committed page, pins and copy register match the writer output
+        run: git diff --exit-code -- site prose-requests.json
+      - name: The page carries the family contour and the forge gate
         run: |
+          grep -q 'contour-theme.css' site/index.html
           grep -q 'controls.css' site/index.html
           grep -q 'contour-boot.js' site/index.html
           grep -q 'forge-gate.js' site/index.html
           grep -q 'forge-status.json' site/forge-gate.js
-      - name: the family prose gate at its pin admits the whole repository
+      - name: The forge gate refuses an absent forge
+        run: node site/gate-check.mjs
+      - name: The family prose gate at its pin admits the whole repository
         run: |
           curl -sSfL "https://codeload.github.com/alacripose/prose-fundamentals/tar.gz/$PROSE_PIN" -o gate.tgz
           mkdir -p gate

@@ -1,0 +1,468 @@
+{
+  "schema": "bridge.addon-ui/1",
+  "addon": "hero_retarget_workbench",
+  "addon_root": "C:/Users/ala/Documents/deadlock-model-forge/blender/hero_retarget_workbench",
+  "files": [
+    {
+      "file": "ui.py",
+      "path": "C:/Users/ala/Documents/deadlock-model-forge/blender/hero_retarget_workbench/ui.py",
+      "digest": "blake3:bed27558faf95776a7463d806621307507c4d8ea6f6043f7161f954d194e9338",
+      "lines": 1823
+    },
+    {
+      "file": "ui_mods.py",
+      "path": "C:/Users/ala/Documents/deadlock-model-forge/blender/hero_retarget_workbench/ui_mods.py",
+      "digest": "blake3:8d9b4dae86f6cbfb381d1aeb1b1c64e8dc3fcc39cdc98147b9016e85ff78b98a",
+      "lines": 521
+    },
+    {
+      "file": "ui_props.py",
+      "path": "C:/Users/ala/Documents/deadlock-model-forge/blender/hero_retarget_workbench/ui_props.py",
+      "digest": "blake3:e4869414a4e7c46e1b2575bf913d70708329ee2c515f70767c7ed18fe2886782",
+      "lines": 305
+    },
+    {
+      "file": "ui_popit.py",
+      "path": "C:/Users/ala/Documents/deadlock-model-forge/blender/hero_retarget_workbench/ui_popit.py",
+      "digest": "blake3:c4032b8e07d5fe1b35476139383749fe7fdd80cc9562d1c7ce060b0a91b7ec0d",
+      "lines": 453
+    }
+  ],
+  "panels": [
+    {
+      "idname": "DMF_PT_main",
+      "label": "Workbench",
+      "source": "ui.py",
+      "line": 271,
+      "parent": null,
+      "controls": []
+    },
+    {
+      "idname": "DMF_PT_setup",
+      "label": "Setup",
+      "source": "ui.py",
+      "line": 306,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.refresh_clients",
+          "text": "Find toolchains",
+          "line": 350
+        },
+        {
+          "operator": "dmf.open_project_folder",
+          "text": "Open folder",
+          "line": 366
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_source",
+      "label": "Source",
+      "source": "ui.py",
+      "line": 378,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.apply_model_name",
+          "text": "Apply",
+          "line": 419
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_source_files",
+      "label": "Files",
+      "source": "ui.py",
+      "line": 426,
+      "parent": "DMF_PT_source",
+      "controls": [
+        {
+          "operator": "dmf.pick_vmdl",
+          "text": "Choose S2V vmdl",
+          "line": 444
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_update",
+      "label": "Update old addon",
+      "source": "ui.py",
+      "line": 451,
+      "parent": "DMF_PT_mods",
+      "controls": [
+        {
+          "operator": "dmf.pick_old_vpk",
+          "text": "Choose old addon",
+          "line": 467
+        },
+        {
+          "operator": "dmf.stage_update",
+          "text": "Stage update in CSDK",
+          "line": 482
+        },
+        {
+          "operator": "dmf.pick_old_vmdl",
+          "text": "Choose old vmdl",
+          "line": 491
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_parts",
+      "label": "Parts",
+      "source": "ui.py",
+      "line": 496,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.use_part",
+          "text": "Use selected part",
+          "line": 573
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_parts_materials",
+      "label": "Material slots",
+      "source": "ui.py",
+      "line": 578,
+      "parent": "DMF_PT_parts",
+      "controls": [
+        {
+          "operator": "dmf.assign_material",
+          "text": "Assign selected material",
+          "line": 639
+        },
+        {
+          "operator": "dmf.append_material",
+          "text": "Append as new slot",
+          "line": 640
+        },
+        {
+          "operator": "dmf.clear_part_material",
+          "text": "Clear selected slot",
+          "line": 641
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_cloth",
+      "label": "Cloth",
+      "source": "ui.py",
+      "line": 644,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.mark_cloth_proxy",
+          "text": "Mark Source 2 proxy",
+          "line": 776
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_rules",
+      "label": "Rules",
+      "source": "ui.py",
+      "line": 792,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.remove_rule",
+          "text": "Remove",
+          "line": 875
+        },
+        {
+          "operator": "dmf.clear_rules",
+          "text": "Clear rules",
+          "line": 876
+        },
+        {
+          "operator": "dmf.load_tail_option",
+          "text": "Use this tail rig",
+          "line": 957
+        },
+        {
+          "operator": "dmf.scan_tail",
+          "text": "Pair hero tail bones",
+          "line": 1014
+        },
+        {
+          "operator": "dmf.blend_tail",
+          "text": "Write selected clip to tail",
+          "line": 1046
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_animations",
+      "label": "Animations",
+      "source": "ui.py",
+      "line": 1058,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.prefix_clips",
+          "text": "Apply",
+          "line": 1163
+        },
+        {
+          "operator": "dmf.clear_clips",
+          "text": "Clear imported actions",
+          "line": 1164
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_compare",
+      "label": "Compare",
+      "source": "ui.py",
+      "line": 1171,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.apply_compare_action",
+          "text": "Apply to both rigs",
+          "line": 1192
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_skeleton",
+      "label": "Skeleton",
+      "source": "ui.py",
+      "line": 1195,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.stop_rules",
+          "text": "Stop",
+          "line": 1233
+        },
+        {
+          "operator": "dmf.update_overlay",
+          "text": "Update",
+          "line": 1258
+        },
+        {
+          "operator": "dmf.add_bone_entry",
+          "text": "Add row",
+          "line": 1335
+        },
+        {
+          "operator": "dmf.remove_bone_entry",
+          "text": "Remove row",
+          "line": 1338
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_skeleton_bones",
+      "label": "Bone list & alignment",
+      "source": "ui.py",
+      "line": 1372,
+      "parent": "DMF_PT_skeleton",
+      "controls": [
+        {
+          "operator": "dmf.select_hierarchy_bone",
+          "text": "Select bone",
+          "line": 1387
+        },
+        {
+          "operator": "dmf.refresh_hierarchy",
+          "text": "Read bone list",
+          "line": 1405
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_handoff",
+      "label": "Release",
+      "source": "ui.py",
+      "line": 1568,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.build_lods",
+          "text": "Build LODs",
+          "line": 1618
+        },
+        {
+          "operator": "dmf.export_stage",
+          "text": "Export & stage",
+          "line": 1619
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_release",
+      "label": "Pack & install",
+      "source": "ui.py",
+      "line": 1668,
+      "parent": "DMF_PT_handoff",
+      "controls": [
+        {
+          "operator": "dmf.write_model",
+          "text": "",
+          "line": 1690
+        },
+        {
+          "operator": "dmf.pack_vpk",
+          "text": "",
+          "line": 1691
+        },
+        {
+          "operator": "dmf.install_pak",
+          "text": "",
+          "line": 1692
+        },
+        {
+          "operator": "dmf.launch_game",
+          "text": "",
+          "line": 1693
+        },
+        {
+          "operator": "dmf.export_clips",
+          "text": "Write all",
+          "line": 1704
+        },
+        {
+          "operator": "dmf.cancel_clips",
+          "text": "Stop",
+          "line": 1705
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_setup_tools",
+      "label": "Tools & clients",
+      "source": "ui_mods.py",
+      "line": 47,
+      "parent": "DMF_PT_setup",
+      "controls": [
+        {
+          "operator": "dmf.install_s2v",
+          "text": "Download & install",
+          "line": 69
+        },
+        {
+          "operator": "dmf.detect_paths",
+          "text": "Detect",
+          "line": 70
+        },
+        {
+          "operator": "dmf.refresh_clients",
+          "text": "Find clients",
+          "line": 82
+        },
+        {
+          "operator": "dmf.add_client",
+          "text": "Add folder",
+          "line": 83
+        },
+        {
+          "operator": "dmf.use_client",
+          "text": "Use for extraction",
+          "line": 108
+        },
+        {
+          "operator": "dmf.use_backport_client",
+          "text": "Use for backport",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_setup_toolchains",
+      "label": "Compile toolchains",
+      "source": "ui_mods.py",
+      "line": 115,
+      "parent": "DMF_PT_setup_tools",
+      "controls": [
+        {
+          "operator": "dmf.use_toolchain",
+          "text": "Use",
+          "line": 148
+        },
+        {
+          "operator": "dmf.open_csdk_page",
+          "text": "Get CSDK",
+          "line": 155
+        },
+        {
+          "operator": "dmf.install_csdk",
+          "text": "Install zip",
+          "line": 156
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_mods",
+      "label": "Mods",
+      "source": "ui_mods.py",
+      "line": 159,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.add_scan_root",
+          "text": "Add folder",
+          "line": 202
+        },
+        {
+          "operator": "dmf.remove_scan_root",
+          "text": "Remove",
+          "line": 205
+        },
+        {
+          "operator": "dmf.scan_mods",
+          "text": "Scan for mods",
+          "line": 212
+        },
+        {
+          "operator": "dmf.analyze_mod",
+          "text": "Analyze",
+          "line": 421
+        },
+        {
+          "operator": "dmf.port_mod",
+          "text": "Update to latest",
+          "line": 422
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_components",
+      "label": "Components",
+      "source": "ui_mods.py",
+      "line": 442,
+      "parent": "DMF_PT_main",
+      "controls": [
+        {
+          "operator": "dmf.scan_components",
+          "text": "Find components",
+          "line": 465
+        },
+        {
+          "operator": "dmf.pick_component_vmdl",
+          "text": "Choose VMDL",
+          "line": 489
+        },
+        {
+          "operator": "dmf.stage_components",
+          "text": "Stage selected",
+          "line": 497
+        }
+      ]
+    },
+    {
+      "idname": "DMF_PT_props_main",
+      "label": "Hero Retarget Workbench",
+      "source": "ui_props.py",
+      "line": 241,
+      "parent": null,
+      "controls": []
+    }
+  ],
+  "panel_count": 20,
+  "control_count": 51
+}

@@ -1,36 +1,156 @@
-/* The page-local sheet. The family look comes from controls.css; this file only sets the two things a
-   status page needs: a wide enough table and a disabled button that still reads. */
-body {
+/* The bridge page sheet. The popit app system (controls.css and contour-theme.css) owns the
+   controls and the contour paint; this sheet adds the Settings app theme tokens and the page
+   layout. No radius: the family contour is the only shape. */
+
+:root {
+  color-scheme: dark;
+  --ground: #0b0d10;
+  --panel: #12161a;
+  --raised: #171c21;
+  --line: #2a3238;
+  --ink: #e8e2d4;
+  --muted: #8b8778;
+  --gold: #f0c454;
+  --brass: #b08d57;
+  --danger: #d98a6a;
+  --text: #c6d0d8;
+  --title: #e8e2d4;
+  --emphasis: var(--gold);
+  --primary: var(--gold);
+  --t-fast: 120ms;
+  --ease-out: cubic-bezier(0.22, 0.68, 0.28, 1);
+  --ease-pop: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
   margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 14px/1.55 "Segoe UI", system-ui, sans-serif;
 }
 
-main.steps {
+header.bar, main.steps {
+  width: calc(100% - 2rem);
   max-width: 62rem;
-  margin: 0 auto;
-  padding: 1.25rem 1rem 3rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
+header.bar {
+  margin-top: 1rem;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
 }
 
-th,
-td {
+header.bar .mark {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  background: linear-gradient(135deg, var(--gold), var(--brass));
+}
+
+header.bar .title { flex: 1 1 auto; min-width: 0; }
+
+header.bar h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--title);
+}
+
+.state {
+  margin: 3px 0 0;
+  font: 12px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+main.steps { padding: 1.25rem 1rem 3rem; }
+
+.surface { position: relative; background: none; }
+
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: var(--clip, none);
+  background: linear-gradient(180deg, rgba(240, 196, 84, 0.05), rgba(18, 22, 26, 0.94) 60%, var(--panel));
+  border: 1px solid var(--line);
+}
+
+.surface > * { position: relative; z-index: 1; }
+
+h2 {
+  margin: 24px 0 8px;
+  font: 600 12px/1.4 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+p { margin: 6px 0; color: var(--text); }
+
+.act { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.act a { text-decoration: none; }
+
+.msg { padding: 10px 14px; margin: 10px 0; }
+.msg .body { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.msg .body strong { font-weight: 600; }
+
+.ident {
+  display: block;
+  font: 12px/1.7 var(--mono);
+  color: var(--ink);
+}
+
+.row {
+  margin: 2px 0;
+  font: 12px/1.5 var(--mono);
+  color: var(--text);
+}
+
+.scroll { overflow-x: auto; padding: 4px 8px; margin: 6px 0 16px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+th, td {
   text-align: left;
   vertical-align: top;
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
 }
 
-td:last-child {
-  font-family: ui-monospace, "IBM Plex Mono", monospace;
-  font-size: 0.8125rem;
-  overflow-wrap: anywhere;
+th {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-button[disabled] {
-  opacity: 0.45;
-  cursor: not-allowed;
+td { color: var(--text); }
+td:first-child { color: var(--ink); }
+td:last-child { font: 12px/1.5 var(--mono); color: var(--gold); overflow-wrap: anywhere; }
+
+button[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+footer.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 14px;
+  margin: 24px auto 0;
+  width: calc(100% - 2rem);
+  max-width: 62rem;
+}
+
+footer.foot span { font: 11px/1.5 var(--mono); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

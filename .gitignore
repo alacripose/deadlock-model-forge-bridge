@@ -21,3 +21,6 @@ reports/steps/chain/csdk13/
 reports/steps/chain/stage/
 reports/rules*.bmp
 reports/rules*.png
+
+# The pinned page writer crate is fetched at its pin by tools/fetch_page_writer.py.
+/artifacts/page-writer/

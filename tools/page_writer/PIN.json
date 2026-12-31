@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/alacripose/orchestration-devkit",
+  "commit": "423d63fe2aeb612ad4b7239f5f8f13e20896c28b",
+  "file": "src/page.rs",
+  "sha256_lf": "fda28c1969331352d0c3b81e0953a6270e26dc392b96a5f1ab6699512e2c6739",
+  "lines": 1216,
+  "note": "The pinned family page writer that emits the Basement Chat PWA pages. Each build fetches this file at the pin and verifies the LF SHA-256 before it compiles the page route."
+}

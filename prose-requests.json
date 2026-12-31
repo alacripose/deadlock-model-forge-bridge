@@ -1,0 +1,121 @@
+{
+  "schema": "popit.prose-requests/1",
+  "requests": [
+    {
+      "string": "Model Forge Bridge",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "port not started",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Start a port",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Companion to the forge",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Requires the forge in the Blender instance",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Runs the game and the mod through Blender",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Last run",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "rows",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Guide lists 15 steps and 32 features",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Roster holds 56 projects, 0 absent",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Forge probe reads forge-installed",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Measured rows",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "projects 56 of 56",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "models 223 of 223",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "materials 42 of 223",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "clips 3 of 223",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "bind 42 of 209",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "weighted 192097 of 192097",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "rule set 174 rows",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "compile 1 built 0 failed",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Companion",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Needs the forge installed in Blender",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Forge",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Bridge",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "forge probe",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "forge status not read",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "digest source",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "digests in data",
+      "source": "site/index.pins.json"
+    },
+    {
+      "string": "Status needs a script",
+      "source": "site/index.pins.json"
+    }
+  ]
+}

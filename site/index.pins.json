@@ -2,33 +2,139 @@
   "schema": "deadlock-model-forge-bridge.page/1",
   "title": "Model Forge Bridge",
   "theme": "#0c0e11",
-  "styles": ["controls.css", "bridge.css"],
+  "links": [
+    {
+      "rel": "manifest",
+      "href": "./manifest.webmanifest"
+    }
+  ],
+  "styles": [
+    "contour-theme.css",
+    "controls.css",
+    "bridge.css"
+  ],
   "header": {
     "title": "Model Forge Bridge",
-    "state": "port not started"
+    "state": "port not started",
+    "actions": [
+      {
+        "kind": "button",
+        "id": "run",
+        "class": "popit-button surface",
+        "title": "Start a port",
+        "label": "Start a port"
+      }
+    ]
   },
   "blocks": [
-    { "type": "identity", "heading": "Last run", "ids": ["rows"] },
+    {
+      "type": "paragraph",
+      "text": "Companion to the forge"
+    },
+    {
+      "type": "paragraph",
+      "text": "Requires the forge in the Blender instance"
+    },
+    {
+      "type": "paragraph",
+      "text": "Runs the game and the mod through Blender"
+    },
+    {
+      "type": "identity",
+      "heading": "Last run",
+      "ids": [
+        "rows"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Guide lists 15 steps and 32 features"
+    },
+    {
+      "type": "paragraph",
+      "text": "Roster holds 56 projects, 0 absent"
+    },
+    {
+      "type": "paragraph",
+      "text": "Forge probe reads forge-installed"
+    },
+    {
+      "type": "steps",
+      "heading": "Measured rows",
+      "items": [
+        "projects 56 of 56",
+        "models 223 of 223",
+        "materials 42 of 223",
+        "clips 3 of 223",
+        "bind 42 of 209",
+        "weighted 192097 of 192097",
+        "rule set 174 rows",
+        "compile 1 built 0 failed"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Companion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Needs the forge installed in Blender"
+    },
     {
       "type": "actions",
       "items": [
-        { "label": "forge", "href": "https://github.com/alacripose/deadlock-model-forge" },
-        { "label": "bridge", "href": "https://github.com/alacripose/deadlock-model-forge-bridge" }
+        {
+          "label": "Forge",
+          "href": "https://github.com/alacripose/deadlock-model-forge"
+        },
+        {
+          "label": "Bridge",
+          "href": "https://github.com/alacripose/deadlock-model-forge-bridge"
+        }
       ]
     },
-    { "type": "noscript", "text": "no status read without a script" }
+    {
+      "type": "footer",
+      "spans": [
+        {
+          "id": "forge",
+          "class": "mono",
+          "title": "forge probe",
+          "text": "forge status not read"
+        },
+        {
+          "id": "digest",
+          "class": "mono",
+          "title": "digest source",
+          "text": "digests in data"
+        }
+      ]
+    },
+    {
+      "type": "noscript",
+      "text": "Status needs a script"
+    }
   ],
   "scripts": [
-    { "src": "contour.js" },
-    { "src": "contour-boot.js", "module": true },
-    { "src": "contour-audit.js", "module": true },
-    { "src": "forge-gate.js", "module": true },
-    { "src": "app.js", "module": true }
-  ],
-  "footer": {
-    "spans": [
-      { "id": "forge", "class": "mono", "title": "forge probe", "text": "forge status not read" },
-      { "id": "digest", "class": "mono", "title": "digest source", "text": "digests in data" }
-    ]
-  }
+    {
+      "src": "contour.js",
+      "module": true
+    },
+    {
+      "src": "contour-boot.js",
+      "module": true
+    },
+    {
+      "src": "contour-audit.js",
+      "module": true
+    },
+    {
+      "src": "forge-gate.js",
+      "module": true
+    },
+    {
+      "src": "app.js",
+      "module": true
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "blender_home": "tools/blender-home",
+  "blender_home": "F:/Documents/deadlock-model-forge-bridge/tools/blender-home",
   "checked": [
     {
       "name": "forge-root",
@@ -13,7 +13,7 @@
     },
     {
       "name": "pulse-src-ops",
-      "path": "tools/blender-home\\extensions/user_default/pulse_src_ops",
+      "path": "F:/Documents/deadlock-model-forge-bridge/tools/blender-home\\extensions/user_default/pulse_src_ops",
       "present": true
     }
   ],
