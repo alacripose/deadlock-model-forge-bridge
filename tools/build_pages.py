@@ -27,7 +27,8 @@ PAGE = ROOT / "site" / "index.html"
 
 def write_pins() -> Path:
     PINS.parent.mkdir(parents=True, exist_ok=True)
-    PINS.write_text(json.dumps(page_content.landing_pins(), indent=2) + "\n", encoding="utf-8")
+    # Byte-for-byte pins: LF on every host, because site/** is kept without text conversion.
+    PINS.write_bytes((json.dumps(page_content.landing_pins(), indent=2) + "\n").encode("utf-8"))
     return PINS
 
 
