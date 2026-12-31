@@ -8,7 +8,16 @@ const partial = { installed: true, checked: [
   { name: 'forge-root', present: true },
   { name: 'pulse-src-ops', present: false },
 ] };
-for (const [label, status] of [['real', real], ['absent', absent], ['partial', partial]]) {
+let failed = false;
+for (const [label, status, expectRun] of [
+  ['real', real, real.installed === true],
+  ['absent', absent, false],
+  ['partial', partial, false],
+]) {
   const verdict = decide(status);
-  console.log(label.padEnd(8), verdict.run ? 'RUN ' : 'REFUSED', verdict.code, '|', verdict.reason, '| missing:', verdict.missing.join(',') || 'none');
+  const ok = verdict.run === expectRun && verdict.missing.length === (label === 'partial' ? 1 : 0);
+  if (!ok) failed = true;
+  console.log(label.padEnd(8), verdict.run ? 'RUN ' : 'REFUSED', verdict.code,
+    '| missing:', verdict.missing.join(',') || 'none', '|', ok ? 'OK' : 'MISMATCH');
 }
+if (failed) process.exit(1);

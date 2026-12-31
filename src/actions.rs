@@ -178,7 +178,7 @@ fn invoke_addon(operator: &str) -> String {
     let Some(exe) = blender.path else {
         return "Stopped: Blender is missing".to_string();
     };
-    let home = "F:/Documents/deadlock-model-forge-bridge/tools/blender-home";
+    let home = crate::tools::blender_home().display().to_string();
     let expr = format!("import sys; sys.path.insert(0, r\"C:/Users/ala/Documents/deadlock-model-forge/blender\"); import bpy; import hero_retarget_workbench as h; h.register(); bpy.ops.{}()", operator);
     let mut command = Command::new(&exe);
     command

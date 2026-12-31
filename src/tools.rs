@@ -31,6 +31,27 @@ impl Resolved {
     }
 }
 
+/// The bridge repository's own project root, where `reports/` and `artifacts/` live.
+pub fn project_root() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+}
+
+/// Blender's user home for the family addon, shared by the addon controls, the headless steps and the probe.
+pub fn blender_home() -> PathBuf {
+    if let Some(configured) = std::env::var_os("BRIDGE_BLENDER_HOME") {
+        return PathBuf::from(configured);
+    }
+    let inside = PathBuf::from("tools/blender-home");
+    if inside.is_dir() {
+        return inside;
+    }
+    let shared = PathBuf::from("F:/Documents/deadlock-model-forge-bridge/tools/blender-home");
+    if shared.is_dir() {
+        return shared;
+    }
+    inside
+}
+
 pub fn digest(path: &Path) -> String {
     std::fs::read(path)
         .map(|bytes| format!("blake3:{}", blake3::hash(&bytes).to_hex()))

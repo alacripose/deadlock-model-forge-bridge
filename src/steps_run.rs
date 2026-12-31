@@ -411,7 +411,7 @@ print('MODELDOC_OK',m.__file__,len([n for n in dir(m) if not n.startswith('_')])
 
 /// Blender's own user directories, pointed at F:, so no run writes its config, scripts or extensions to C:.
 fn point_blender_home(command: &mut Command) {
-    let home = "F:/Documents/deadlock-model-forge-bridge/tools/blender-home";
+    let home = crate::tools::blender_home().display().to_string();
     command
         .env("BLENDER_USER_CONFIG", format!("{home}/config"))
         .env("BLENDER_USER_SCRIPTS", format!("{home}/scripts"))
@@ -556,10 +556,10 @@ fn stage_compile() -> (String, serde_json::Value) {
 fn modeldoc_node() -> (String, serde_json::Value) {
     let facts_path = Path::new("reports/steps/chain/modeldoc-node-facts.json");
     let _ = std::fs::remove_file(facts_path);
-    let project = "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app";
+    let project = crate::tools::project_root().display().to_string();
     let run = run_chain_script(
         "chain/modeldoc_node.py",
-        &[project, &facts_path.display().to_string()],
+        &[&project, &facts_path.display().to_string()],
     );
     let (exit, _stdout, stderr) = match run {
         Ok(values) => values,
@@ -619,7 +619,7 @@ fn package() -> (String, serde_json::Value) {
     let _ = std::fs::remove_file(facts_path);
     let s2v = tools::s2v();
     let (csdk, _) = tools::csdk();
-    let project = "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app";
+    let project = crate::tools::project_root().display().to_string();
     let csdk_root = csdk
         .path
         .as_ref()
@@ -646,16 +646,19 @@ fn package() -> (String, serde_json::Value) {
             }),
         );
     }
-    let pak_out = "F:/Documents/deadlock-model-forge-bridge/lives/mira-bridge-app/artifacts/ports/bridge_hornet.vpk";
+    let pak_out = crate::tools::project_root()
+        .join("artifacts/ports/bridge_hornet.vpk")
+        .display()
+        .to_string();
     let deadlock_root = "D:/SteamLibrary/steamapps/common/Deadlock";
     let run = run_chain_script(
         "chain/release_package.py",
         &[
-            project,
+            &project,
             &csdk_root,
             &s2v_cli,
             deadlock_root,
-            pak_out,
+            &pak_out,
             &facts_path.display().to_string(),
         ],
     );

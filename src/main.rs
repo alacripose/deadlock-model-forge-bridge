@@ -504,7 +504,7 @@ fn main() {
         let home = std::env::args()
             .position(|argument| argument == "--blender-home")
             .and_then(|at| std::env::args().nth(at + 1))
-            .unwrap_or_else(|| "tools/blender-home".to_string());
+            .unwrap_or_else(|| tools::blender_home().display().to_string());
         match probe::write(std::path::Path::new(&out), std::path::Path::new(&home)) {
             Ok(code) => println!("{code} -> {out}"),
             Err(code) => {
