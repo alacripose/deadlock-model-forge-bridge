@@ -33,6 +33,14 @@ def main() -> int:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     out = Path(argv[0])
     sys.path.insert(0, str(FORGE))
+    # Blender's Python carries no blake3 package. The bridge carries its own and the forge imports it by name.
+    try:
+        import blake3  # noqa: F401
+    except ModuleNotFoundError:
+        sys.path.insert(0, str(BRIDGE / "chain"))
+        import blake3_pure
+
+        sys.modules["blake3"] = blake3_pure
     from forge import compile as forge_compile, paths, stage as forge_stage
 
     # The tree is the forge's own answer, not a path copied into this script. `paths.detect` resolved it from the
