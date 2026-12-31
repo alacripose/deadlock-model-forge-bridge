@@ -84,7 +84,9 @@ main.steps { padding: 1.25rem 1rem 3rem; }
   border: 1px solid var(--line);
 }
 
-.surface > * { position: relative; z-index: 1; }
+/* Keep content above the surface paint. The contour runtime adds .contour-material and
+   .contour-frame as children and the shared theme positions them itself, so they are excluded. */
+.surface > :not(.contour-material):not(.contour-frame) { position: relative; z-index: 1; }
 
 h2 {
   margin: 24px 0 8px;
